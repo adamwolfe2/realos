@@ -6,7 +6,6 @@ phone: (510) 925-4595
 email: aquaticatu@sgrealestateco.com
 match: 2001 Milvia
 source: AquaticAtUSite
-site: https://aquatic-at-u.vercel.app
 tour: /tour
 hero: /photos/atu-aerial-building-corner.webp
 headline: Furnished studios, 5 minutes to BART

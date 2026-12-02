@@ -6,13 +6,12 @@ phone: (510) 324-9828
 email: aquatichigby@sgrealestateco.com
 match: 3015 San Pablo|3006 San Pablo
 source: AquaticHigbySite
-site: https://aquatic-higby.vercel.app
 tour: /tour
 hero: /photos/higby-facade-corner-gold-panels.webp
-headline: One and two bedrooms with a dog run
+headline: Studios to two bedrooms with a dog run
 body: Apartments with a roof deck, gym and gated dog park at San Pablo and Ashby. Leave your email and the leasing team will send you what's open.
 ---
-WHAT IT IS: Aquatic Higby is two buildings across the street from each other, 3015 and 3006 San Pablo Ave, Berkeley. One-bedroom (from about 626 sq ft) and two-bedroom, two-bath apartments (about 972 to 1,155 sq ft).
+WHAT IT IS: Aquatic Higby is two buildings across the street from each other, 3015 and 3006 San Pablo Ave, Berkeley. Studios (from about 434 sq ft), one-bedroom (from about 626 sq ft) and two-bedroom, two-bath apartments (about 972 to 1,155 sq ft).
 
 IN EVERY HOME: washer and dryer, dishwasher, refrigerator, range, microwave, heat; A/C in select units.
 
