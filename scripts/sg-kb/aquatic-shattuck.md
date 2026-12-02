@@ -6,7 +6,6 @@ phone: (510) 479-0187
 email: aquaticshattuck@sgrealestateco.com
 match: 2640 Shattuck
 source: AquaticShattuckSite
-site: https://aquatic-shattuck.vercel.app
 tour: /tour
 hero: /photos/shattuck-aerial-building-neighborhood.webp
 headline: Studios to two bedrooms with a roof deck
