@@ -72,7 +72,20 @@ export async function applyChatbotKnowledgeSuggestion(
       where: { propertyId: suggestion.propertyId },
       select: { chatbotKnowledgeBase: true },
     });
-    const next = appendKnowledgeBlock(current?.chatbotKnowledgeBase ?? null, block);
+    // A property with no text of its own inherits the workspace text, and any
+    // property text REPLACES it (resolve-config.ts). Start from what the bot
+    // is using today or approving one note wipes everything else it knows.
+    const inherited =
+      current?.chatbotKnowledgeBase == null
+        ? await prisma.tenantSiteConfig.findUnique({
+            where: { orgId: scope.orgId },
+            select: { chatbotKnowledgeBase: true },
+          })
+        : null;
+    const next = appendKnowledgeBlock(
+      current?.chatbotKnowledgeBase ?? inherited?.chatbotKnowledgeBase ?? null,
+      block,
+    );
     if (next.length > KNOWLEDGE_BASE_MAX) {
       return {
         ok: false,

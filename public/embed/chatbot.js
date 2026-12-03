@@ -1083,6 +1083,12 @@
       /\[([^\]]+)\]\((https?:\/\/[^\s)]+|mailto:[^\s)]+)\)/g,
       '<a href="$2" target="_blank" rel="noreferrer noopener">$1</a>'
     );
+    // Bare URLs: the bot is told to write plain prose, so tour links arrive
+    // unwrapped. Anchors built above are preceded by a quote, never matched.
+    s = s.replace(
+      /(^|[\s(])(https?:\/\/[^\s<)]*[^\s<).,!?;:])/g,
+      '$1<a href="$2" target="_blank" rel="noreferrer noopener">$2</a>'
+    );
     // Bullet lines: "- foo" → "• foo"
     s = s.replace(/(^|\n)\s*[-*]\s+/g, "$1• ");
     // Newlines → <br>

@@ -3,7 +3,7 @@ import { withMarketableLifecycle } from "@/lib/properties/marketable";
 import { askedForContactLastTurn } from "@/lib/chatbot/asked-for-contact";
 import { liveFeaturesPaused } from "@/lib/billing/trial-status";
 import { z } from "zod";
-import { streamText } from "ai";
+import { stepCountIs, streamText } from "ai";
 import { anthropic } from "@ai-sdk/anthropic";
 import { prisma } from "@/lib/db";
 import {
@@ -30,6 +30,12 @@ import {
 import { stripChatbotMarkdown } from "@/lib/chatbot/strip-markdown";
 import { resolvePropertyForChatPage } from "@/lib/chatbot/property-attribution";
 import { resolveChatbotConfig } from "@/lib/chatbot/resolve-config";
+import {
+  createSisterUnits,
+  maySuggestSisters,
+  separateTextBlocks,
+  sisterUnitsEnabled,
+} from "@/lib/chatbot/sister-units";
 import { parseFloorPlans } from "@/lib/properties/kb-completeness";
 import {
   publicApiLimiter,
@@ -363,6 +369,27 @@ export async function POST(req: NextRequest) {
     ? { ...kbRow, floorPlans: parseFloorPlans(kbRow.floorPlans) }
     : null;
 
+  // Homes at this org's other buildings, so the bot can keep a renter this
+  // building can't house. org.properties is already tenant-scoped. Best-effort:
+  // without the contact rows the bot still suggests, the team books the tour.
+  const personalQuestion = !maySuggestSisters(messages.at(-1)?.content ?? "");
+  const sisterUnits =
+    promptProperty && sisterUnitsEnabled(orgId) && !personalQuestion
+      ? createSisterUnits(
+          org.properties,
+          promptProperty.id,
+          await prisma.propertyChatbotConfig
+            .findMany({
+              where: { orgId, property: { orgId } },
+              select: { propertyId: true, primaryCtaUrl: true, phoneNumber: true },
+            })
+            .catch((err) => {
+              console.error("[public/chatbot/chat] sister contacts failed:", err);
+              return [];
+            }),
+        )
+      : null;
+
   const systemPrompt = buildSystemPrompt(
     org as ChatbotTenant,
     knownVisitor,
@@ -377,6 +404,8 @@ export async function POST(req: NextRequest) {
       // ask, never less, so this can't be abused into suppressing capture.
       userTurnCount: messages.filter((m) => m.role === "user").length,
       askedForContactLastTurn: askedForContactLastTurn(messages),
+      sisterUnits: sisterUnits?.prompt,
+      personalQuestion,
     },
   );
   const userAgent = req.headers.get("user-agent") ?? undefined;
@@ -397,7 +426,17 @@ export async function POST(req: NextRequest) {
     // Denial-of-Wallet: bound the reply so a single call can't be prompted
     // into an unbounded (expensive) generation.
     maxOutputTokens: MAX_CHAT_OUTPUT_TOKENS,
-    onFinish: async ({ text, totalUsage }) => {
+    // find_homes, at most twice, then the last step has to answer in text.
+    ...(sisterUnits && {
+      tools: sisterUnits.tools,
+      stopWhen: stepCountIs(3),
+      prepareStep: ({ stepNumber }: { stepNumber: number }) =>
+        stepNumber === 2 ? { toolChoice: "none" as const } : {},
+      experimental_transform: separateTextBlocks<typeof sisterUnits.tools>(),
+    }),
+    onFinish: async ({ steps, totalUsage }) => {
+      // `text` is only the last step; the visitor saw every step's text.
+      const text = steps.map((s) => s.text).join("");
       await logChatUsage({
         endpoint: "chatbot.public-chat",
         model: "claude-haiku-4-5-20251001",
