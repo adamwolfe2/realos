@@ -107,6 +107,30 @@ describe("chatbot learning recommendation actions", () => {
     );
   });
 
+  it("keeps the inherited workspace knowledge when a property has no text of its own", async () => {
+    mockRequireScope.mockResolvedValue(scope(["prop-a"]));
+    mockPrisma.chatbotKnowledgeSuggestion.findFirst.mockResolvedValue({
+      id: "suggestion-1",
+      propertyId: "prop-a",
+      status: "OPEN",
+      patternType: "weak_cta_human_contact_punt",
+      suggestedText: "Ask for email or phone after availability questions.",
+      affectedCount: 3,
+    });
+    mockPrisma.propertyChatbotConfig.findUnique.mockResolvedValue(null);
+    mockPrisma.tenantSiteConfig.findUnique.mockResolvedValue({
+      chatbotKnowledgeBase: "Workspace facts the bot uses today.",
+    });
+
+    const result = await applyChatbotKnowledgeSuggestion({ id: "suggestion-1" });
+
+    expect(result.ok).toBe(true);
+    const { create } = mockPrisma.propertyChatbotConfig.upsert.mock.calls[0][0];
+    expect(create.chatbotKnowledgeBase).toContain("Workspace facts the bot uses today.");
+    expect(create.chatbotKnowledgeBase).toContain("Ask for email or phone");
+    expect(mockPrisma.tenantSiteConfig.findUnique.mock.calls[0][0].where).toEqual({ orgId: "org-1" });
+  });
+
   it("marks site recommendations planned through the scoped queue path", async () => {
     mockRequireScope.mockResolvedValue(scope(null));
     mockPrisma.siteImprovementRecommendation.findFirst.mockResolvedValue({
