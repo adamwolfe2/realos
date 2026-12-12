@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { SAMPLE_PORTFOLIO } from "@/lib/marketing/sample-portfolio";
 
 export type PortfolioProperty = {
   name: string;
@@ -17,12 +18,8 @@ type Props = {
   footerLabel?: string;
 };
 
-const DEFAULT_PROPERTIES: PortfolioProperty[] = [
-  { name: "Westbrook Heights",  location: "Boulder, CO",    units: 612, leased: 548, trend: "up",   tag: "Flagship" },
-  { name: "Park & Pearl",       location: "Austin, TX",     units: 284, leased: 229, trend: "up"    },
-  { name: "Sage at Greenpoint", location: "Brooklyn, NY",   units: 164, leased: 152, trend: "flat"  },
-  { name: "The Rhodes",         location: "Nashville, TN",  units: 212, leased: 168, trend: "up"    },
-];
+// Student Central (Sample) plus two sister sample buildings, all in Berkeley.
+const DEFAULT_PROPERTIES: PortfolioProperty[] = SAMPLE_PORTFOLIO;
 
 const ACCENT = "#0f62fe";
 const INK = "#161616";
@@ -87,7 +84,7 @@ export function PortfolioOccupancy({
               fontWeight: 600,
             }}
           >
-            {label}
+            {label} · sample data
           </span>
         </div>
         <div className="text-right">

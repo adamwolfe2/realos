@@ -41,8 +41,9 @@ type Mention = {
   sentiment: Sentiment;
 };
 
-// Curated, plausible — modeled on real telegraphcommons.com / multifamily
-// chatter. Sources spread across the rail's most-trusted set.
+// Sample mentions for Student Central (Sample), Berkeley. Totals in the
+// footer come from the same sample portfolio as the homepage report
+// (128 reviews, 4.6 average, four tracked sources).
 const MENTIONS: Mention[] = [
   {
     source: "reddit",
@@ -69,10 +70,10 @@ const MENTIONS: Mention[] = [
     sentiment: "negative",
   },
   {
-    source: "apartments",
-    title: "ApartmentRatings — 4 stars",
+    source: "facebook",
+    title: "Facebook review — 4 stars",
     snippet:
-      "Great spot for students looking for low-income housing near campus.",
+      "Walkable to campus and the leasing team answers fast. Parking is tight.",
     ago: "5w",
     sentiment: "positive",
   },
@@ -197,7 +198,7 @@ export function ReputationFeed() {
           </p>
         </div>
         <div className="flex items-center gap-1.5" aria-hidden="true">
-          {(["reddit", "google", "yelp", "apartments", "bbb", "facebook"] as Source[]).map(
+          {(["reddit", "google", "yelp", "facebook"] as Source[]).map(
             (s) => (
               <span
                 key={s}
@@ -289,7 +290,7 @@ export function ReputationFeed() {
         }}
       >
         <p style={{ fontSize: 11, color: MUTED }}>
-          14 mentions · 9 positive · 3 neutral · 2 negative
+          128 reviews · 4.6 average · Google 74 · Yelp 26 · Reddit 18 · Facebook 10
         </p>
         <p
           style={{

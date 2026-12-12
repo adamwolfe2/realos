@@ -1,6 +1,14 @@
 "use client";
 
 import React, { useRef } from "react";
+import {
+  SAMPLE_DELTAS,
+  SAMPLE_LEAD_SHARES,
+  SAMPLE_OCCUPANCY_PCT,
+  SAMPLE_TOTALS,
+  channel,
+  costPerLead,
+} from "@/lib/marketing/sample-portfolio";
 import { motion, useInView, useReducedMotion } from "framer-motion";
 import {
   CalendarCheck,
@@ -18,7 +26,7 @@ import { GoogleMark, MetaMark } from "@/components/platform/artifacts/brand-logo
 // real labels (Leads (28d), Ad spend (28d), Tours scheduled (28d), Organic
 // visitors (28d), Active properties) + the Conversion funnel (Last 28 days),
 // Lead sources, and a recent-activity strip. Numbers are the canonical demo
-// funnel: 12,480 → 168 → 31 → 11 → 4. Landing v3: numbers count up once and
+// funnel: 12,480 → 168 → 31 → 11 → 4 (from lib/marketing/sample-portfolio). Landing v3: numbers count up once and
 // the bars grow with a stagger on first view — a dashboard waking up, not a
 // static slide. Reduced-motion renders the final state immediately.
 
@@ -29,21 +37,22 @@ const KPIS: Array<{
   label: string;
   to: number;
   prefix?: string;
+  suffix?: string;
   delta?: { value: string; dir: "up" | "down" };
 }> = [
-  { label: "Leads (28d)", to: 168, delta: { value: "14%", dir: "up" } },
-  { label: "Ad spend (28d)", to: 18240, prefix: "$", delta: { value: "6%", dir: "down" } },
-  { label: "Tours (28d)", to: 31, delta: { value: "8%", dir: "up" } },
-  { label: "Organic (28d)", to: 12480, delta: { value: "11%", dir: "up" } },
-  { label: "Properties", to: 4 },
+  { label: "Leads (28d)", to: SAMPLE_TOTALS.leads, delta: { value: `${SAMPLE_DELTAS.leads}%`, dir: "up" } },
+  { label: "Ad spend (28d)", to: SAMPLE_TOTALS.spend, prefix: "$", delta: { value: `${Math.abs(SAMPLE_DELTAS.spend)}%`, dir: "down" } },
+  { label: "Tours (28d)", to: SAMPLE_TOTALS.tours, delta: { value: `${SAMPLE_DELTAS.tours}%`, dir: "up" } },
+  { label: "Visitors (28d)", to: SAMPLE_TOTALS.visitors },
+  { label: "Occupancy", to: SAMPLE_OCCUPANCY_PCT, suffix: "%" },
 ];
 
 const FUNNEL = [
-  { label: "Website visitors", value: 12480, w: 100 },
-  { label: "Leads", value: 168, w: 62 },
-  { label: "Tours", value: 31, w: 38 },
-  { label: "Applications", value: 11, w: 22 },
-  { label: "Signed leases", value: 4, w: 12 },
+  { label: "Website visitors", value: SAMPLE_TOTALS.visitors, w: 100 },
+  { label: "Leads", value: SAMPLE_TOTALS.leads, w: 62 },
+  { label: "Tours", value: SAMPLE_TOTALS.tours, w: 38 },
+  { label: "Applications", value: SAMPLE_TOTALS.applications, w: 22 },
+  { label: "Signed leases", value: SAMPLE_TOTALS.leases, w: 12 },
 ];
 
 // Share of the 168 leads (28d) by source. Percentages sum to 100 — no
@@ -55,17 +64,17 @@ const SOURCES: Array<{
   color: string;
   mark: React.ReactNode;
 }> = [
-  { label: "Google Ads", share: 36, color: "#0043ce", mark: <GoogleMark size={12} /> },
-  { label: "Meta", share: 27, color: "#0f62fe", mark: <MetaMark size={12} /> },
-  { label: "Organic search", share: 18, color: "#4589ff", mark: <Search className="w-3 h-3" strokeWidth={2} style={{ color: "#6f6f6f" }} aria-hidden /> },
-  { label: "Resident referral", share: 10, color: "#78a9ff", mark: <UserPlus className="w-3 h-3" strokeWidth={2} style={{ color: "#6f6f6f" }} aria-hidden /> },
-  { label: "Direct / brand", share: 9, color: "#a6c8ff", mark: <Globe className="w-3 h-3" strokeWidth={2} style={{ color: "#6f6f6f" }} aria-hidden /> },
+  { label: "Google Ads", share: SAMPLE_LEAD_SHARES[0], color: "#0043ce", mark: <GoogleMark size={12} /> },
+  { label: "Meta", share: SAMPLE_LEAD_SHARES[1], color: "#0f62fe", mark: <MetaMark size={12} /> },
+  { label: "Organic search", share: SAMPLE_LEAD_SHARES[2], color: "#4589ff", mark: <Search className="w-3 h-3" strokeWidth={2} style={{ color: "#6f6f6f" }} aria-hidden /> },
+  { label: "Resident referral", share: SAMPLE_LEAD_SHARES[3], color: "#78a9ff", mark: <UserPlus className="w-3 h-3" strokeWidth={2} style={{ color: "#6f6f6f" }} aria-hidden /> },
+  { label: "Direct / brand", share: SAMPLE_LEAD_SHARES[4], color: "#a6c8ff", mark: <Globe className="w-3 h-3" strokeWidth={2} style={{ color: "#6f6f6f" }} aria-hidden /> },
 ];
 
 const ACTIVITY = [
   { icon: CalendarCheck, color: UP, text: "Tour booked overnight · Marcus T.", meta: "2:14 AM" },
   { icon: MessageSquare, color: BRAND, text: "New lead from chatbot · Taylor B.", meta: "6m ago" },
-  { icon: FileSignature, color: INK, text: "Lease signed · Google Ads · $68 CPL", meta: "Yesterday" },
+  { icon: FileSignature, color: INK, text: `Lease signed · Google Ads · $${costPerLead(channel("google"))} CPL`, meta: "Yesterday" },
 ];
 
 // A horizontal bar that grows to its width once on first view.
@@ -162,7 +171,7 @@ export function ScreenDashboard() {
               {k.label}
             </p>
             <p className="mt-1.5" style={{ fontFamily: "var(--font-mono)", fontSize: 24, fontWeight: 500, color: INK, letterSpacing: "-0.02em", fontVariantNumeric: "tabular-nums", lineHeight: "28px" }}>
-              <CountUp to={k.to} prefix={k.prefix ?? ""} locale duration={0.8} />
+              <CountUp to={k.to} prefix={k.prefix ?? ""} suffix={k.suffix ?? ""} locale duration={0.8} />
             </p>
             <div className="mt-1.5" style={{ height: 16 }}>
               {k.delta ? <Delta value={k.delta.value} dir={k.delta.dir} /> : null}

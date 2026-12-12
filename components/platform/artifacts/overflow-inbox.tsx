@@ -1,34 +1,30 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { SAMPLE_CAPTURE, SAMPLE_PROPERTY, SAMPLE_TOTALS, channel } from "@/lib/marketing/sample-portfolio";
 
 // ---------------------------------------------------------------------------
-// OverflowInbox — the hero artifact for /leads.
+// OverflowInbox, the hero artifact for /leads.
 //
-// Every row carries a source tag (Zillow / Realtor / Instagram
-// DM / Apartments.com / Site form / Voicemail / Email) and the property
-// the inquiry was about. That's the "every inquiry, every source, one
-// inbox" story.
+// Every row carries the capture method (Chatbot / Site form / Pop-up) and
+// the first-touch channel that brought the visitor in (Google Ads, Meta,
+// Organic search, Resident referral, Direct). Zillow and Apartments.com are
+// not tracked, so they never appear as a source. Counts come from the
+// canonical sample portfolio so the inbox agrees with the homepage report.
 // ---------------------------------------------------------------------------
 
-type Source =
-  | "Zillow"
-  | "Realtor"
-  | "Apartments.com"
-  | "Instagram DM"
-  | "Site form"
-  | "Voicemail"
-  | "Email";
+type Capture = (typeof SAMPLE_CAPTURE)[number]["label"];
 
 type Identity = {
   initials: string;
   name: string;
-  market: string;
-  property: string;
-  source: Source;
+  /** Home unit type the inquiry was about. */
+  interest: string;
+  capture: Capture;
+  /** First-touch channel label, as the dashboard shows it. */
+  via: string;
   hot: boolean;
   color: string;
-  photo: string;
 };
 
 type Inquiry = {
@@ -37,104 +33,18 @@ type Inquiry = {
   identity: Identity;
 };
 
-// Rotating pool of example inquiries across every source.
+const PROPERTY = SAMPLE_PROPERTY.shortName;
+
+// Rotating pool of sample inquiries at Student Central (Sample).
 const POOL: Omit<Inquiry, "id" | "ago">[] = [
-  {
-    identity: {
-      initials: "AM",
-      name: "Aisha Mahmoud",
-      market: "Miami",
-      property: "The Vista · PH-B",
-      source: "Instagram DM",
-      hot: true,
-      color: "#0f62fe",
-      photo: "https://randomuser.me/api/portraits/women/45.jpg",
-    },
-  },
-  {
-    identity: {
-      initials: "JR",
-      name: "Jordan Reyes",
-      market: "Brooklyn",
-      property: "412 Elm · 2BR",
-      source: "Zillow",
-      hot: true,
-      color: "#4589ff",
-      photo: "https://randomuser.me/api/portraits/men/41.jpg",
-    },
-  },
-  {
-    identity: {
-      initials: "DC",
-      name: "Derek Chen",
-      market: "Manhattan",
-      property: "88 Greene · 1BR",
-      source: "Realtor",
-      hot: false,
-      color: "#4589ff",
-      photo: "https://randomuser.me/api/portraits/men/52.jpg",
-    },
-  },
-  {
-    identity: {
-      initials: "EP",
-      name: "Elena Park",
-      market: "Austin",
-      property: "Riverbend · 2BR",
-      source: "Apartments.com",
-      hot: false,
-      color: "var(--color-muted-foreground)",
-      photo: "https://randomuser.me/api/portraits/women/68.jpg",
-    },
-  },
-  {
-    identity: {
-      initials: "TG",
-      name: "Tyler Grant",
-      market: "Denver",
-      property: "The Maxwell · 1BR",
-      source: "Email",
-      hot: true,
-      color: "#0f62fe",
-      photo: "https://randomuser.me/api/portraits/men/29.jpg",
-    },
-  },
-  {
-    identity: {
-      initials: "RN",
-      name: "Rohan Nair",
-      market: "Los Angeles",
-      property: "8th & Hill · 3BR",
-      source: "Voicemail",
-      hot: true,
-      color: "#4589ff",
-      photo: "https://randomuser.me/api/portraits/men/85.jpg",
-    },
-  },
-  {
-    identity: {
-      initials: "LC",
-      name: "Lila Cohen",
-      market: "Chicago",
-      property: "Parkway 220 · 2BR",
-      source: "Site form",
-      hot: false,
-      color: "var(--color-muted-foreground)",
-      photo: "https://randomuser.me/api/portraits/women/22.jpg",
-    },
-  },
-  {
-    identity: {
-      initials: "BO",
-      name: "Ben Okafor",
-      market: "San Diego",
-      property: "Coastline · oceanfront",
-      source: "Instagram DM",
-      hot: true,
-      color: "#0f62fe",
-      photo: "https://randomuser.me/api/portraits/men/36.jpg",
-    },
-  },
+  { identity: { initials: "AM", name: "Aisha M.", interest: "2BR · fall", capture: "Chatbot", via: channel("google").label, hot: true, color: "#0f62fe" } },
+  { identity: { initials: "JR", name: "Jordan R.", interest: "Studio · fall", capture: "Site form", via: channel("meta").label, hot: true, color: "#4589ff" } },
+  { identity: { initials: "DC", name: "Derek C.", interest: "1BR · spring", capture: "Pop-up", via: channel("organic").label, hot: false, color: "#4589ff" } },
+  { identity: { initials: "EP", name: "Elena P.", interest: "2BR · fall", capture: "Chatbot", via: channel("referral").label, hot: false, color: "var(--color-muted-foreground)" } },
+  { identity: { initials: "TG", name: "Tyler G.", interest: "Studio · fall", capture: "Site form", via: channel("google").label, hot: true, color: "#0f62fe" } },
+  { identity: { initials: "RN", name: "Rohan N.", interest: "3BR · fall", capture: "Chatbot", via: channel("direct").label, hot: true, color: "#4589ff" } },
+  { identity: { initials: "LC", name: "Lila C.", interest: "1BR · fall", capture: "Pop-up", via: channel("meta").label, hot: false, color: "var(--color-muted-foreground)" } },
+  { identity: { initials: "BO", name: "Ben O.", interest: "2BR · spring", capture: "Chatbot", via: channel("organic").label, hot: true, color: "#0f62fe" } },
 ];
 
 const ACCENT = "#0f62fe";
@@ -181,7 +91,7 @@ export function OverflowInbox() {
     return () => clearInterval(id);
   }, []);
 
-  const baseCount = 1247;
+  const baseCount = SAMPLE_TOTALS.leads;
   const captured = baseCount + tick;
 
   return (
@@ -218,7 +128,7 @@ export function OverflowInbox() {
               fontWeight: 600,
             }}
           >
-            Example data · overflow inbox
+            Sample data · {PROPERTY} lead inbox
           </span>
         </div>
         <div className="text-right">
@@ -245,7 +155,7 @@ export function OverflowInbox() {
               marginTop: "2px",
             }}
           >
-            Captured · this week
+            Leads · last 28 days
           </p>
         </div>
       </div>
@@ -275,17 +185,7 @@ export function OverflowInbox() {
             fontWeight: 500,
           }}
         >
-          7 sources · 1 inbox · sorted by intent
-        </span>
-        <span
-          style={{
-            fontFamily: "var(--font-mono)",
-            fontSize: "9.5px",
-            color: ACCENT,
-            fontWeight: 600,
-          }}
-        >
-          ↗ Open inbox
+          3 capture methods · 5 tracked sources · sorted by score
         </span>
       </div>
 
@@ -320,17 +220,22 @@ function InquiryRow({
         transition: "background-color 1400ms ease",
       }}
     >
-      <img
-        src={id.photo}
-        alt={id.name}
-        className="flex-shrink-0"
+      <span
+        aria-hidden
+        className="flex-shrink-0 inline-flex items-center justify-center"
         style={{
           width: "30px",
           height: "30px",
-          objectFit: "cover",
           borderRadius: "50%",
+          backgroundColor: "#eef1f8",
+          color: ACCENT,
+          fontFamily: "var(--font-sans)",
+          fontSize: "11px",
+          fontWeight: 600,
         }}
-      />
+      >
+        {id.initials}
+      </span>
 
       <div className="flex-1 min-w-0">
         <div className="flex items-center gap-2 flex-wrap">
@@ -346,7 +251,7 @@ function InquiryRow({
           >
             {id.name}
           </span>
-          <SourceTag source={id.source} />
+          <SourceTag source={id.capture} />
           {id.hot && (
             <span
               style={{
@@ -375,10 +280,10 @@ function InquiryRow({
             transition: "all 400ms ease",
           }}
         >
-          {id.market} ·{" "}
           <span style={{ color: INK, fontFamily: "var(--font-mono)", fontSize: "11px" }}>
-            {id.property}
-          </span>
+            {id.interest}
+          </span>{" "}
+          · first touch {id.via}
         </p>
       </div>
 
@@ -404,7 +309,7 @@ function InquiryRow({
   );
 }
 
-function SourceTag({ source }: { source: Source }) {
+function SourceTag({ source }: { source: Capture }) {
   return (
     <span
       style={{

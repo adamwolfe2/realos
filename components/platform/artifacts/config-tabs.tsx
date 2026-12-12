@@ -2,10 +2,19 @@
 
 import React, { useEffect, useState } from "react";
 import {
-  MetaMark, GoogleMark, TikTokMark, SlackMark, CalcomMark,
+  MetaMark, GoogleMark, SlackMark, CalcomMark,
   ResendMark, GA4Mark, AppFolioMark, ChatGPTMark, PerplexityMark, ClaudeMark,
   GeminiMark, VercelMark, FigmaMark,
 } from "./brand-logos";
+import {
+  SAMPLE_COST_PER_LEASE,
+  SAMPLE_DELTAS,
+  SAMPLE_PORTFOLIO,
+  SAMPLE_PRIOR,
+  SAMPLE_PRIOR_COST_PER_LEASE,
+  SAMPLE_PROPERTY,
+  SAMPLE_TOTALS,
+} from "@/lib/marketing/sample-portfolio";
 
 const ACCENT = "#0f62fe";
 const INK = "#161616";
@@ -40,6 +49,8 @@ type Step = {
   footer: string;
 };
 
+const PORTFOLIO_UNITS = SAMPLE_PORTFOLIO.reduce((n, p) => n + p.units, 0);
+
 const STEPS: Step[] = [
   {
     key: "intake",
@@ -50,10 +61,10 @@ const STEPS: Step[] = [
     countLabel: "Items captured",
     rows: [
       { label: "Your brand",           value: "Colors, voice, logos locked in",            icon: "brand",     logos: [<FigmaMark key="fig" size={16} />] },
-      { label: "Your properties",      value: "4 buildings, 612 units",                     icon: "home",      logos: [<AppFolioMark key="af" size={16} />] },
-      { label: "Your markets",         value: "Austin, NYU, Boulder",                       icon: "home" },
+      { label: "Your properties",      value: `${SAMPLE_PORTFOLIO.length} buildings, ${PORTFOLIO_UNITS} units`,                     icon: "home",      logos: [<AppFolioMark key="af" size={16} />] },
+      { label: "Your markets",         value: SAMPLE_PROPERTY.city,                       icon: "home" },
       { label: "Your leasing system",  value: "We connect to what's already running",       icon: "handshake", logos: [<AppFolioMark key="af2" size={16} />] },
-      { label: "Your channels",        value: "Where your traffic comes from",              icon: "ads",       logos: [<MetaMark key="m" size={16} />, <GoogleMark key="g" size={16} />, <TikTokMark key="t" size={16} />] },
+      { label: "Your channels",        value: "Where your traffic comes from",              icon: "ads",       logos: [<MetaMark key="m" size={16} />, <GoogleMark key="g" size={16} />] },
       { label: "Your team",            value: "Who gets the hot-lead ping",                 icon: "phone",     logos: [<SlackMark key="s" size={16} />, <ResendMark key="r" size={16} />] },
       { label: "Your workflow",        value: "Converting leads to tours to applications",  icon: "check" },
       { label: "Your contract",        value: "Free trial, month-to-month, maximum flexibility", icon: "shield" },
@@ -71,7 +82,7 @@ const STEPS: Step[] = [
       { label: "Data analytics",                       value: "Every channel's numbers, one dashboard",     icon: "report", logos: [<GA4Mark key="ga" size={16} />, <AppFolioMark key="af" size={16} />] },
       { label: "Custom site (optional)",               value: "Your domain, capturing every visit",         icon: "home",   logos: [<VercelMark key="v" size={16} />, <FigmaMark key="fig" size={16} />] },
       { label: "AI chatbot (optional)",                value: "Trained on each individual property",        icon: "chat",   logos: [<ClaudeMark key="cl" size={16} />] },
-      { label: "Ad campaigns (optional)",              value: "Tracked in your dashboard",                  icon: "ads",    logos: [<MetaMark key="m" size={16} />, <GoogleMark key="g" size={16} />, <TikTokMark key="t" size={16} />] },
+      { label: "Ad campaigns (optional)",              value: "Tracked in your dashboard",                  icon: "ads",    logos: [<MetaMark key="m" size={16} />, <GoogleMark key="g" size={16} />] },
       { label: "AI discovery (optional)",              value: "Pages written to be cited",                  icon: "search", logos: [<ChatGPTMark key="c" size={16} />, <PerplexityMark key="p" size={16} />, <ClaudeMark key="cl2" size={16} />, <GeminiMark key="gem" size={16} />] },
       { label: "Reputation management (optional)",     value: "Live mentions and review monitoring",        icon: "shield", logos: [<GoogleMark key="g2" size={16} />] },
       { label: "Keyword optimization (optional)",      value: "AI-guided effective keyword rankings",       icon: "search", logos: [<GoogleMark key="g3" size={16} />] },
@@ -89,7 +100,7 @@ const STEPS: Step[] = [
       { label: "Custom LeaseStack",       value: "Live, indexed, and tracking",                 icon: "shield", logos: [<VercelMark key="v" size={16} />, <GA4Mark key="ga" size={16} />] },
       { label: "Automated reports",       value: "First weekly insights delivered to your team", icon: "report", logos: [<ResendMark key="r" size={16} />] },
       { label: "AI recommendations",      value: "Daily actions, prioritized by impact",         icon: "check",  logos: [<ClaudeMark key="cl" size={16} />] },
-      { label: "Channel monitoring",      value: "Anomalies flagged across every source",        icon: "ads",    logos: [<MetaMark key="m" size={16} />, <GoogleMark key="g2" size={16} />, <TikTokMark key="t" size={16} />] },
+      { label: "Channel monitoring",      value: "Anomalies flagged across every source",        icon: "ads",    logos: [<MetaMark key="m" size={16} />, <GoogleMark key="g2" size={16} />] },
       { label: "AI search discovery",     value: "Your pages being indexed and quoted",          icon: "search", logos: [<ChatGPTMark key="c" size={16} />, <PerplexityMark key="p" size={16} />, <ClaudeMark key="cl2" size={16} />, <GeminiMark key="gem" size={16} />, <GoogleMark key="g3" size={16} />] },
       { label: "Keyword insights",        value: "Ranking opportunities surfaced weekly",        icon: "search", logos: [<GoogleMark key="g4" size={16} />] },
       { label: "Operator access",         value: "Live dashboards open to your team",            icon: "mail",   logos: [<SlackMark key="s" size={16} />, <ResendMark key="r2" size={16} />] },
@@ -102,14 +113,14 @@ const STEPS: Step[] = [
     title: "Weekly",
     heading: "Monday mornings, the Operator Report",
     headingSub: "One PDF of insights. Live dashboards open whenever you want to dig deeper.",
-    countLabel: "This week's snapshot",
+    countLabel: "Last 28 days, sample data",
     rows: [
-      { label: "New leads",          value: "168, up 12% vs last week",     icon: "check",  delta: "up",        logos: [<MetaMark key="m" size={16} />, <GoogleMark key="g" size={16} />, <TikTokMark key="t" size={16} />] },
-      { label: "Tours booked",       value: "31, up 4% vs last week",       icon: "cal",    delta: "up",        logos: [<CalcomMark key="c" size={16} />] },
-      { label: "Applications",       value: "11, up 9% vs last week",       icon: "mail",   delta: "up",        logos: [<AppFolioMark key="af" size={16} />] },
-      { label: "Leases signed",      value: "4, up 1 vs last week",         icon: "home",   delta: "up",        logos: [<AppFolioMark key="af2" size={16} />] },
-      { label: "Cost per lease",     value: "$948, down 11% vs last month", icon: "report", delta: "down-good" },
-      { label: "AI recommendations", value: "3 new actions for this week",   icon: "check",  logos: [<ClaudeMark key="cl" size={16} />] },
+      { label: "New leads",          value: `${SAMPLE_TOTALS.leads}, up ${SAMPLE_DELTAS.leads}% vs prior 28 days`,     icon: "check",  delta: "up",        logos: [<MetaMark key="m" size={16} />, <GoogleMark key="g" size={16} />] },
+      { label: "Tours booked",       value: `${SAMPLE_TOTALS.tours}, up ${SAMPLE_DELTAS.tours}% vs prior 28 days`,       icon: "cal",    delta: "up",        logos: [<CalcomMark key="c" size={16} />] },
+      { label: "Applications",       value: `${SAMPLE_TOTALS.applications} from ${SAMPLE_TOTALS.tours} tours`,       icon: "mail",   delta: "up",        logos: [<AppFolioMark key="af" size={16} />] },
+      { label: "Leases signed",      value: `${SAMPLE_TOTALS.leases}, up from ${SAMPLE_PRIOR.leases}`,         icon: "home",   delta: "up",        logos: [<AppFolioMark key="af2" size={16} />] },
+      { label: "Cost per lease",     value: `$${SAMPLE_COST_PER_LEASE.toLocaleString()}, down from $${SAMPLE_PRIOR_COST_PER_LEASE.toLocaleString()}`, icon: "report", delta: "down-good" },
+      { label: "Insights to review", value: "3 numbers worth a look this week", icon: "check",  logos: [<ClaudeMark key="cl" size={16} />] },
       { label: "Delivered to",       value: "Operator and GM, Monday 7am",  icon: "mail",   logos: [<ResendMark key="r" size={16} />, <SlackMark key="s" size={16} />] },
     ],
     footer: "One weekly report. Open your live dashboards anytime to dig deeper.",
