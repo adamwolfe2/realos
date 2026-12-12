@@ -20,6 +20,7 @@ export function PlatformFooter() {
         { label: "Product",     href: "/features" },
         { label: "Pricing",     href: "/pricing" },
         { label: "See it live", href: "/demo" },
+        { label: "Win new owners", href: "/win-new-doors" },
       ],
     },
     {
@@ -33,8 +34,10 @@ export function PlatformFooter() {
     {
       heading: "Get started",
       links: [
-        { label: "Free audit",       href: "/audit" },
-        { label: "Start free trial", href: "/sign-up" },
+        { label: "Free audit",              href: "/audit" },
+        { label: "Catch after-hours leads", href: "/get-leads" },
+        { label: "Where to start",          href: "/start" },
+        { label: "Start free trial",        href: "/sign-up" },
         { label: "Book a demo", href: getBookDemoHref(), external: isExternalBookDemoHref() },
         { label: "Sign in",     href: "/sign-in" },
       ],
