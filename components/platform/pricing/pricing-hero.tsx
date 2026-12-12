@@ -56,7 +56,7 @@ export function PricingHero() {
             className="text-4xl md:text-5xl lg:text-6xl font-semibold leading-[1.05] tracking-tight"
             style={{ color: "var(--color-ink)" }}
           >
-            Three plans.
+            Four plans.
             <br />
             <span style={{ color: "var(--color-primary)" }}>Priced per property.</span>
           </h1>

@@ -16,8 +16,8 @@ import { Plus, Minus } from "lucide-react";
 
 const FAQS: Array<{ q: string; a: string }> = [
   {
-    q: "How does this compare to a marketing-agency retainer?",
-    a: "A typical residential leasing-marketing retainer runs $3,500 to $8,000 per property per month and gives you a deck of impressions, clicks, and reach. LeaseStack starts at $499 per property per month on Foundation, and you get a full read on every channel your spend is touching plus a written recommendation on what to do about it. The math is straightforward: we replace your retainer and give you more insights for a more economical monthly fee.",
+    q: "Can I keep working with my agency?",
+    a: "Yes. Your agency keeps running your campaigns. Foundation shows weekly spend, traffic, and lead sources. Growth adds the link to signed leases, so you can ask your agency about campaigns that brought in leads but no leases.",
   },
   {
     q: "What is the free trial, exactly?",
@@ -72,9 +72,8 @@ export function PricingFaq() {
               lineHeight: 1.6,
             }}
           >
-            Cost versus a traditional marketing-agency retainer, what is
-            included, integrations, and the rest. Everything else is faster on
-            a call.
+            See how LeaseStack works with your vendors, what each plan
+            includes, and what happens during the trial.
           </p>
         </div>
 

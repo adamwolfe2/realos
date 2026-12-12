@@ -1,11 +1,11 @@
 export const MANAGED_ADS_DESCRIPTION =
-  "Geo-fenced campaigns, creative studio, weekly performance reviews. Google, Meta, LinkedIn, and TikTok, managed end-to-end.";
+  "Track Google Ads and Meta spend alongside tours and signed leases. Compare cost per lease by campaign while your team runs the ads.";
 
 export const ADS_ATTRIBUTION_HEADLINE =
-  "Every dollar mapped to a signed lease, not an impression.";
+  "Which ads led to signed leases?";
 
 export const ADS_CREATIVE_REFRESH_CLAIM =
-  "Geo-fenced campaigns per property with weekly creative refresh";
+  "Compare tours and signed leases by campaign";
 
 export const TERMS_SOFTWARE_SERVICE_CLAIM =
   "software-as-a-service platform that tracks leasing signals for property operators.";

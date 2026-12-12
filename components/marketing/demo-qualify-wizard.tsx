@@ -25,6 +25,16 @@ import { parseCalSlug } from "./cal-demo-modal";
 
 type Step = 1 | 2 | 3;
 
+const demoModuleKeys = new Set<keyof IntakeModules>([
+  "website",
+  "leadCapture",
+  "chatbot",
+  "seo",
+  "email",
+  "referrals",
+]);
+const demoModules = MODULE_CATALOG.filter(({ key }) => demoModuleKeys.has(key));
+
 // "telegraph-commons.com" → "Telegraph Commons". Best-effort display name
 // for the IntakeSubmission row; the admin queue needs SOMETHING readable
 // and we deliberately keep the form at three fields.
@@ -151,7 +161,7 @@ export function DemoQualifyWizard() {
               Your answers are in.
             </p>
             <p className="mt-2 text-[13px]" style={{ color: "#64748B" }}>
-              Scheduling is temporarily unavailable — we&apos;ll email you at{" "}
+              Scheduling is temporarily unavailable. We&apos;ll email you at{" "}
               <span className="font-medium">{email.trim()}</span> to set up
               the call.
             </p>
@@ -167,11 +177,11 @@ export function DemoQualifyWizard() {
       <div key="step-2" className="ls-page-fade">
         <StepHeader
           step={2}
-          title="What would move the needle most?"
-          subtitle="Pick as many as you like — we'll focus the call on these."
+          title="What would you like to see?"
+          subtitle="Choose one or more topics for your demo."
         />
         <div className="ls-stagger grid grid-cols-1 gap-3 sm:grid-cols-2">
-          {MODULE_CATALOG.map((m) => {
+          {demoModules.map((m) => {
             const active = selected.has(m.key);
             return (
               <button
@@ -243,7 +253,7 @@ export function DemoQualifyWizard() {
             {submitting ? (
               <Loader2 className="h-4 w-4 animate-spin" />
             ) : null}
-            Next — pick a time
+            Next, pick a time
             <ArrowRight className="h-4 w-4" />
           </button>
         </div>
@@ -257,7 +267,7 @@ export function DemoQualifyWizard() {
       <StepHeader
         step={1}
         title="Tell us who you are"
-        subtitle="Three fields, then two questions, then you pick a time."
+        subtitle="Enter your details, choose what to see, then pick a time."
       />
       <form
         onSubmit={(e) => {
