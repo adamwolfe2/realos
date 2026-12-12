@@ -6,6 +6,7 @@ import {
   SAMPLE_PROPERTY,
   SAMPLE_TOTALS,
   channel,
+  fmt,
 } from "@/lib/marketing/sample-portfolio";
 import {
   MessageSquare,
@@ -81,12 +82,12 @@ function MBriefing() {
 function MDashboard() {
   const kpis = [
     { l: "Leads (28d)", v: String(SAMPLE_TOTALS.leads), d: { value: `${SAMPLE_DELTAS.leads}%`, dir: "up" as const } },
-    { l: "Ad spend (28d)", v: `$${SAMPLE_TOTALS.spend.toLocaleString()}`, d: { value: `${Math.abs(SAMPLE_DELTAS.spend)}%`, dir: "down" as const } },
+    { l: "Ad spend (28d)", v: `$${fmt(SAMPLE_TOTALS.spend)}`, d: { value: `${Math.abs(SAMPLE_DELTAS.spend)}%`, dir: "down" as const } },
     { l: "Tours (28d)", v: String(SAMPLE_TOTALS.tours), d: { value: `${SAMPLE_DELTAS.tours}%`, dir: "up" as const } },
     { l: "Occupancy", v: `${SAMPLE_OCCUPANCY_PCT}%`, d: { value: `${SAMPLE_PROPERTY.onNotice} on notice`, dir: "down" as const } },
   ];
   const funnel = [
-    { l: "Visitors", v: SAMPLE_TOTALS.visitors.toLocaleString(), w: 100 },
+    { l: "Visitors", v: fmt(SAMPLE_TOTALS.visitors), w: 100 },
     { l: "Leads", v: String(SAMPLE_TOTALS.leads), w: 62 },
     { l: "Tours", v: String(SAMPLE_TOTALS.tours), w: 38 },
     { l: "Applications", v: String(SAMPLE_TOTALS.applications), w: 22 },

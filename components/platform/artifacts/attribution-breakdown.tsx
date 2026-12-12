@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { Globe, Search, UserPlus } from "lucide-react";
 import { GoogleMark, MetaMark } from "./brand-logos";
-import { SAMPLE_CHANNELS, SAMPLE_COST_PER_LEASE, type SampleChannelKey } from "@/lib/marketing/sample-portfolio";
+import { SAMPLE_CHANNELS, SAMPLE_COST_PER_LEASE, fmt, type SampleChannelKey } from "@/lib/marketing/sample-portfolio";
 
 // ---------------------------------------------------------------------------
 // AttributionBreakdown — channel → spend → leads → tours → leases waterfall.
@@ -72,18 +72,12 @@ const CHANNELS: Channel[] = SAMPLE_CHANNELS.map((c) => ({
 // All-in: tracked media spend over every lease, organic included.
 const CAC = SAMPLE_COST_PER_LEASE;
 
-// Mount animation duration. The whole card "draws in" over this window
-// (bars from 0 → width, every number from 0 → target). Tuned to feel
-// like a real-time analytics surface settling, not a screenshot. Norman
-// 2026-05-21: every motion stays inside the brand-blue ramp; no flashy
-// easing curves that read as "marketing site," just measurement.
-const MOUNT_ANIM_MS = 1400; // bar draw-in is CSS only; numbers are final in the SSR HTML
+// Bar draw-in duration (CSS only). Numbers are final in the server HTML, so
+// nothing counts up and nothing flashes at hydration.
+const MOUNT_ANIM_MS = 1400;
 
 export function AttributionBreakdown() {
   const [active, setActive] = useState(0);
-
-  // Single shared progress drives every animated value on the card.
-  const progress = 1; // final values render on the server
 
   useEffect(() => {
     const id = setInterval(() => {
@@ -98,14 +92,6 @@ export function AttributionBreakdown() {
 
   // Bar widths anchored to the largest spend so visual proportions are honest.
   const maxSpend = Math.max(...CHANNELS.map((c) => c.spend));
-
-  // Helpers — every animated number ramps from 0 → target on mount.
-  // Using Math.round keeps the count-up visually integer-clean; the
-  // final value is correct because progress lands exactly at 1.
-  const animInt = (target: number) => Math.round(target * progress);
-  // Animated currency lazily formats so tabular-nums in the SVG-less
-  // numeric font still looks clean during the count-up.
-  const animCurrency = (target: number) => animInt(target).toLocaleString();
 
   return (
     <div
@@ -157,7 +143,7 @@ export function AttributionBreakdown() {
               lineHeight: 1,
             }}
           >
-            ${animCurrency(CAC)}
+            ${fmt(CAC)}
           </p>
           <p
             className="hidden sm:block"
@@ -181,9 +167,6 @@ export function AttributionBreakdown() {
         {CHANNELS.map((c, i) => {
           const isActive = i === active;
           const pct = (c.spend / maxSpend) * 100;
-          // Numbers are final in the server HTML. Only the bar draw-in
-          // animates, and it is pure CSS so nothing flashes at hydration.
-          const rowProgress = 1;
           return (
             <li
               key={c.name}
@@ -227,7 +210,7 @@ export function AttributionBreakdown() {
                     fontWeight: 600,
                   }}
                 >
-                  ${Math.round(c.spend * rowProgress).toLocaleString()}
+                  ${fmt(c.spend)}
                 </span>
               </div>
 
@@ -265,10 +248,10 @@ export function AttributionBreakdown() {
                     textAlign: "right",
                   }}
                 >
-                  {Math.round(c.leads * rowProgress)} ·{" "}
-                  {Math.round(c.tours * rowProgress)} ·{" "}
+                  {c.leads} ·{" "}
+                  {c.tours} ·{" "}
                   <span style={{ color: SUCCESS, fontWeight: 700 }}>
-                    {Math.round(c.leases * rowProgress)}L
+                    {c.leases}L
                   </span>
                 </span>
               </div>
@@ -316,11 +299,11 @@ export function AttributionBreakdown() {
               ) : (
                 <>
                   <span style={{ fontFamily: "var(--font-mono)", fontWeight: 700 }}>
-                    ${animInt(cpl)}
+                    ${cpl}
                   </span>
                   <span style={{ color: MUTED }}> CPL · </span>
                   <span style={{ fontFamily: "var(--font-mono)", color: ACCENT, fontWeight: 700 }}>
-                    ${animCurrency(cac)}
+                    ${fmt(cac)}
                   </span>
                   <span style={{ color: MUTED }}> per signed lease</span>
                 </>

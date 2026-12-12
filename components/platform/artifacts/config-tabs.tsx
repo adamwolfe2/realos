@@ -14,6 +14,7 @@ import {
   SAMPLE_PRIOR_COST_PER_LEASE,
   SAMPLE_PROPERTY,
   SAMPLE_TOTALS,
+  fmt,
 } from "@/lib/marketing/sample-portfolio";
 
 const ACCENT = "#0f62fe";
@@ -119,7 +120,7 @@ const STEPS: Step[] = [
       { label: "Tours booked",       value: `${SAMPLE_TOTALS.tours}, up ${SAMPLE_DELTAS.tours}% vs prior 28 days`,       icon: "cal",    delta: "up",        logos: [<CalcomMark key="c" size={16} />] },
       { label: "Applications",       value: `${SAMPLE_TOTALS.applications} from ${SAMPLE_TOTALS.tours} tours`,       icon: "mail",   delta: "up",        logos: [<AppFolioMark key="af" size={16} />] },
       { label: "Leases signed",      value: `${SAMPLE_TOTALS.leases}, up from ${SAMPLE_PRIOR.leases}`,         icon: "home",   delta: "up",        logos: [<AppFolioMark key="af2" size={16} />] },
-      { label: "Cost per lease",     value: `$${SAMPLE_COST_PER_LEASE.toLocaleString()}, down from $${SAMPLE_PRIOR_COST_PER_LEASE.toLocaleString()}`, icon: "report", delta: "down-good" },
+      { label: "Cost per lease",     value: `$${fmt(SAMPLE_COST_PER_LEASE)}, down from $${fmt(SAMPLE_PRIOR_COST_PER_LEASE)}`, icon: "report", delta: "down-good" },
       { label: "Insights to review", value: "3 numbers worth a look this week", icon: "check",  logos: [<ClaudeMark key="cl" size={16} />] },
       { label: "Delivered to",       value: "Operator and GM, Monday 7am",  icon: "mail",   logos: [<ResendMark key="r" size={16} />, <SlackMark key="s" size={16} />] },
     ],

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { SAMPLE_CAPTURE, SAMPLE_PROPERTY, SAMPLE_TOTALS, channel } from "@/lib/marketing/sample-portfolio";
+import { SAMPLE_CAPTURE, SAMPLE_PROPERTY, SAMPLE_TOTALS, channel, fmt } from "@/lib/marketing/sample-portfolio";
 
 // ---------------------------------------------------------------------------
 // OverflowInbox, the hero artifact for /leads.
@@ -141,7 +141,7 @@ export function OverflowInbox() {
               fontVariantNumeric: "tabular-nums",
             }}
           >
-            {captured.toLocaleString()}
+            {fmt(captured)}
           </p>
           <p
             style={{
