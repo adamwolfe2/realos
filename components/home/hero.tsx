@@ -1,6 +1,7 @@
 import Link from "next/link";
+import { ArrowDown, ArrowRight } from "lucide-react";
 import { MARKETING } from "@/lib/copy/marketing";
-import { BookDemoLink } from "@/components/marketing/book-demo-link";
+import { CASE_STUDY_PATH, SG_CASE_STUDY } from "@/lib/case-study/sg-real-estate";
 import { SectionShell } from "./section-shell";
 import { Atmosphere } from "./atmosphere";
 import { Mark } from "./mark";
@@ -9,19 +10,24 @@ import { ReportSnapshotMock } from "./report-snapshot-mock";
 import { IntegrationsStrip } from "./integrations-strip";
 
 // ---------------------------------------------------------------------------
-// Hero — landing v3 item 5: the abstract signal-flow diagram is gone. A
-// first-time visitor sees the ACTUAL dashboard in the first viewport — KPI
-// tiles, the visitor→lease funnel, lead sources, live activity — inside a
-// browser frame that settles into place once (no infinite loop). Numbers
-// count up and bars grow on first view; below md the readable phone-width
-// dashboard rides in the same chrome.
+// Hero (funnel clarity, 2026-12-11). In one screen: what LeaseStack does in
+// plain words, for whom, ONE primary action (the free audit), the doors, and
+// real customer proof. The product frame below is the concrete example and is
+// the only place the snapshot mock appears on the page.
 // ---------------------------------------------------------------------------
 
+const INK = "#161616";
+const BODY = "#525252";
+const MUTED = "#6f6f6f";
+const HAIR = "#e0e0e0";
+
 export function Hero() {
+  const { hero } = MARKETING.home;
+  const { items, owners } = MARKETING.doors;
+
   return (
     <SectionShell bg="#FFFFFF">
-      <div className="relative pt-16 md:pt-20 pb-14 md:pb-16">
-        {/* Atmosphere + faint blue wash behind the diagram. */}
+      <div className="relative pt-10 md:pt-12 pb-14 md:pb-16">
         <div
           aria-hidden
           className="absolute inset-0 pointer-events-none"
@@ -36,73 +42,226 @@ export function Hero() {
           <h1
             className="mx-auto"
             style={{
-              color: "#161616",
+              color: INK,
               fontFamily: "var(--font-display)",
-              // Landing v3 phone QA (Adam 2026-07-23): H1 fills the hero.
-              fontSize: "clamp(46px, 7.4vw, 92px)",
+              fontSize: "clamp(38px, 5.2vw, 70px)",
               fontWeight: 550,
-              lineHeight: 1.02,
+              lineHeight: 1.04,
               letterSpacing: "-0.04em",
-              maxWidth: "1020px",
+              maxWidth: "1100px",
+              textWrap: "balance",
             }}
           >
-            Every lead, tour, and lease.
-            <br />
-            <Mark>One system.</Mark>
+            {hero.headline} <Mark>{hero.highlight}</Mark>
           </h1>
 
           <p
-            className="mt-6 md:mt-7 mx-auto"
+            className="mt-5 mx-auto"
             style={{
-              color: "#6f6f6f",
+              color: BODY,
               fontFamily: "var(--font-sans)",
               fontSize: "18px",
-              lineHeight: 1.6,
-              maxWidth: "620px",
+              lineHeight: 1.55,
+              maxWidth: "720px",
+              textWrap: "pretty",
             }}
           >
-            {MARKETING.home.hero.subhead}
+            {hero.subhead}
           </p>
 
-          <div className="mt-8 flex flex-col items-stretch sm:flex-row sm:items-center justify-center gap-3">
-            {/* Free audit leads (2026-10-05): it shows a prospect their own
-                property in under a minute, no call or signup. The trial
-                stays in the nav and the closing CTA. */}
+          <div className="mt-6 flex flex-col items-stretch sm:items-center">
             <Link
-              href="/audit"
-              className="btn-primary sm:w-auto"
-              style={{ display: "flex", justifyContent: "center" }}
+              href={hero.primaryHref}
+              className="btn-primary"
+              style={{ minHeight: 50, padding: "13px 26px", fontSize: 16 }}
             >
-              Get a free property audit
+              {hero.primaryCta}
+              <ArrowRight size={16} strokeWidth={2} className="ml-2" aria-hidden />
             </Link>
-            <BookDemoLink
-              className="btn-secondary sm:w-auto"
-              style={{ display: "flex", justifyContent: "center" }}
+            <p
+              className="mt-2.5"
+              style={{ color: MUTED, fontFamily: "var(--font-sans)", fontSize: 14 }}
             >
-              Book a demo
-            </BookDemoLink>
+              {hero.primaryNote}{" "}
+              <Link
+                href={hero.chooserHref}
+                className="underline underline-offset-4 decoration-[#c6c6c6] hover:decoration-[#0f62fe]"
+                style={{ color: INK, whiteSpace: "nowrap" }}
+              >
+                {hero.chooserCta}
+              </Link>
+            </p>
           </div>
 
-          {/* Proof strip removed per Adam 2026-07-23 (screenshot: "remove
-              this"). The dashboard frame below is the proof now. */}
-          {/* Hero visual = the Marketing & Performance Snapshot (Adam
-              2026-07-23: "use that report as the main HERO dashboard").
-              Same artifact closes the page in ReportFeature — top and
-              bottom bookend on one consistent shot. */}
-          <div className="mt-10 md:mt-12">
+          <HeroDoors items={items} owners={owners} />
+
+          <ProofBar className="mt-4" />
+
+          <div className="mt-8 md:mt-10">
             <FrameSettle>
               <ReportSnapshotMock />
             </FrameSettle>
           </div>
 
-          {/* Integrations — directly under the hero dashboard (Adam
-              2026-07-23): right after seeing the product, prove it speaks
-              to the stack they already run. */}
           <div className="mt-14 md:mt-16">
             <IntegrationsStrip />
           </div>
         </div>
       </div>
     </SectionShell>
+  );
+}
+
+// The doors, one line each. The two product doors jump to their card further
+// down the page; the management-company door is a quieter third row.
+function HeroDoors({
+  items,
+  owners,
+}: {
+  items: typeof MARKETING.doors.items;
+  owners: typeof MARKETING.doors.owners;
+}) {
+  return (
+    <nav
+      aria-label="Where to start"
+      className="mt-7 mx-auto text-left"
+      style={{
+        backgroundColor: "#FFFFFF",
+        border: `1px solid ${HAIR}`,
+        borderRadius: 2,
+      }}
+    >
+      <div className="grid grid-cols-1 sm:grid-cols-2">
+        {items.map((door, i) => (
+          <a
+            key={door.id}
+            href={`#${door.id}`}
+            className={`group flex items-center justify-between gap-4 px-4 py-3.5 md:px-5 md:py-4 transition-colors hover:bg-[#f4f7ff] ${
+              i > 0 ? "border-t sm:border-t-0 sm:border-l border-[#e0e0e0]" : ""
+            }`}
+          >
+            <span className="min-w-0">
+              <span
+                className="block"
+                style={{ color: MUTED, fontFamily: "var(--font-sans)", fontSize: 14, lineHeight: 1.35 }}
+              >
+                {door.job}
+              </span>
+              <span
+                className="mt-1 flex flex-wrap items-baseline gap-x-2"
+                style={{ fontFamily: "var(--font-sans)" }}
+              >
+                <span style={{ color: INK, fontSize: 16, fontWeight: 600, letterSpacing: "-0.01em" }}>
+                  {door.name}
+                </span>
+                <span style={{ color: "#0f43b8", fontSize: 14, fontWeight: 500 }}>
+                  {door.price === "Free" ? "Free audit" : `${door.price} ${door.priceUnit}`}
+                </span>
+              </span>
+            </span>
+            <ArrowDown
+              size={16}
+              strokeWidth={2}
+              className="flex-shrink-0 transition-transform group-hover:translate-y-0.5"
+              style={{ color: "#0f62fe" }}
+              aria-hidden
+            />
+          </a>
+        ))}
+      </div>
+      <Link
+        href={owners.href}
+        className="group flex items-center justify-between gap-4 px-4 py-2.5 md:px-5 transition-colors hover:bg-[#f4f4f4]"
+        style={{ borderTop: `1px solid ${HAIR}`, backgroundColor: "#fafafa" }}
+      >
+        <span style={{ fontFamily: "var(--font-sans)", fontSize: 14, color: BODY }}>
+          <span style={{ color: INK, fontWeight: 600 }}>{owners.question}</span> {owners.line}
+        </span>
+        <ArrowRight
+          size={15}
+          strokeWidth={2}
+          className="flex-shrink-0 transition-transform group-hover:translate-x-0.5"
+          style={{ color: MUTED }}
+          aria-hidden
+        />
+      </Link>
+    </nav>
+  );
+}
+
+// Real customer proof. Numbers and wording come from the live case study
+// (lib/case-study/sg-real-estate.ts), the same source /case-study renders.
+export function ProofBar({ className }: { className?: string }) {
+  const { proofBar } = MARKETING.home;
+  const sl = SG_CASE_STUDY.sinceLaunch;
+  const stats = [
+    { value: String(sl.tracedLeases), label: "new leases traced to the lead" },
+    {
+      value: `${Math.round((sl.chatSessionsCaptured / sl.chatSessions) * 100)}%`,
+      label: "of website chats left contact details",
+    },
+    { value: String(sl.tracedLeasesFromChat), label: "leases began as a website chat" },
+  ];
+
+  return (
+    <Link
+      href={CASE_STUDY_PATH}
+      className={`group block mx-auto text-left transition-colors hover:border-[#c6c6c6] ${className ?? ""}`}
+      style={{
+        backgroundColor: "#FFFFFF",
+        border: `1px solid ${HAIR}`,
+        borderRadius: 2,
+      }}
+    >
+      <div className="grid grid-cols-3 lg:grid-cols-[1.3fr_1fr_1fr_1fr_auto] items-stretch">
+        <p
+          className="col-span-3 lg:col-span-1 px-4 py-3 md:px-5 flex items-center border-b lg:border-b-0 border-[#e0e0e0]"
+          style={{ color: INK, fontFamily: "var(--font-sans)", fontSize: 14, fontWeight: 500, lineHeight: 1.4 }}
+        >
+          {proofBar.lead}
+        </p>
+        {stats.map((s, i) => (
+          <div
+            key={s.label}
+            className={`px-3 py-3 md:px-5 lg:flex lg:items-center lg:gap-3 border-[#e0e0e0] ${
+              i === 0 ? "lg:border-l" : "border-l"
+            }`}
+          >
+            <span
+              className="block"
+              style={{
+                color: INK,
+                fontFamily: "var(--font-sans)",
+                fontSize: 26,
+                fontWeight: 600,
+                letterSpacing: "-0.03em",
+                lineHeight: 1,
+                fontVariantNumeric: "tabular-nums",
+              }}
+            >
+              {s.value}
+            </span>
+            <span
+              className="mt-1.5 lg:mt-0 block"
+              style={{ color: BODY, fontFamily: "var(--font-sans)", fontSize: 14, lineHeight: 1.35 }}
+            >
+              {s.label}
+            </span>
+          </div>
+        ))}
+        <span
+          className="col-span-3 lg:col-span-1 px-4 py-2.5 md:px-5 inline-flex items-center gap-1.5 whitespace-nowrap border-t lg:border-t-0 lg:border-l border-[#e0e0e0]"
+          style={{ color: "#0f62fe", fontFamily: "var(--font-sans)", fontSize: 14, fontWeight: 500 }}
+        >
+          {proofBar.linkLabel}
+          <ArrowRight
+            size={15}
+            strokeWidth={2}
+            className="transition-transform group-hover:translate-x-0.5"
+            aria-hidden
+          />
+        </span>
+      </div>
+    </Link>
   );
 }

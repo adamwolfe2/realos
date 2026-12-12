@@ -2,45 +2,24 @@
 
 import React, { useRef } from "react";
 import { motion, useInView, useReducedMotion } from "framer-motion";
-import { SectionShell, LabelChip } from "./section-shell";
+import { MARKETING } from "@/lib/copy/marketing";
+import { SectionShell } from "./section-shell";
 
 // ---------------------------------------------------------------------------
-// LaunchSteps — [05] Rollout. Four-step implementation. A connecting hairline
-// draws left-to-right across the columns and each column fades up as the line
-// reaches it (motion pass sec 7). Reduced-motion renders the line drawn and
-// the columns in place.
+// LaunchSteps: the rollout section (funnel clarity, 2026-12-11). Carries the
+// real PMS-sync numbers from Telegraph Commons next to the four-step plan,
+// so the 14-day promise and its proof read as one beat. Steps describe what
+// we connect and track; LeaseStack does not run ads or make creative.
+// A connecting hairline draws left to right and each column fades up as the
+// line reaches it. Reduced-motion renders everything in place.
 // ---------------------------------------------------------------------------
 
 const INK = "#161616";
 const MUTED = "#6f6f6f";
 const ACCENT = "#0f62fe";
 
-type Step = { marker: string; title: string; body: string };
-
-const STEPS: Step[] = [
-  {
-    marker: "Day 1",
-    title: "Connect your PMS and ad accounts",
-    body: "A 30-minute intake call, no card required. We connect to your existing PMS, domain, and ad accounts, then lock the build plan.",
-  },
-  {
-    marker: "Days 2-13",
-    title: "We build",
-    body: "We build your leasing site, ad campaigns, after-hours chatbot, and dashboard. You review the site preview and sign off before anything goes live.",
-  },
-  {
-    marker: "Day 14",
-    title: "You're live",
-    body: "Site live on your domain. Ads running, chatbot answering. Your dashboard starts filling with real traffic and leads.",
-  },
-  {
-    marker: "Every week after",
-    title: "Reports and terms",
-    body: "Your first weekly report lands after your first full week live, leases attributed to source. No long contract, cancel anytime, and if you ever leave, you keep the site and every lead.",
-  },
-];
-
 export function LaunchSteps() {
+  const { rollout } = MARKETING.home;
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "0px 0px -12% 0px" });
   const reduce = useReducedMotion();
@@ -48,38 +27,63 @@ export function LaunchSteps() {
 
   return (
     <SectionShell bg="#FFFFFF">
-      <div className="py-24 md:py-28">
-        <div className="max-w-[720px]">
-          <LabelChip>Implementation</LabelChip>
-          <h2
-            className="mt-4"
-            style={{
-              color: INK,
-              fontFamily: "var(--font-sans)",
-              fontSize: "clamp(28px, 3.4vw, 40px)",
-              fontWeight: 500,
-              lineHeight: 1.1,
-              letterSpacing: "-0.025em",
-            }}
-          >
-            Live in fourteen days.
-          </h2>
-          <p
-            className="mt-4"
-            style={{
-              color: MUTED,
-              fontFamily: "var(--font-sans)",
-              fontSize: "17px",
-              lineHeight: 1.6,
-              maxWidth: "520px",
-            }}
-          >
-            A short, predictable path from intake call to a domain that is
-            firing on its own.
-          </p>
+      <div className="py-16 md:py-24">
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-8 lg:gap-16 items-end">
+          <div className="max-w-[640px]">
+            <h2
+              style={{
+                textWrap: "balance",
+                color: INK,
+                fontFamily: "var(--font-sans)",
+                fontSize: "clamp(28px, 3.4vw, 40px)",
+                fontWeight: 500,
+                lineHeight: 1.1,
+                letterSpacing: "-0.025em",
+              }}
+            >
+              {rollout.headline}
+            </h2>
+            <p
+              className="mt-4"
+              style={{
+                color: "#525252",
+                fontFamily: "var(--font-sans)",
+                fontSize: "17px",
+                lineHeight: 1.6,
+              }}
+            >
+              {rollout.body}
+            </p>
+          </div>
+          <dl className="grid grid-cols-3 gap-x-6 md:gap-x-10">
+            {rollout.stats.map((stat) => (
+              <div key={stat.label} className="flex flex-col-reverse">
+                <dt
+                  className="mt-1.5"
+                  style={{ color: MUTED, fontFamily: "var(--font-sans)", fontSize: 13, lineHeight: 1.35 }}
+                >
+                  {stat.label}
+                </dt>
+                <dd
+                  style={{
+                    color: INK,
+                    fontFamily: "var(--font-sans)",
+                    fontSize: "clamp(26px, 3.2vw, 44px)",
+                    fontWeight: 600,
+                    letterSpacing: "-0.035em",
+                    lineHeight: 1,
+                    fontVariantNumeric: "tabular-nums",
+                    whiteSpace: "nowrap",
+                  }}
+                >
+                  {stat.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
         </div>
 
-        <div ref={ref} className="relative mt-16">
+        <div ref={ref} className="relative mt-12 md:mt-14">
           {/* Drawing connector line (desktop). */}
           <div
             className="hidden lg:block absolute"
@@ -102,7 +106,7 @@ export function LaunchSteps() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-4">
-            {STEPS.map((step, i) => (
+            {rollout.steps.map((step, i) => (
               <motion.div
                 key={step.title}
                 initial={false}
