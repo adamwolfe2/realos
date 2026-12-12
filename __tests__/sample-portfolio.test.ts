@@ -1,4 +1,8 @@
+import React from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
+import { AttributionBreakdown } from "@/components/platform/artifacts/attribution-breakdown";
+import { OverflowInbox } from "@/components/platform/artifacts/overflow-inbox";
 import {
   SAMPLE_CAPTURE,
   SAMPLE_CHANNELS,
@@ -60,5 +64,28 @@ describe("sample portfolio", () => {
 
   it("wholeShares always sums to 100", () => {
     expect(wholeShares([1, 1, 1]).reduce((a, b) => a + b, 0)).toBe(100);
+  });
+
+  it("inbox, attribution card and report reconcile in the server HTML", () => {
+    const text = (el: React.ReactElement) =>
+      renderToStaticMarkup(el)
+        .replace(/<!-- -->/g, "")
+        .replace(/<style[\s\S]*?<\/style>/g, "")
+        .replace(/<[^>]+>/g, " ")
+        .replace(/\s+/g, " ");
+
+    // Inbox header counter is the 28-day lead total, and never ticks.
+    const inbox = text(React.createElement(OverflowInbox));
+    expect(inbox).toContain(`${SAMPLE_TOTALS.leads} Leads · last 28 days`);
+
+    // Attribution card lists every channel: leads, tours, leases sum to the report.
+    const card = text(React.createElement(AttributionBreakdown));
+    const rows = [...card.matchAll(/(\d+) · (\d+) · (\d+)L/g)].map((m) => m.slice(1).map(Number));
+    expect(rows).toHaveLength(SAMPLE_CHANNELS.length);
+    const col = (i: number) => rows.reduce((n, r) => n + r[i], 0);
+    expect(col(0)).toBe(SAMPLE_TOTALS.leads);
+    expect(col(1)).toBe(SAMPLE_TOTALS.tours);
+    expect(col(2)).toBe(SAMPLE_TOTALS.leases);
+    expect(card).toContain("$" + SAMPLE_COST_PER_LEASE.toLocaleString());
   });
 });

@@ -68,11 +68,9 @@ export function OverflowInbox() {
       ago: i === 0 ? "just now" : `${i}m`,
     })),
   );
-  const [tick, setTick] = useState(0);
 
   useEffect(() => {
     const id = setInterval(() => {
-      setTick((t) => t + 1);
       setRows((prev) => {
         const nextIdx = (prev[0].id + 1) % POOL.length;
         const source = POOL[nextIdx];
@@ -91,8 +89,9 @@ export function OverflowInbox() {
     return () => clearInterval(id);
   }, []);
 
-  const baseCount = SAMPLE_TOTALS.leads;
-  const captured = baseCount + tick;
+  // Fixed at the 28-day total so the inbox agrees with the report and the
+  // attribution card. Only the rows rotate.
+  const captured = SAMPLE_TOTALS.leads;
 
   return (
     <div

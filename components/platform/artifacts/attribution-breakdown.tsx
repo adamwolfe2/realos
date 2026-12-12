@@ -1,9 +1,9 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { Search } from "lucide-react";
+import { Globe, Search, UserPlus } from "lucide-react";
 import { GoogleMark, MetaMark } from "./brand-logos";
-import { SAMPLE_COST_PER_LEASE, channel as sampleChannel } from "@/lib/marketing/sample-portfolio";
+import { SAMPLE_CHANNELS, SAMPLE_COST_PER_LEASE, type SampleChannelKey } from "@/lib/marketing/sample-portfolio";
 
 // ---------------------------------------------------------------------------
 // AttributionBreakdown — channel → spend → leads → tours → leases waterfall.
@@ -40,26 +40,34 @@ type Channel = {
 };
 
 // Trailing 28 days for Student Central (Sample), from the canonical sample
-// portfolio. Organic search has no media spend, so its row shows $0.
-const LOGOS: Record<string, React.ReactNode> = {
+// portfolio.
+const GLYPH = { className: "w-3.5 h-3.5", strokeWidth: 2, style: { color: "#6f6f6f" }, "aria-hidden": true } as const;
+const LOGOS: Record<SampleChannelKey, React.ReactNode> = {
   google: <GoogleMark size={14} />,
   meta: <MetaMark size={14} />,
-  organic: <Search className="w-3.5 h-3.5" strokeWidth={2} style={{ color: "#6f6f6f" }} aria-hidden />,
+  organic: <Search {...GLYPH} />,
+  referral: <UserPlus {...GLYPH} />,
+  direct: <Globe {...GLYPH} />,
 };
-const COLORS: Record<string, string> = { google: "#0f62fe", meta: "#4589ff", organic: "#a6c8ff" };
+const COLORS: Record<SampleChannelKey, string> = {
+  google: "#0f62fe",
+  meta: "#4589ff",
+  organic: "#78a9ff",
+  referral: "#a6c8ff",
+  direct: "#c9dcff",
+};
 
-const CHANNELS: Channel[] = (["google", "meta", "organic"] as const).map((key) => {
-  const c = sampleChannel(key);
-  return {
-    name: c.label,
-    logo: LOGOS[key],
-    spend: c.spend ?? 0,
-    leads: c.leads,
-    tours: c.tours,
-    leases: c.leases,
-    color: COLORS[key],
-  };
-});
+// Every sample channel, so the rows add up to the same 168 leads, 31 tours
+// and 4 leases as the report. Rows with no media spend show $0.
+const CHANNELS: Channel[] = SAMPLE_CHANNELS.map((c) => ({
+  name: c.label,
+  logo: LOGOS[c.key],
+  spend: c.spend ?? 0,
+  leads: c.leads,
+  tours: c.tours,
+  leases: c.leases,
+  color: COLORS[c.key],
+}));
 
 // All-in: tracked media spend over every lease, organic included.
 const CAC = SAMPLE_COST_PER_LEASE;
@@ -303,7 +311,7 @@ export function AttributionBreakdown() {
                   <span style={{ fontFamily: "var(--font-mono)", color: ACCENT, fontWeight: 700 }}>
                     {channel.leases}
                   </span>{" "}
-                  signed lease
+                  signed {channel.leases === 1 ? "lease" : "leases"}
                 </span>
               ) : (
                 <>
