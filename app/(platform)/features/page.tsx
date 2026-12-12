@@ -376,16 +376,16 @@ export default function FeaturesIndexPage() {
               lineHeight: 1.55,
             }}
           >
-            Start with a free audit against your live domain. See what we
-            find inside an hour, no call required.
+            Start with a free audit of one property. Eight questions, no
+            card, no call.
           </p>
           <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
-            <BookDemoLink className="btn-primary">
+            <Link href="/audit" className="btn-primary">
+              Get a free property audit
+            </Link>
+            <BookDemoLink className="btn-secondary">
               Book a demo
             </BookDemoLink>
-            <Link href="/sign-up" className="btn-secondary">
-              Start free trial
-            </Link>
           </div>
         </div>
       </section>

@@ -28,7 +28,7 @@ export function PlatformFooter() {
       links: [
         { label: "About",     href: "/about" },
         { label: "Blog",      href: "/blog" },
-        { label: "Solutions", href: "/student-housing" },
+        { label: "Student housing", href: "/student-housing" },
       ],
     },
     {

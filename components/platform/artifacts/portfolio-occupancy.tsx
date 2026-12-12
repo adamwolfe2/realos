@@ -230,16 +230,6 @@ export function PortfolioOccupancy({
         >
           {footerLabel ?? `${properties.length} properties · one login · one weekly report`}
         </span>
-        <span
-          style={{
-            fontFamily: "var(--font-mono)",
-            fontSize: "10px",
-            color: ACCENT,
-            fontWeight: 600,
-          }}
-        >
-          ↗ See every property
-        </span>
       </div>
 
       <style jsx>{`

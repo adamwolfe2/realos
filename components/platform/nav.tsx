@@ -14,7 +14,7 @@ import {
   MessageSquare,
   Search,
   Star,
-  TrendingUp,
+  Moon,
   Target,
   Globe,
   Sparkles,
@@ -95,15 +95,17 @@ const PRODUCT_LINKS: ProductLink[] = [
     icon: Star,
   },
   {
-    href: "/features/keyword-trends",
-    label: "Keyword Trends",
-    description: "See where you rank before a renter searches",
-    icon: TrendingUp,
+    // Replaces "Keyword Trends" (2026-12-11): PRODUCT.md lists it as a claim
+    // with no product surface. The /features/keyword-trends route stays up.
+    href: "/get-leads",
+    label: "After-Hours Lead Capture",
+    description: "Chatbot, pop-up and scored inbox on your site",
+    icon: Moon,
   },
   {
     href: "/features/ads",
     label: "Ad Attribution",
-    description: "Every ad dollar traced to a signed lease",
+    description: "See which Google and Meta campaigns led to signed leases",
     icon: Target,
   },
   {
