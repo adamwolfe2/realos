@@ -8,6 +8,7 @@ import {
   SAMPLE_TOTALS,
   channel,
   costPerLead,
+  fmt,
 } from "@/lib/marketing/sample-portfolio";
 import { motion, useInView, useReducedMotion } from "framer-motion";
 import {
@@ -191,7 +192,7 @@ export function ScreenDashboard() {
                 <span style={{ width: 108, fontFamily: "var(--font-sans)", fontSize: 12, color: MUTED, flexShrink: 0 }}>{f.label}</span>
                 <GrowBar w={f.w} color={BRAND} height={18} delay={reduce ? 0 : 0.1 + i * 0.08} grow={grow} />
                 <span style={{ width: 54, textAlign: "right", fontFamily: "var(--font-mono)", fontSize: 12.5, fontWeight: 600, color: INK, fontVariantNumeric: "tabular-nums" }}>
-                  {f.value.toLocaleString()}
+                  {fmt(f.value)}
                 </span>
               </div>
             ))}

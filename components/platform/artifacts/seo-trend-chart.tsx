@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { SAMPLE_TOTALS, channel } from "@/lib/marketing/sample-portfolio";
+import { SAMPLE_TOTALS, channel, fmt } from "@/lib/marketing/sample-portfolio";
 
 // ---------------------------------------------------------------------------
 // SEOTrendChart — Norman feedback 2026-05-21: the SEO surface needed
@@ -112,7 +112,7 @@ const FLOATING_STATS: FloatingStat[] = [
     week: 11,
     side: "above",
     eyebrow: "WEEK 11",
-    value: `${SAMPLE_TOTALS.organicSessions.toLocaleString()} sessions`,
+    value: `${fmt(SAMPLE_TOTALS.organicSessions)} sessions`,
     hint: `last 28 days · ${channel("organic").leads} leads, ${channel("organic").leases} lease`,
     delayMs: 1900,
   },
@@ -200,7 +200,7 @@ export function SEOTrendChart() {
               className="inline-block h-1.5 w-1.5 rounded-full"
               style={{ backgroundColor: ACCENT }}
             />
-            +{GROWTH_PCT.toLocaleString()}% SESSIONS
+            +{fmt(GROWTH_PCT)}% SESSIONS
           </span>
         </header>
 

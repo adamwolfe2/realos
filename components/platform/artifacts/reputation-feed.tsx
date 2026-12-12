@@ -47,7 +47,7 @@ type Mention = {
 const MENTIONS: Mention[] = [
   {
     source: "reddit",
-    title: "r/berkeley — looking for fall housing",
+    title: "r/berkeley · looking for fall housing",
     snippet:
       "Student Central came up a few times. Anyone here actually lived there?",
     ago: "3d",
@@ -55,7 +55,7 @@ const MENTIONS: Mention[] = [
   },
   {
     source: "google",
-    title: "Google review — 5 stars",
+    title: "Google review · 5 stars",
     snippet:
       "Tour was quick, leasing team responded same day. Move-in was painless.",
     ago: "1w",
@@ -63,7 +63,7 @@ const MENTIONS: Mention[] = [
   },
   {
     source: "yelp",
-    title: "Yelp — 2 stars",
+    title: "Yelp · 2 stars",
     snippet:
       "Maintenance request took 9 days. Front desk was helpful, the rest wasn't.",
     ago: "2w",
@@ -71,7 +71,7 @@ const MENTIONS: Mention[] = [
   },
   {
     source: "facebook",
-    title: "Facebook review — 4 stars",
+    title: "Facebook review · 4 stars",
     snippet:
       "Walkable to campus and the leasing team answers fast. Parking is tight.",
     ago: "5w",

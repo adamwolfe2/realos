@@ -88,6 +88,9 @@ export const SAMPLE_CAPTURE = [
   { label: "Pop-up", leads: 39 },
 ] as const;
 
+/** Fixed en-US so server and browser render the same text (no hydration mismatch). */
+export const fmt = (n: number) => n.toLocaleString("en-US");
+
 const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0);
 
 export const SAMPLE_TOTALS = {
