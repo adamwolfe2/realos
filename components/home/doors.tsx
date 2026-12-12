@@ -24,9 +24,12 @@ const BODY = "#525252";
 const MUTED = "#6f6f6f";
 const HAIR = "#e0e0e0";
 
-const ARTIFACTS: Record<Door["id"], { node: React.ReactNode; caption: string }> = {
-  proof: { node: <WeeklyReport />, caption: "The Monday owner report" },
-  leads: { node: <ChatDemo />, caption: "The chatbot on a property website" },
+const ARTIFACTS: Record<
+  Door["id"],
+  { node: React.ReactNode; caption: string; fullHref: string | null; fullLabel: string | null }
+> = {
+  proof: { node: <WeeklyReport />, caption: "The Monday owner report", fullHref: "/sample-report", fullLabel: "See the full report" },
+  leads: { node: <ChatDemo />, caption: "The chatbot on a property website", fullHref: null, fullLabel: null },
 };
 
 const PANEL_TEXTURE =
@@ -104,14 +107,24 @@ function DoorCard({ door }: { door: Door }) {
           borderBottom: `1px solid ${HAIR}`,
         }}
       >
-        <p
-          className="mb-3"
-          style={{ color: "#0f43b8", fontFamily: "var(--font-sans)", fontSize: 14, fontWeight: 500 }}
-        >
-          {artifact.caption} <span style={{ color: BODY, fontWeight: 400 }}>· sample data</span>
-        </p>
+        <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+          <p style={{ color: "#0f43b8", fontFamily: "var(--font-sans)", fontSize: 14, fontWeight: 500 }}>
+            {artifact.caption} <span style={{ color: BODY, fontWeight: 400 }}>· sample data</span>
+          </p>
+          {artifact.fullHref ? (
+            <Link
+              href={artifact.fullHref}
+              className="underline underline-offset-4"
+              style={{ color: "#0f43b8", fontFamily: "var(--font-sans)", fontSize: 14, fontWeight: 500 }}
+            >
+              {artifact.fullLabel}
+            </Link>
+          ) : null}
+        </div>
+        {/* A preview window: the artifact runs past the bottom edge on
+            purpose, and the fade says so instead of a hard cut mid-row. */}
         <div
-          className="h-[240px] md:h-[280px] overflow-hidden"
+          className="relative h-[260px] md:h-[280px] overflow-hidden"
           style={{
             backgroundColor: "#FFFFFF",
             border: `1px solid ${HAIR}`,
@@ -120,6 +133,11 @@ function DoorCard({ door }: { door: Door }) {
           }}
         >
           {artifact.node}
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-8"
+            style={{ background: "linear-gradient(to bottom, rgba(255,255,255,0), #FFFFFF)" }}
+          />
         </div>
       </div>
 
@@ -210,8 +228,8 @@ function DoorCard({ door }: { door: Door }) {
       </div>
 
       {next ? (
-        <a
-          href={`#${next.id}`}
+        <Link
+          href={next.href}
           className="group flex items-center justify-between gap-4 px-5 py-3.5 md:px-7 transition-colors hover:bg-[#f4f7ff]"
           style={{ borderTop: `1px solid ${HAIR}`, backgroundColor: "#fafafa" }}
         >
@@ -225,7 +243,7 @@ function DoorCard({ door }: { door: Door }) {
             style={{ color: "#0f62fe" }}
             aria-hidden
           />
-        </a>
+        </Link>
       ) : null}
     </article>
   );

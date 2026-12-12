@@ -213,12 +213,23 @@ export function ProofBar({ className }: { className?: string }) {
         borderRadius: 2,
       }}
     >
-      <div className="grid grid-cols-3 lg:grid-cols-[1.3fr_1fr_1fr_1fr_auto] items-stretch">
+      {/* The link label sits in the left cell on purpose: the floating chat
+          launcher lives bottom-right and covered it when it was the last cell. */}
+      <div className="grid grid-cols-3 lg:grid-cols-[1.5fr_1fr_1fr_1fr] items-stretch">
         <p
-          className="col-span-3 lg:col-span-1 px-4 py-3 md:px-5 flex items-center border-b lg:border-b-0 border-[#e0e0e0]"
+          className="col-span-3 lg:col-span-1 px-4 py-3 md:px-5 flex flex-col justify-center gap-1 border-b lg:border-b-0 border-[#e0e0e0]"
           style={{ color: INK, fontFamily: "var(--font-sans)", fontSize: 14, fontWeight: 500, lineHeight: 1.4 }}
         >
-          {proofBar.lead}
+          <span>{proofBar.lead}</span>
+          <span className="inline-flex items-center gap-1.5 whitespace-nowrap" style={{ color: "#0f62fe" }}>
+            {proofBar.linkLabel}
+            <ArrowRight
+              size={15}
+              strokeWidth={2}
+              className="transition-transform group-hover:translate-x-0.5"
+              aria-hidden
+            />
+          </span>
         </p>
         {stats.map((s, i) => (
           <div
@@ -249,18 +260,6 @@ export function ProofBar({ className }: { className?: string }) {
             </span>
           </div>
         ))}
-        <span
-          className="col-span-3 lg:col-span-1 px-4 py-2.5 md:px-5 inline-flex items-center gap-1.5 whitespace-nowrap border-t lg:border-t-0 lg:border-l border-[#e0e0e0]"
-          style={{ color: "#0f62fe", fontFamily: "var(--font-sans)", fontSize: 14, fontWeight: 500 }}
-        >
-          {proofBar.linkLabel}
-          <ArrowRight
-            size={15}
-            strokeWidth={2}
-            className="transition-transform group-hover:translate-x-0.5"
-            aria-hidden
-          />
-        </span>
       </div>
     </Link>
   );
