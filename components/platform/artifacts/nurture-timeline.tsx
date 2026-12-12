@@ -11,12 +11,12 @@ type Touch = {
 
 const TOUCHES: Touch[] = [
   { when: "Day 0",       kind: "chat",  title: "Chatbot conversation",    detail: "Adult daughter asked about memory care at 10pm. Captured name + email." },
-  { when: "Day 1",       kind: "email", title: "Welcome + resource guide", detail: "Personalized guide: levels of care, pricing transparency, tour options." },
-  { when: "Day 7",       kind: "email", title: "Family decision packet",  detail: "Conversation starters for talking with parents about the move." },
+  { when: "Day 1",       kind: "email", title: "Resource guide sent",     detail: "Sent by the community team: levels of care, pricing, tour options. Logged to the lead." },
+  { when: "Day 7",       kind: "email", title: "Family packet sent",      detail: "Sent by the community team. Open and click tracking attached to the lead." },
   { when: "Day 30",      kind: "call",  title: "Liaison check-in",         detail: "Warm human call from community liaison, respects the 90-day window." },
-  { when: "Day 60",      kind: "ad",    title: "Retargeting, virtual tour", detail: "Calm creative on Meta. No pressure language. Compliance-reviewed." },
+  { when: "Day 60",      kind: "ad",    title: "Return visit, virtual tour", detail: "Came back through a Meta ad. Tracked as a return visit; first touch stays the chatbot." },
   { when: "Day 90",      kind: "tour",  title: "Respite stay booked",      detail: "Family booked a weekend trial stay. Transcript + all touches attached." },
-  { when: "Day 112",     kind: "call",  title: "Lease signed",             detail: "Resident moved in. Referral card sent to the family that helped." },
+  { when: "Day 112",     kind: "call",  title: "Lease signed",             detail: "Resident moved in. Every touch is on the lead record, from chatbot to lease." },
 ];
 
 const ACCENT = "#0f62fe";
@@ -59,7 +59,7 @@ export function NurtureTimeline() {
             fontWeight: 600,
           }}
         >
-          Family nurture · 112-day journey
+          Sample senior living lead · 112 days
         </span>
         <span
           style={{

@@ -13,14 +13,14 @@ import { Eyebrow, WCard, INK, MUTED, FAINT, BORDER, BRAND } from "./shell";
 // transcript immediately.
 
 const THREADS = [
-  { name: "Marcus T.", preview: "Is the 2-bed still available?", time: "2:14 AM", active: true, flag: true },
+  { name: "Marcus T.", preview: "Is the 2-bed still open for fall?", time: "2:14 AM", active: true, flag: true },
   { name: "Dana R.", preview: "Can I tour this weekend?", time: "12:41 AM", active: false, flag: true },
   { name: "Jordan K.", preview: "What's the pet policy?", time: "11:58 PM", active: false, flag: false },
 ];
 
 const MESSAGES = [
-  { from: "visitor" as const, text: "Is the 2-bed at Oak Grove still available for June?", time: "2:14 AM" },
-  { from: "bot" as const, text: "It is. The June 2-bed is $1,850 with parking included. Want me to hold a tour time?", time: "2:14 AM" },
+  { from: "visitor" as const, text: "Is the 2-bed at Student Central still available for fall?", time: "2:14 AM" },
+  { from: "bot" as const, text: "It is. The fall 2-bed is $1,850 a month. Want me to hold a tour time?", time: "2:14 AM" },
   { from: "visitor" as const, text: "Saturday morning works.", time: "2:15 AM" },
   { from: "bot" as const, text: "Booked you for Saturday 11:00 AM. I sent the floor plan and confirmation to your email.", time: "2:15 AM" },
 ];
@@ -134,7 +134,7 @@ export function ScreenChatbot() {
               <span className="inline-flex items-center justify-center" style={{ width: 24, height: 24, borderRadius: 2, backgroundColor: "rgba(15,98,254,0.10)", color: BRAND }}>
                 <MessageSquare className="w-3.5 h-3.5" strokeWidth={1.8} aria-hidden />
               </span>
-              <span style={{ fontFamily: "var(--font-sans)", fontSize: 12.5, fontWeight: 600, color: INK }}>Marcus T. · Oak Grove</span>
+              <span style={{ fontFamily: "var(--font-sans)", fontSize: 12.5, fontWeight: 600, color: INK }}>Marcus T. · Student Central</span>
             </div>
             <span style={{ fontFamily: "var(--font-mono)", fontSize: 10, color: FAINT, fontVariantNumeric: "tabular-nums" }}>
               2:14 AM · office closed

@@ -10,12 +10,12 @@ type Turn =
 const SCRIPT: Turn[] = [
   { role: "bot",   text: "Hi, looking for student housing near campus? Ask me anything about the property." },
   { role: "user",  text: "what's the walk to campus?" },
-  { role: "bot",   text: "Three-minute walk, two blocks from the main quad. Walk Score 99. Most residents roll out of bed and are in lecture before their coffee is cold." },
+  { role: "bot",   text: "A short walk to campus, a few blocks from the main gate. Most residents are in lecture before their coffee is cold." },
   { role: "user",  text: "is wifi included?" },
   { role: "bot",   text: "Yep. Wifi in every room, plus fiber ethernet and cable. Rent is all-inclusive." },
   { role: "bot",   text: "I can send you a floor-plan sheet and current openings. What's your email?" },
   { role: "user",  text: "student@university.edu" },
-  { role: "event", text: "Lead captured · emailed floor-plan PDF · added to CRM" },
+  { role: "event", text: "Lead captured · source: chatbot · first touch: Google Ads · in your lead inbox" },
 ];
 
 const ACCENT = "#0f62fe";
@@ -94,7 +94,7 @@ export function ChatDemo() {
               fontWeight: 600,
             }}
           >
-            TC
+            SC
           </span>
           <div>
             <p

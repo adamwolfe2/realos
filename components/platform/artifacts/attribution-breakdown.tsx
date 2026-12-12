@@ -1,38 +1,9 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
-import { GoogleMark, MetaMark, TikTokMark } from "./brand-logos";
-
-// ---------------------------------------------------------------------------
-// useEaseInProgress
-//
-// Drives a 0 → 1 value over `durationMs` using requestAnimationFrame and
-// an easeOutCubic curve. One progress source feeds every animated number
-// + bar width on mount, so the card "draws in" as a single coordinated
-// motion rather than each cell snapping at its own time.
-//
-// Cleans up via cancelAnimationFrame on unmount.
-// ---------------------------------------------------------------------------
-function useEaseInProgress(durationMs: number): number {
-  const [progress, setProgress] = useState(0);
-  const startRef = useRef<number | null>(null);
-
-  useEffect(() => {
-    let raf = 0;
-    const tick = (now: number) => {
-      if (startRef.current === null) startRef.current = now;
-      const t = Math.min(1, (now - startRef.current) / durationMs);
-      // easeOutCubic — feels like a measurement settling, not a snap.
-      const eased = 1 - Math.pow(1 - t, 3);
-      setProgress(eased);
-      if (t < 1) raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [durationMs]);
-
-  return progress;
-}
+import React, { useEffect, useState } from "react";
+import { Globe, Search, UserPlus } from "lucide-react";
+import { GoogleMark, MetaMark } from "./brand-logos";
+import { SAMPLE_CHANNELS, SAMPLE_COST_PER_LEASE, type SampleChannelKey } from "@/lib/marketing/sample-portfolio";
 
 // ---------------------------------------------------------------------------
 // AttributionBreakdown — channel → spend → leads → tours → leases waterfall.
@@ -68,52 +39,51 @@ type Channel = {
   color: string;
 };
 
-const CHANNELS: Channel[] = [
-  {
-    name: "Google Ads",
-    logo: <GoogleMark size={14} />,
-    spend: 4200,
-    leads: 142,
-    tours: 38,
-    leases: 4,
-    color: "#0f62fe",
-  },
-  {
-    name: "Meta",
-    logo: <MetaMark size={14} />,
-    spend: 2800,
-    leads: 96,
-    tours: 21,
-    leases: 3,
-    color: "#4589ff",
-  },
-  {
-    name: "TikTok",
-    logo: <TikTokMark size={14} />,
-    spend: 1100,
-    leads: 54,
-    tours: 9,
-    leases: 1,
-    color: "#161616",
-  },
-];
+// Trailing 28 days for Student Central (Sample), from the canonical sample
+// portfolio.
+const GLYPH = { className: "w-3.5 h-3.5", strokeWidth: 2, style: { color: "#6f6f6f" }, "aria-hidden": true } as const;
+const LOGOS: Record<SampleChannelKey, React.ReactNode> = {
+  google: <GoogleMark size={14} />,
+  meta: <MetaMark size={14} />,
+  organic: <Search {...GLYPH} />,
+  referral: <UserPlus {...GLYPH} />,
+  direct: <Globe {...GLYPH} />,
+};
+const COLORS: Record<SampleChannelKey, string> = {
+  google: "#0f62fe",
+  meta: "#4589ff",
+  organic: "#78a9ff",
+  referral: "#a6c8ff",
+  direct: "#c9dcff",
+};
 
-const TOTAL_SPEND = CHANNELS.reduce((s, c) => s + c.spend, 0);
-const TOTAL_LEASES = CHANNELS.reduce((s, c) => s + c.leases, 0);
-const CAC = Math.round(TOTAL_SPEND / TOTAL_LEASES);
+// Every sample channel, so the rows add up to the same 168 leads, 31 tours
+// and 4 leases as the report. Rows with no media spend show $0.
+const CHANNELS: Channel[] = SAMPLE_CHANNELS.map((c) => ({
+  name: c.label,
+  logo: LOGOS[c.key],
+  spend: c.spend ?? 0,
+  leads: c.leads,
+  tours: c.tours,
+  leases: c.leases,
+  color: COLORS[c.key],
+}));
+
+// All-in: tracked media spend over every lease, organic included.
+const CAC = SAMPLE_COST_PER_LEASE;
 
 // Mount animation duration. The whole card "draws in" over this window
 // (bars from 0 → width, every number from 0 → target). Tuned to feel
 // like a real-time analytics surface settling, not a screenshot. Norman
 // 2026-05-21: every motion stays inside the brand-blue ramp; no flashy
 // easing curves that read as "marketing site," just measurement.
-const MOUNT_ANIM_MS = 1400;
+const MOUNT_ANIM_MS = 1400; // bar draw-in is CSS only; numbers are final in the SSR HTML
 
 export function AttributionBreakdown() {
   const [active, setActive] = useState(0);
 
   // Single shared progress drives every animated value on the card.
-  const progress = useEaseInProgress(MOUNT_ANIM_MS);
+  const progress = 1; // final values render on the server
 
   useEffect(() => {
     const id = setInterval(() => {
@@ -124,7 +94,7 @@ export function AttributionBreakdown() {
 
   const channel = CHANNELS[active];
   const cpl = Math.round(channel.spend / channel.leads);
-  const cac = Math.round(channel.spend / channel.leases);
+  const cac = channel.leases > 0 ? Math.round(channel.spend / channel.leases) : 0;
 
   // Bar widths anchored to the largest spend so visual proportions are honest.
   const maxSpend = Math.max(...CHANNELS.map((c) => c.spend));
@@ -173,7 +143,7 @@ export function AttributionBreakdown() {
               fontWeight: 600,
             }}
           >
-            <span className="hidden sm:inline">Last 30 days · channel attribution</span>
+            <span className="hidden sm:inline">Last 28 days · channel attribution</span>
             <span className="sm:hidden">Channel attribution</span>
           </span>
         </div>
@@ -201,7 +171,7 @@ export function AttributionBreakdown() {
               marginTop: 3,
             }}
           >
-            Blended CAC · per lease
+            Blended cost per lease
           </p>
         </div>
       </div>
@@ -211,18 +181,9 @@ export function AttributionBreakdown() {
         {CHANNELS.map((c, i) => {
           const isActive = i === active;
           const pct = (c.spend / maxSpend) * 100;
-          // Stagger the bar draw-in so the three rows feel like a wave
-          // rather than three things popping at once. Each row's bar
-          // unlocks 0.18 of the progress window later than the previous.
-          // Row 0 fully draws by progress = 0.64, row 1 by 0.82, row 2
-          // by 1.0 — so the whole sequence still finishes inside
-          // MOUNT_ANIM_MS.
-          const rowStart = i * 0.18;
-          const rowSpan = 1 - 0.36;
-          const rowProgress = Math.max(
-            0,
-            Math.min(1, (progress - rowStart) / rowSpan),
-          );
+          // Numbers are final in the server HTML. Only the bar draw-in
+          // animates, and it is pure CSS so nothing flashes at hydration.
+          const rowProgress = 1;
           return (
             <li
               key={c.name}
@@ -288,9 +249,8 @@ export function AttributionBreakdown() {
                       width: `${pct}%`,
                       height: "100%",
                       backgroundColor: c.color,
-                      transform: `scaleX(${rowProgress})`,
                       transformOrigin: "left center",
-                      transition: "transform 80ms linear",
+                      animation: `attrBarGrow ${MOUNT_ANIM_MS}ms cubic-bezier(.2,.7,.2,1) ${i * 180}ms both`,
                     }}
                   />
                 </div>
@@ -345,30 +305,40 @@ export function AttributionBreakdown() {
                 fontWeight: 500,
               }}
             >
-              <span style={{ fontFamily: "var(--font-mono)", fontWeight: 700 }}>
-                ${animInt(cpl)}
-              </span>
-              <span style={{ color: MUTED }}> CPL · </span>
-              <span style={{ fontFamily: "var(--font-mono)", color: ACCENT, fontWeight: 700 }}>
-                ${animCurrency(cac)}
-              </span>
-              <span style={{ color: MUTED }}> per signed lease</span>
+              {channel.spend === 0 ? (
+                <span style={{ color: MUTED }}>
+                  No media spend · {channel.leads} leads · {channel.tours} tours ·{" "}
+                  <span style={{ fontFamily: "var(--font-mono)", color: ACCENT, fontWeight: 700 }}>
+                    {channel.leases}
+                  </span>{" "}
+                  signed {channel.leases === 1 ? "lease" : "leases"}
+                </span>
+              ) : (
+                <>
+                  <span style={{ fontFamily: "var(--font-mono)", fontWeight: 700 }}>
+                    ${animInt(cpl)}
+                  </span>
+                  <span style={{ color: MUTED }}> CPL · </span>
+                  <span style={{ fontFamily: "var(--font-mono)", color: ACCENT, fontWeight: 700 }}>
+                    ${animCurrency(cac)}
+                  </span>
+                  <span style={{ color: MUTED }}> per signed lease</span>
+                </>
+              )}
             </p>
           </div>
-          <span
-            style={{
-              fontFamily: "var(--font-mono)",
-              fontSize: 10,
-              color: ACCENT,
-              fontWeight: 600,
-            }}
-          >
-            ↗ Drill into channel
-          </span>
+
         </div>
       </div>
 
       <style jsx>{`
+        @keyframes attrBarGrow {
+          from { transform: scaleX(0); }
+          to   { transform: scaleX(1); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          div { animation: none !important; }
+        }
         @keyframes liveDot {
           0%, 100% { transform: scale(1);   opacity: 1;   }
           50%      { transform: scale(1.3); opacity: 0.55; }

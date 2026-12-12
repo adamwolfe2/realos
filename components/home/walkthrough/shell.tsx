@@ -1,4 +1,5 @@
 import React from "react";
+import { SAMPLE_PORTFOLIO, SAMPLE_PROPERTY } from "@/lib/marketing/sample-portfolio";
 import {
   Gauge,
   LayoutDashboard,
@@ -40,7 +41,7 @@ export const SIDEBAR: NavItem[] = [
   { label: "Chatbot", icon: MessageSquare, badge: 6 },
   { label: "Campaigns", icon: Megaphone },
   { label: "SEO", icon: Search },
-  { label: "Properties", icon: Building2, badge: 4 },
+  { label: "Properties", icon: Building2, badge: SAMPLE_PORTFOLIO.length },
   { label: "Settings", icon: Settings },
 ];
 
@@ -86,10 +87,12 @@ export function WCard({
   );
 }
 
-export function Delta({ value, dir }: { value: string; dir: "up" | "down" }) {
+// `bad` keeps the arrow direction but reads as unwelcome (cost per tour up).
+export function Delta({ value, dir, bad }: { value: string; dir: "up" | "down"; bad?: boolean }) {
   // Slim trend chip (Adam 2026-07-23: the fat ▲/▼ triangles ate the tiles).
   // Thin mono arrows, tight padding, fixed 16px line so every KPI row aligns.
-  const c = dir === "up" ? UP : DOWN;
+  const good = (dir === "up") !== Boolean(bad);
+  const c = good ? UP : DOWN;
   return (
     <span
       className="inline-flex items-center"
@@ -100,7 +103,7 @@ export function Delta({ value, dir }: { value: string; dir: "up" | "down" }) {
         lineHeight: "14px",
         height: 16,
         color: c,
-        backgroundColor: dir === "up" ? "rgba(36,161,72,0.10)" : "rgba(218,30,40,0.10)",
+        backgroundColor: good ? "rgba(36,161,72,0.10)" : "rgba(218,30,40,0.10)",
         borderRadius: 999,
         padding: "0 6px",
         fontVariantNumeric: "tabular-nums",
@@ -253,7 +256,7 @@ export function WalkthroughShell({
               color: INK,
             }}
           >
-            Sample Portfolio
+            {SAMPLE_PROPERTY.name}
           </span>
           <span style={{ width: 1, height: 16, backgroundColor: BORDER }} />
           <div
@@ -294,7 +297,7 @@ export function WalkthroughShell({
               className="inline-flex items-center justify-center"
               style={{ width: 26, height: 26, borderRadius: 999, backgroundColor: "#eef1f8", color: BRAND, fontFamily: "var(--font-sans)", fontSize: 11, fontWeight: 600 }}
             >
-              SP
+              {SAMPLE_PROPERTY.initials}
             </span>
           </div>
         </div>

@@ -2,6 +2,15 @@
 
 import React from "react";
 import { ResendMark, SlackMark } from "./brand-logos";
+import {
+  SAMPLE_CHANNELS,
+  SAMPLE_INSIGHTS,
+  SAMPLE_LEAD_SHARES,
+  SAMPLE_PRIOR,
+  SAMPLE_PROPERTY,
+  SAMPLE_TOTALS,
+  SAMPLE_WEEK,
+} from "@/lib/marketing/sample-portfolio";
 
 // ---------------------------------------------------------------------------
 // WeeklyReport — Monday-morning email artifact.
@@ -31,27 +40,23 @@ const PARCHMENT = "#f4f4f4";
 const SUCCESS = "#0f62fe";
 const WARN = "#0043ce";
 
-const ATTRIBUTION = [
-  { channel: "Google Ads",        leases: 4, share: 36, color: "#0043ce" },
-  { channel: "Meta",              leases: 3, share: 27, color: "#0f62fe" },
-  { channel: "Organic search",    leases: 2, share: 18, color: "#4589ff" },
-  { channel: "Resident referral", leases: 1, share: 10, color: "#4589ff" },
-  { channel: "Direct / brand",    leases: 1, share: 9,  color: "#a6c8ff" },
-];
+const RAMP = ["#0043ce", "#0f62fe", "#4589ff", "#78a9ff", "#a6c8ff"];
 
+// Leads by first-touch source over the trailing 28 days, straight from the
+// canonical sample portfolio so the email agrees with the homepage report.
+const ATTRIBUTION = SAMPLE_CHANNELS.map((c, i) => ({
+  channel: c.label,
+  leads: c.leads,
+  share: SAMPLE_LEAD_SHARES[i],
+  color: RAMP[i],
+}));
+
+// Tracking-style insights. LeaseStack reports what it sees; it does not
+// manage ads or make creative, so every item is a number to review.
 const ACTIONS = [
-  {
-    text: "Shift $600 from Meta into Google. Google CPL is $48; Meta is $112 this cycle.",
-    tag: "Spend",
-  },
-  {
-    text: "Refresh the 2-bed creative. CTR down 32% over the last 10 days.",
-    tag: "Creative",
-  },
-  {
-    text: "Tour booking rate dropped on weekends. Approve the after-hours chatbot follow-up.",
-    tag: "Workflow",
-  },
+  { text: SAMPLE_INSIGHTS.metaCostPerTour, tag: "Spend" },
+  { text: SAMPLE_INSIGHTS.missingSource, tag: "Tracking" },
+  { text: SAMPLE_INSIGHTS.weekend, tag: "Chatbot" },
 ];
 
 export function WeeklyReport() {
@@ -94,7 +99,7 @@ export function WeeklyReport() {
                   fontWeight: 600,
                 }}
               >
-                LeaseStack weekly · Student Central
+                LeaseStack weekly · {SAMPLE_PROPERTY.name}
               </p>
               <p
                 className="truncate"
@@ -138,7 +143,7 @@ export function WeeklyReport() {
             fontWeight: 700,
           }}
         >
-          Week 19 · Mon Nov 10 → Sun Nov 16
+          {SAMPLE_WEEK.label} · sample data
         </p>
         <h4
           className="mt-2 text-[16px] sm:text-[19px]"
@@ -150,7 +155,7 @@ export function WeeklyReport() {
             letterSpacing: "-0.015em",
           }}
         >
-          11 new leases. Pacing 4 weeks ahead of last cycle.
+          {SAMPLE_WEEK.leases} lease and {SAMPLE_WEEK.tours} tours this week. {SAMPLE_TOTALS.leases} leases in 28 days, up from {SAMPLE_PRIOR.leases}.
         </h4>
 
         {/* Attribution strip */}
@@ -165,7 +170,7 @@ export function WeeklyReport() {
               fontWeight: 600,
             }}
           >
-            Leases · attributed to source
+            Leads · first-touch source · last 28 days
           </p>
           <div
             className="mt-2.5 flex overflow-hidden"
@@ -175,7 +180,7 @@ export function WeeklyReport() {
               backgroundColor: PARCHMENT,
             }}
             role="img"
-            aria-label="Leases attributed to source: Google Ads 36%, Meta 27%, Organic 18%, Referral 10%, Direct 9%"
+            aria-label={`Leads by first-touch source: ${ATTRIBUTION.map((a) => `${a.channel} ${a.share}%`).join(", ")}`}
           >
             {ATTRIBUTION.map((a) => (
               <div
@@ -224,7 +229,7 @@ export function WeeklyReport() {
                     marginLeft: "auto",
                   }}
                 >
-                  {a.leases} · {a.share}%
+                  {a.leads} · {a.share}%
                 </span>
               </li>
             ))}
@@ -246,7 +251,7 @@ export function WeeklyReport() {
               fontWeight: 700,
             }}
           >
-            ▸ Three things to do this week
+            ▸ Three things to review this week
           </p>
           <ol className="mt-3 space-y-2.5">
             {ACTIONS.map((a, i) => (
