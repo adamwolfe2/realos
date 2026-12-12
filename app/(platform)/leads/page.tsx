@@ -36,7 +36,7 @@ const ACCENT = "var(--color-primary)";
 const PAINS = [
   {
     title: "Inquiries arrive from everywhere, and nothing ties them together",
-    body: "Listing portals, site forms, DMs, voicemail, chatbot conversations — each one lands in a different inbox or vendor dashboard. There's no single place your team looks first.",
+    body: "Listing portals, site forms, DMs, voicemail, chatbot conversations. Each one lands in a different inbox or vendor dashboard. There's no single place your team looks first.",
   },
   {
     title: "About one in four leads arrive after hours",
@@ -61,7 +61,6 @@ export default function LeadsPage() {
           { label: "Book a demo", href: "/book-demo" },
           { label: "See how it's scored", href: "#scoring", variant: "secondary" },
         ]}
-        caption="Interactive demo on this page. No signup required."
         artifact={<OverflowInbox />}
       />
 
@@ -80,7 +79,7 @@ export default function LeadsPage() {
                   lineHeight: 1.15,
                 }}
               >
-                You don't have a lead problem. You have a visibility problem.
+                Who answers renters after the office closes?
               </h2>
             </div>
           </Reveal>

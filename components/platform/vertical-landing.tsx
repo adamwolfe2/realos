@@ -217,7 +217,7 @@ export function VerticalLanding({
                 letterSpacing: "-0.008em",
               }}
             >
-              The same modules every operator gets. The playbook is what changes.
+              Which channels bring renters to your property?
             </h2>
           </Reveal>
           <Reveal delay={140}>
@@ -230,9 +230,9 @@ export function VerticalLanding({
                 lineHeight: 1.6,
               }}
             >
-              Same site engine, same chatbot, same ad studio.
-              Different intake playbook, different creative library, different
-              compliance guardrails per vertical.
+              Bring your property website to the demo. We’ll show you how to
+              follow an inquiry from the first conversation to a tour and a
+              signed lease.
             </p>
           </Reveal>
           <Reveal delay={220}>

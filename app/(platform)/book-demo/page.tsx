@@ -15,7 +15,7 @@ import { DemoQualifyWizard } from "@/components/marketing/demo-qualify-wizard";
 export const metadata: Metadata = {
   title: `Book a demo | ${BRAND_NAME}`,
   description:
-    "Tell us about your property and what you want fixed — then pick a time. 15 minutes, we come prepared.",
+    "Share your property website, choose what to see and pick a time for a 15-minute demo.",
   alternates: { canonical: "/book-demo" },
   robots: { index: true, follow: true },
 };
@@ -52,8 +52,8 @@ export default function BookDemoPage() {
               className="ls-rise mx-auto mt-4 max-w-[46ch] text-[15px] leading-relaxed"
               style={{ animationDelay: "160ms", color: "#525252" }}
             >
-              Two quick questions so we can pull your market and your numbers
-              before the call. Then pick any time that works.
+              Share your property website and choose what to see. Then pick a
+              time that works for you.
             </p>
           </div>
           <div className="ls-rise" style={{ animationDelay: "220ms" }}>

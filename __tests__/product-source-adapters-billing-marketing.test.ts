@@ -216,19 +216,19 @@ describe("marketing and Terms claim adapter", () => {
     ).toContain("does not bill or manage ad spend");
   });
 
-  it("keeps conflicting managed-ads, creative, and universal claims visible", () => {
+  it("tracks ad reporting and attribution claims alongside homepage claims", () => {
     const byId = new Map(
       MARKETING_CLAIM_RECORDS.map((record) => [record.sourceId, record]),
     );
 
     expect(byId.get("features.ads.managed-end-to-end")?.claim).toContain(
-      "managed end-to-end",
+      "Track Google Ads and Meta spend",
     );
     expect(byId.get("features.ads.managed-end-to-end")?.claim).toBe(
       MANAGED_ADS_DESCRIPTION,
     );
     expect(byId.get("features.ads.weekly-creative-refresh")?.claim).toContain(
-      "weekly creative refresh",
+      "Compare tours and signed leases by campaign",
     );
     expect(byId.get("features.ads.weekly-creative-refresh")?.claim).toBe(
       ADS_CREATIVE_REFRESH_CLAIM,
@@ -237,7 +237,7 @@ describe("marketing and Terms claim adapter", () => {
       "every ad dollar",
     );
     expect(byId.get("features.ads.universal-attribution")?.claim).toContain(
-      "Every dollar mapped to a signed lease",
+      "Which ads led to signed leases?",
     );
     expect(byId.get("features.ads.universal-attribution")?.claim).toBe(
       ADS_ATTRIBUTION_HEADLINE,
