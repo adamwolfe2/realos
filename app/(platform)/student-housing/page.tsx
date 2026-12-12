@@ -5,32 +5,32 @@ import { ChatDemo } from "@/components/platform/artifacts/chat-demo";
 export const metadata: Metadata = {
   title: "Student housing leasing data: fill beds on schedule",
   description:
-    "Know which channels signed your last 12 leases. Catch pacing slips 4-8 weeks before occupancy does. Built by an asset manager who ran a real lease-up.",
+    "Track pre-leasing progress before move-in day and see which channels brought students who signed.",
 };
 
 export default function StudentHousingPage() {
   return (
     <VerticalLanding
       eyebrow="Student housing"
-      headline="Lease-up data."
-      headlineAccent="Pacing alerts."
-      subhead="Which channels signed your last twelve leases, and when pacing falls behind the academic calendar. Daily, not quarterly."
+      headline="Will you fill your beds"
+      headlineAccent="by move-in day?"
+      subhead="Check signed leases against your pre-leasing goal and see where students first found your property."
       caption="Built by an asset manager who ran a real student housing lease-up."
       artifact={<ChatDemo />}
       painsHeading="What student housing operators tell us."
-      modulesHeading="What you get day one."
+      modulesHeading="How to track your lease-up."
       pains={[
         {
           title: "Pacing slips silently",
-          body: "By the time monthly occupancy reports flag a slow lease-up, the academic calendar is already against you. You needed to see it eight weeks ago.",
+          body: "By the time monthly occupancy reports flag a slow lease-up, the academic calendar is already against you. That leaves less time to follow up before move-in.",
         },
         {
-          title: "Channel spend with no answer",
-          body: "The agency invoice arrives, the leases get signed, and nobody can tell you which campaign drove which signing. The number you actually need is missing from every report.",
+          title: "Connecting spend to signings",
+          body: "Your agency can see which ads students clicked. Your leasing team knows who signed. A budget review needs both sides of the story.",
         },
         {
           title: "Parent co-signers and international applicants",
-          body: "Two different audiences, two different conversion paths, and a leasing office that handles both on top of resident relations. The tools you have were not built for this.",
+          body: "A parent asking about a co-signer form and a student applying from abroad may both need answers while the leasing office is closed.",
         },
       ]}
       modules={[
@@ -40,22 +40,22 @@ export default function StudentHousingPage() {
         },
         {
           title: "Channel attribution down to the signed lease",
-          body: "Know which channel drove your last twelve lease signings. Spend, leads, tours, applications, signed leases, all tied to the source that produced them.",
+          body: "Follow students from their first recorded inquiry through tours, applications and signed leases.",
         },
         {
-          title: "Campus-proximity targeting",
-          body: "Audience pools built around the campuses your residents actually attend, not metro-area broadcasts. Spend goes where the leases come from.",
+          title: "Campaign results by property",
+          body: "Compare what your team spent on Google Ads and Meta with the tours and leases each campaign produced.",
         },
         {
-          title: "Live PMS-synced floor plans",
-          body: "Every unit on your site matches your PMS within the hour. No stale PDFs, no phone calls to the leasing office to confirm what is still available.",
+          title: "Availability from AppFolio",
+          body: "Show students current listings on your site using availability synced from AppFolio.",
         },
         {
           title: "AI leasing assistant for after-hours inquiries",
           body: "Answers floor plan, pricing, and pet-policy questions overnight, routes international and parent-co-signer threads into the right intake, and hands warm leads to your team with full context in the morning.",
         },
         {
-          title: "Monday morning report for the AM",
+          title: "Monday report for asset managers",
           body: "A clean leasing report lands in the asset manager's inbox every Monday. Pacing, channel performance, what changed week over week, what to act on this week. No login required.",
         },
       ]}
