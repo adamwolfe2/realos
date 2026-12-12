@@ -34,6 +34,44 @@ const demoModuleKeys = new Set<keyof IntakeModules>([
 ]);
 const demoModules = MODULE_CATALOG.filter(({ key }) => demoModuleKeys.has(key));
 
+// Display-only topics shown first on step 2. They are not module keys (the
+// shared MODULE_CATALOG has no attribution or owner-report entry and
+// /api/onboarding drops unknown keys), so a selection is sent in the
+// existing free-text `biggestPainPoint` field, which the admin intake queue
+// and the ops email already show.
+const extraTopics = [
+  {
+    key: "topic:attribution",
+    label: "Ad attribution and lease matching",
+    desc: "See which Google and Meta campaigns produced signed leases in your PMS.",
+  },
+  {
+    key: "topic:ownerReport",
+    label: "Monday owner report",
+    desc: "A weekly report for owners: leads, tours and leases traced to source.",
+  },
+] as const;
+
+const topics: ReadonlyArray<{ key: string; label: string; desc: string }> = [
+  ...extraTopics,
+  ...demoModules.map((m) => ({
+    key: m.key as string,
+    label: m.label,
+    desc:
+      m.key === "leadCapture"
+        ? "Collect renter inquiries through popups and inline forms."
+        : m.desc,
+  })),
+];
+
+// "owners" is the /book-demo?door=new-doors variant for management firms:
+// company website instead of property website, no topic step, and the
+// intake row says the call is about LinkedIn connection counts.
+export type DemoWizardVariant = "default" | "owners";
+
+const OWNERS_NOTE =
+  "Win new owners: call to review LinkedIn connection counts (from /win-new-doors).";
+
 // "telegraph-commons.com" → "Telegraph Commons". Best-effort display name
 // for the IntakeSubmission row; the admin queue needs SOMETHING readable
 // and we deliberately keep the form at three fields.
@@ -64,14 +102,17 @@ function normalizeWebsiteUrl(raw: string): string | undefined {
   }
 }
 
-export function DemoQualifyWizard() {
+export function DemoQualifyWizard({
+  variant = "default",
+}: {
+  variant?: DemoWizardVariant;
+}) {
+  const owners = variant === "owners";
   const [step, setStep] = React.useState<Step>(1);
   const [name, setName] = React.useState("");
   const [email, setEmail] = React.useState("");
   const [website, setWebsite] = React.useState("");
-  const [selected, setSelected] = React.useState<Set<keyof IntakeModules>>(
-    new Set(),
-  );
+  const [selected, setSelected] = React.useState<Set<string>>(new Set());
   const [submitting, setSubmitting] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
 
@@ -82,7 +123,7 @@ export function DemoQualifyWizard() {
     /.+@.+\..+/.test(email.trim()) &&
     website.trim().length >= 4;
 
-  function toggleModule(key: keyof IntakeModules) {
+  function toggleModule(key: string) {
     setSelected((prev) => {
       const next = new Set(prev);
       if (next.has(key)) {
@@ -108,7 +149,10 @@ export function DemoQualifyWizard() {
           propertyType: "RESIDENTIAL",
           primaryContactName: name.trim(),
           primaryContactEmail: email.trim().toLowerCase(),
-          selectedModules: Array.from(selected),
+          selectedModules: owners
+            ? []
+            : Array.from(selected).filter((k) => !k.startsWith("topic:")),
+          biggestPainPoint: owners ? OWNERS_NOTE : wantsToSee(selected),
         }),
       });
       if (!res.ok) {
@@ -132,8 +176,13 @@ export function DemoQualifyWizard() {
       <div key="step-3" className="ls-page-fade">
         <StepHeader
           step={3}
+          steps={owners ? [1, 3] : [1, 2, 3]}
           title="Pick a time"
-          subtitle="15 minutes, focused on exactly what you picked."
+          subtitle={
+            owners
+              ? "15 minutes on your LinkedIn connection counts. No payment before the call."
+              : "15 minutes, focused on exactly what you picked."
+          }
         />
         {calSlug ? (
           <div
@@ -180,7 +229,7 @@ export function DemoQualifyWizard() {
           subtitle="Choose one or more topics for your demo."
         />
         <div className="ls-stagger grid grid-cols-1 gap-3 sm:grid-cols-2">
-          {demoModules.map((m) => {
+          {topics.map((m) => {
             const active = selected.has(m.key);
             return (
               <button
@@ -220,9 +269,7 @@ export function DemoQualifyWizard() {
                   className="mt-1.5 text-[12.5px] leading-relaxed"
                   style={{ color: "#64748B" }}
                 >
-                  {m.key === "leadCapture"
-                    ? "Collect renter inquiries through popups and inline forms."
-                    : m.desc}
+                  {m.desc}
                 </p>
               </button>
             );
@@ -267,13 +314,20 @@ export function DemoQualifyWizard() {
     <div key="step-1" className="ls-page-fade">
       <StepHeader
         step={1}
+        steps={owners ? [1, 3] : [1, 2, 3]}
         title="Tell us who you are"
-        subtitle="Enter your details, choose what to see, then pick a time."
+        subtitle={
+          owners
+            ? "Enter your details, then pick a time."
+            : "Enter your details, choose what to see, then pick a time."
+        }
       />
       <form
         onSubmit={(e) => {
           e.preventDefault();
-          if (step1Valid) setStep(2);
+          if (!step1Valid) return;
+          if (owners) void submitAndAdvance();
+          else setStep(2);
         }}
         className="grid grid-cols-1 gap-4"
       >
@@ -294,19 +348,25 @@ export function DemoQualifyWizard() {
           autoComplete="email"
         />
         <WizardField
-          label="Property website"
+          label={owners ? "Company website" : "Property website"}
           value={website}
           onChange={setWebsite}
-          placeholder="e.g. telegraphcommons.com"
+          placeholder={owners ? "e.g. yourcompany.com" : "e.g. telegraphcommons.com"}
           type="text"
           autoComplete="url"
         />
+        {error ? (
+          <p className="text-[13px]" style={{ color: "#DC2626" }}>
+            {error}
+          </p>
+        ) : null}
         <button
           type="submit"
-          disabled={!step1Valid}
+          disabled={!step1Valid || submitting}
           className="mt-1 btn-primary gap-2 disabled:opacity-50"
         >
-          Next
+          {submitting ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
+          {owners ? "Next, pick a time" : "Next"}
           <ArrowRight className="h-4 w-4" />
         </button>
       </form>
@@ -314,19 +374,28 @@ export function DemoQualifyWizard() {
   );
 }
 
+// Selected display-only topics as one line for the intake row, or undefined
+// when none were picked (the field is optional in the API schema).
+function wantsToSee(selected: ReadonlySet<string>): string | undefined {
+  const labels = extraTopics.filter((t) => selected.has(t.key)).map((t) => t.label);
+  return labels.length > 0 ? `Wants to see: ${labels.join("; ")}` : undefined;
+}
+
 function StepHeader({
   step,
+  steps = [1, 2, 3],
   title,
   subtitle,
 }: {
   step: Step;
+  steps?: Step[];
   title: string;
   subtitle: string;
 }) {
   return (
     <div className="mb-6">
       <div className="mb-3 flex items-center gap-1.5">
-        {[1, 2, 3].map((s) => (
+        {steps.map((s) => (
           // Each bar FILLS left-to-right as its step is reached, instead of
           // the old instant color swap.
           <span
