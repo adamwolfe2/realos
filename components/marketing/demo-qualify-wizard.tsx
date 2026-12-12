@@ -6,6 +6,13 @@ import { Check, ArrowRight, ArrowLeft, Loader2 } from "lucide-react";
 import { MODULE_CATALOG } from "@/components/intake/constants";
 import type { IntakeModules } from "@/components/intake/types";
 import { parseCalSlug } from "./cal-demo-modal";
+import {
+  buildDemoIntakePayload,
+  extraTopics,
+  type DemoWizardVariant,
+} from "./demo-intake-payload";
+
+export type { DemoWizardVariant };
 
 // ---------------------------------------------------------------------------
 // DemoQualifyWizard — the /book-demo flow.
@@ -34,24 +41,6 @@ const demoModuleKeys = new Set<keyof IntakeModules>([
 ]);
 const demoModules = MODULE_CATALOG.filter(({ key }) => demoModuleKeys.has(key));
 
-// Display-only topics shown first on step 2. They are not module keys (the
-// shared MODULE_CATALOG has no attribution or owner-report entry and
-// /api/onboarding drops unknown keys), so a selection is sent in the
-// existing free-text `biggestPainPoint` field, which the admin intake queue
-// and the ops email already show.
-const extraTopics = [
-  {
-    key: "topic:attribution",
-    label: "Ad attribution and lease matching",
-    desc: "See which Google and Meta campaigns produced signed leases in your PMS.",
-  },
-  {
-    key: "topic:ownerReport",
-    label: "Monday owner report",
-    desc: "A weekly report for owners: leads, tours and leases traced to source.",
-  },
-] as const;
-
 const topics: ReadonlyArray<{ key: string; label: string; desc: string }> = [
   ...extraTopics,
   ...demoModules.map((m) => ({
@@ -63,44 +52,6 @@ const topics: ReadonlyArray<{ key: string; label: string; desc: string }> = [
         : m.desc,
   })),
 ];
-
-// "owners" is the /book-demo?door=new-doors variant for management firms:
-// company website instead of property website, no topic step, and the
-// intake row says the call is about LinkedIn connection counts.
-export type DemoWizardVariant = "default" | "owners";
-
-const OWNERS_NOTE =
-  "Win new owners: call to review LinkedIn connection counts (from /win-new-doors).";
-
-// "telegraph-commons.com" → "Telegraph Commons". Best-effort display name
-// for the IntakeSubmission row; the admin queue needs SOMETHING readable
-// and we deliberately keep the form at three fields.
-function companyNameFromWebsite(raw: string): string {
-  try {
-    const host = new URL(raw.startsWith("http") ? raw : `https://${raw}`)
-      .hostname;
-    const label = host.replace(/^www\./, "").split(".")[0] ?? host;
-    const words = label.split(/[-_]+/).filter(Boolean);
-    if (words.length === 0) return host;
-    return words
-      .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
-      .join(" ");
-  } catch {
-    return raw.trim() || "Unknown";
-  }
-}
-
-function normalizeWebsiteUrl(raw: string): string | undefined {
-  const t = raw.trim();
-  if (!t) return undefined;
-  const candidate = t.startsWith("http") ? t : `https://${t}`;
-  try {
-    new URL(candidate);
-    return candidate;
-  } catch {
-    return undefined;
-  }
-}
 
 export function DemoQualifyWizard({
   variant = "default",
@@ -143,17 +94,9 @@ export function DemoQualifyWizard({
       const res = await fetch("/api/onboarding", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          companyName: companyNameFromWebsite(website),
-          websiteUrl: normalizeWebsiteUrl(website) ?? "",
-          propertyType: "RESIDENTIAL",
-          primaryContactName: name.trim(),
-          primaryContactEmail: email.trim().toLowerCase(),
-          selectedModules: owners
-            ? []
-            : Array.from(selected).filter((k) => !k.startsWith("topic:")),
-          biggestPainPoint: owners ? OWNERS_NOTE : wantsToSee(selected),
-        }),
+        body: JSON.stringify(
+          buildDemoIntakePayload({ variant, name, email, website, selected }),
+        ),
       });
       if (!res.ok) {
         const data = (await res.json().catch(() => ({}))) as {
@@ -180,7 +123,7 @@ export function DemoQualifyWizard({
           title="Pick a time"
           subtitle={
             owners
-              ? "15 minutes on your LinkedIn connection counts. No payment before the call."
+              ? "15 minutes on your LinkedIn connection counts. Have your Connections.csv export ready. No payment before the call."
               : "15 minutes, focused on exactly what you picked."
           }
         />
@@ -372,13 +315,6 @@ export function DemoQualifyWizard({
       </form>
     </div>
   );
-}
-
-// Selected display-only topics as one line for the intake row, or undefined
-// when none were picked (the field is optional in the API schema).
-function wantsToSee(selected: ReadonlySet<string>): string | undefined {
-  const labels = extraTopics.filter((t) => selected.has(t.key)).map((t) => t.label);
-  return labels.length > 0 ? `Wants to see: ${labels.join("; ")}` : undefined;
 }
 
 function StepHeader({

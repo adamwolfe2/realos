@@ -63,7 +63,7 @@ export const MARKETING = {
     // days" is the intake-to-live figure from PRODUCT.md.
     rollout: {
       headline: "Live on your property in 14 days.",
-      body: `The same four steps we ran at ${SG_CASE_STUDY.property} in Berkeley, where the AppFolio sync keeps ${SG_CASE_STUDY.sinceLaunch.residentsSynced} residents and ${SG_CASE_STUDY.sinceLaunch.leasesSynced} leases current.`,
+      body: `The same four steps we ran at ${SG_CASE_STUDY.property} in Berkeley, where the AppFolio sync tracks ${SG_CASE_STUDY.sinceLaunch.residentsSynced} residents and ${SG_CASE_STUDY.sinceLaunch.leasesSynced} leases.`,
       stats: [
         { value: String(SG_CASE_STUDY.sinceLaunch.residentsSynced), label: "residents synced" },
         { value: String(SG_CASE_STUDY.sinceLaunch.leasesSynced), label: "leases synced" },
@@ -152,7 +152,7 @@ export const MARKETING = {
         },
         {
           q: "Are you fair-housing compliant?",
-          a: "The chatbot follows a fair-housing rule on every answer. It does not judge whether a home suits someone based on who they are, and it says everyone is welcome to apply. Every conversation is saved so your team can review it. We do not write or run your ads, so ad copy stays with you or your agency.",
+          a: "The chatbot is instructed to follow a fair-housing rule on every answer: it is told not to say who a home is right or wrong for, and when someone asks whether a home suits them, to describe the home factually and say everyone is welcome to apply. Every conversation is saved so your team can review it. We do not write or run your ads, so ad copy stays with you or your agency.",
         },
         {
           q: "Do we own our data?",

@@ -77,7 +77,7 @@ export default async function BookDemoPage({
               style={{ animationDelay: "160ms", color: "#525252" }}
             >
               {owners
-                ? "For management companies. Share your company website, then pick a time. We look at how many connections fall in each group before you pay anything."
+                ? "For management companies. Share your company website, then pick a time. Bring your LinkedIn connections export (Connections.csv) to the call. We look at how many connections fall in each group before you pay anything."
                 : "Share your property website and choose what to see. Then pick a time that works for you."}
             </p>
           </div>
