@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { Plus, Minus } from "lucide-react";
+import { TRIAL_TERMS } from "@/lib/copy/marketing";
 
 // Pricing FAQ. Self-serve, à-la-carte framing (2026-07-21 pricing rebuild):
 //   - Pruned from 7 items to the 6 that matter most for the builder model.
@@ -16,16 +17,16 @@ import { Plus, Minus } from "lucide-react";
 
 const FAQS: Array<{ q: string; a: string }> = [
   {
-    q: "How does this compare to a marketing-agency retainer?",
-    a: "A typical residential leasing-marketing retainer runs $3,500 to $8,000 per property per month and gives you a deck of impressions, clicks, and reach. LeaseStack starts at $499 per property per month on Foundation, and you get a full read on every channel your spend is touching plus a written recommendation on what to do about it. The math is straightforward: we replace your retainer and give you more insights for a more economical monthly fee.",
+    q: "Can I keep working with my agency?",
+    a: "Yes. Your agency keeps running your campaigns. Foundation shows weekly spend, traffic, and lead sources. Growth adds the link to signed leases, so you can ask your agency about campaigns that brought in leads but no leases.",
   },
   {
     q: "What is the free trial, exactly?",
-    a: "Zero dollars for 14 days. We connect to your existing stack (PMS, Google Ads, Meta, GSC, GA4, your site) and show you what your dashboard actually says. You get a weekly snapshot, the underlying insights, and one operator-written recommendation on what to fix first. No card on file, no commitment. If you like what you see, your plan carries over. If you do not, you close the tab.",
+    a: `${TRIAL_TERMS} During the trial we connect to what you already run (PMS, Google Ads, Meta, GSC, GA4, your site) and show you what your dashboard says. You get a weekly snapshot and one operator-written recommendation on what to fix first. If you like what you see, your plan carries over. If you do not, you close the tab.`,
   },
   {
     q: "Which plan should I pick?",
-    a: "Most single-property operators start on Growth: it adds SEO and AI search visibility, and ads recommendations on top of Foundation's chatbot and weekly report. Foundation is the lighter way to prove it on one building. Scale is for five or more properties that want a portfolio rollup. Not sure? Book a demo and we will recommend one from your own numbers. You can change plans any time.",
+    a: "If you run paid ads on one property, pick Growth: it links spend on Google and Meta to signed leases. Foundation is the lighter way to start on one building, with the chatbot, lead capture, and a weekly snapshot. Scale is for five or more properties that want a portfolio rollup. Not sure? Book a demo and we will recommend one from your own numbers. You can change plans any time.",
   },
   {
     q: "Does LeaseStack replace my leasing staff?",
@@ -72,9 +73,8 @@ export function PricingFaq() {
               lineHeight: 1.6,
             }}
           >
-            Cost versus a traditional marketing-agency retainer, what is
-            included, integrations, and the rest. Everything else is faster on
-            a call.
+            See how LeaseStack works with your vendors, what each plan
+            includes, and what happens during the trial.
           </p>
         </div>
 

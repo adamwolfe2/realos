@@ -140,8 +140,8 @@ export default function FeaturesIndexPage() {
               lineHeight: 1.55,
             }}
           >
-            Seven product surfaces on your existing PMS, domain, and team.
-            Click any feature for the full pitch.
+            See how renters book tours after hours and how your team can
+            trace a signed lease back to the first inquiry.
           </p>
           <div className="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3">
             <BookDemoLink className="btn-primary">
@@ -180,15 +180,14 @@ export default function FeaturesIndexPage() {
                   lineHeight: 1.6,
                 }}
               >
-                Leases attributed by source, channel ROI, anomalies surfaced,
-                three concrete actions for the week. One page, read over
-                coffee.
+                Give owners a one-page report on what changed last week
+                and where your team will follow up.
               </p>
               <FeatureBullets
                 items={[
-                  "Leases mapped to source from UTM and PMS join",
-                  "Channel mix bar walks the brand blue ramp, not a rainbow",
-                  "Three actions, ranked by dollar impact, ready to approve",
+                  "See where each matched renter first got in touch",
+                  "Compare the share of leases from each channel",
+                  "Review three priorities for the week",
                 ]}
               />
               <FeatureLink href="/sample-report" label="See a sample report" />
@@ -228,14 +227,14 @@ export default function FeaturesIndexPage() {
                   lineHeight: 1.6,
                 }}
               >
-                Google, Meta, LinkedIn, and TikTok spend tracked against
-                lease velocity, reviewed every week.
+                Bring your ad manager a weekly breakdown of what Google Ads
+                and Meta spend produced for each property.
               </p>
               <FeatureBullets
                 items={[
                   ADS_CREATIVE_REFRESH_CLAIM,
-                  "Cost per lease tracked in a weekly review",
-                  "See which campaigns to pause or scale, right in the portal",
+                  "Check cost per lead and cost per lease",
+                  "Spot campaigns that spent money without booking a tour",
                 ]}
               />
               <FeatureLink href="/features/ads" label="See it live" />
@@ -377,16 +376,16 @@ export default function FeaturesIndexPage() {
               lineHeight: 1.55,
             }}
           >
-            Start with a free audit against your live domain. See what we
-            find inside an hour, no call required.
+            Start with a free audit of one property. Eight questions, no
+            card, no call.
           </p>
           <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
-            <BookDemoLink className="btn-primary">
+            <Link href="/audit" className="btn-primary">
+              Get a free property audit
+            </Link>
+            <BookDemoLink className="btn-secondary">
               Book a demo
             </BookDemoLink>
-            <Link href="/sign-up" className="btn-secondary">
-              Start free trial
-            </Link>
           </div>
         </div>
       </section>

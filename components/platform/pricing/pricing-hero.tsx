@@ -1,3 +1,4 @@
+import { TRIAL_TERMS } from "@/lib/copy/marketing";
 import Link from "next/link";
 import { BookDemoLink } from "@/components/marketing/book-demo-link";
 
@@ -56,7 +57,7 @@ export function PricingHero() {
             className="text-4xl md:text-5xl lg:text-6xl font-semibold leading-[1.05] tracking-tight"
             style={{ color: "var(--color-ink)" }}
           >
-            Three plans.
+            Four plans.
             <br />
             <span style={{ color: "var(--color-primary)" }}>Priced per property.</span>
           </h1>
@@ -79,6 +80,12 @@ export function PricingHero() {
               Start free trial
             </Link>
           </div>
+          <p
+            className="mt-4 mx-auto max-w-xl text-sm leading-relaxed"
+            style={{ color: "#525252" }}
+          >
+            {TRIAL_TERMS}
+          </p>
         </div>
       </div>
     </section>

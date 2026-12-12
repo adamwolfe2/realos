@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { motion, useReducedMotion } from "framer-motion";
+import { SAMPLE_TOTALS, channel, fmt } from "@/lib/marketing/sample-portfolio";
 
 // ---------------------------------------------------------------------------
 // SEOTrendChart — Norman feedback 2026-05-21: the SEO surface needed
@@ -35,6 +36,9 @@ const SERIES = [
 
 // SVG viewport. The chart is rendered at its native 800×360 size and
 // scaled by the parent via CSS so it never blurs.
+// Weekly organic sessions, first week to last: 120 to 1,380 is 11.5x.
+const GROWTH_PCT = Math.round(((SERIES[SERIES.length - 1] - SERIES[0]) / SERIES[0]) * 100);
+
 const W = 800;
 const H = 360;
 const PAD = { top: 40, right: 28, bottom: 36, left: 44 };
@@ -93,23 +97,23 @@ const FLOATING_STATS: FloatingStat[] = [
     side: "above",
     eyebrow: "WEEK 3",
     value: "Ranked #4",
-    hint: "for \"student housing near campus\"",
+    hint: "for \"student housing Berkeley\"",
     delayMs: 900,
   },
   {
     week: 7,
     side: "below",
     eyebrow: "WEEK 7",
-    value: "ChatGPT cited 12×",
-    hint: "across 9 different prompts",
+    value: "ChatGPT cited 5 of 12",
+    hint: "tracked prompts, sample data",
     delayMs: 1400,
   },
   {
     week: 11,
     side: "above",
     eyebrow: "WEEK 11",
-    value: "+3,200 sessions/mo",
-    hint: "organic, all attributed to your /n/ pages",
+    value: `${fmt(SAMPLE_TOTALS.organicSessions)} sessions`,
+    hint: `last 28 days · ${channel("organic").leads} leads, ${channel("organic").leases} lease`,
     delayMs: 1900,
   },
 ];
@@ -165,7 +169,7 @@ export function SEOTrendChart() {
                 color: "var(--color-muted-foreground)",
               }}
             >
-              Organic + AI discovery · last 90 days
+              Student Central (Sample) · organic + AI discovery · 90 days
             </p>
             <h3
               className="mt-1.5"
@@ -196,7 +200,7 @@ export function SEOTrendChart() {
               className="inline-block h-1.5 w-1.5 rounded-full"
               style={{ backgroundColor: ACCENT }}
             />
-            +1,150% INDEXED
+            +{fmt(GROWTH_PCT)}% SESSIONS
           </span>
         </header>
 

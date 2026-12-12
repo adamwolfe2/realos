@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { BRAND_NAME, getSiteUrl } from "@/lib/brand";
 import { BookDemoLink } from "@/components/marketing/book-demo-link";
 import { SectionShell } from "@/components/home/section-shell";
@@ -106,6 +107,7 @@ const RUNNING = [
 
 const METHOD = [
   `Window: ${SL.label}. ${BRAND_NAME} went live at ${CS.property} on April 18; the first chat is dated April 20. Numbers checked against production on October 30, 2026.`,
+  `During this window, we counted leads from website chats, website forms and AppFolio applications. These records alone cannot tell us whether a renter saw a paid ad first.`,
   `A traced lease is a lead marked signed and matched to a ${CS.property} resident whose lease starts in the window, where the lead record existed before the lease began. Matching is automatic, by email, phone and name.`,
   `"Began as a website chat" means the lead record was created by the chatbot. It says where the renter first reached the property, not everything that led to the lease.`,
   `Lead records are rows, not people: a renter who chats and then applies can appear twice. Leases are counted once per lead.`,
@@ -458,9 +460,19 @@ export default function CaseStudyPage() {
             telegraphcommons.com runs on {BRAND_NAME}: availability, pricing, tours and applications,
             with a chatbot that greets every visitor. {SL.chatSessions} renters opened the chat and{" "}
             {SL.chatSessionsCaptured} of them ({pct(SL.chatSessionsCaptured, SL.chatSessions)}%) left a
-            name and contact details. The site has earned {SL.searchClicks.toLocaleString()} clicks
+            name and contact details. The site has earned {SL.searchClicks.toLocaleString("en-US")} clicks
             from Google search since launch.
           </SectionIntro>
+          <p className="mt-6 text-center" style={{ fontFamily: "var(--font-sans)", fontSize: 16 }}>
+            <Link
+              href="/get-leads"
+              className="inline-flex items-center gap-1.5 underline underline-offset-4"
+              style={{ color: "#0f62fe", fontWeight: 500 }}
+            >
+              Put the same chatbot and pop-up on your site
+              <ArrowRight size={15} strokeWidth={2} aria-hidden />
+            </Link>
+          </p>
           <a
             href="https://www.telegraphcommons.com"
             target="_blank"

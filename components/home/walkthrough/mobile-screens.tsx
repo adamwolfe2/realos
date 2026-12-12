@@ -1,5 +1,14 @@
 import React from "react";
 import {
+  SAMPLE_DELTAS,
+  SAMPLE_META_COST_PER_TOUR_RISE,
+  SAMPLE_OCCUPANCY_PCT,
+  SAMPLE_PROPERTY,
+  SAMPLE_TOTALS,
+  channel,
+  fmt,
+} from "@/lib/marketing/sample-portfolio";
+import {
   MessageSquare,
   CalendarCheck,
   TrendingUp,
@@ -31,18 +40,18 @@ function ScreenTitle({ eyebrow, title, meta }: { eyebrow: string; title: string;
 
 function MBriefing() {
   const insights = [
-    { icon: TrendingUp, dir: "up" as const, d: "14%", t: "Oak Grove is ahead of pace" },
-    { icon: TrendingDown, dir: "down" as const, d: "32%", t: "Riverside is soft this week" },
-    { icon: MessageSquare, dir: "up" as const, d: "12", t: "Chatbot captured 12 leads overnight" },
+    { icon: TrendingUp, dir: "up" as const, bad: false, d: `${SAMPLE_DELTAS.leads}%`, t: `${SAMPLE_PROPERTY.shortName} leads are ahead of pace` },
+    { icon: TrendingDown, dir: "up" as const, bad: true, d: `${SAMPLE_META_COST_PER_TOUR_RISE}%`, t: "Meta cost per tour is rising" },
+    { icon: MessageSquare, dir: "up" as const, bad: false, d: "12", t: "Chatbot captured 12 leads overnight" },
   ];
   return (
     <WCard style={{ padding: 16 }}>
       <Eyebrow>AI briefing · Monday 7:02 AM</Eyebrow>
       <h3 className="mt-1.5" style={{ fontFamily: "var(--font-sans)", fontSize: 19, fontWeight: 600, color: INK, letterSpacing: "-0.02em" }}>
-        Good morning, Sample Portfolio
+        Good morning, {SAMPLE_PROPERTY.name}
       </h3>
       <p className="mt-1.5 inline-flex items-center gap-2" style={{ fontFamily: "var(--font-sans)", fontSize: 13.5, color: MUTED }}>
-        Leasing up <Delta value="14%" dir="up" /> week over week.
+        Leads up <Delta value={`${SAMPLE_DELTAS.leads}%`} dir="up" /> on the prior 28 days.
       </p>
       <div className="mt-3 flex flex-col gap-2">
         {insights.map((it) => {
@@ -52,7 +61,7 @@ function MBriefing() {
               <span className="inline-flex items-center justify-center flex-shrink-0" style={{ width: 26, height: 26, borderRadius: 2, backgroundColor: "rgba(15,98,254,0.08)", color: BRAND }}>
                 <Icon className="w-3.5 h-3.5" strokeWidth={1.8} aria-hidden />
               </span>
-              <Delta value={it.d} dir={it.dir} />
+              <Delta value={it.d} dir={it.dir} bad={it.bad} />
               <span style={{ fontFamily: "var(--font-sans)", fontSize: 13, fontWeight: 500, color: INK }}>{it.t}</span>
             </div>
           );
@@ -63,7 +72,7 @@ function MBriefing() {
           This week · 3 actions
         </p>
         <p className="mt-1.5" style={{ fontFamily: "var(--font-sans)", fontSize: 13, lineHeight: 1.4 }}>
-          Shift $600 from Meta into Google Ads. Refresh the Riverside creative. Approve the after-hours follow-up.
+          Review the Meta and Google Ads budget split. Log the source on {channel("direct").tours} tours. Review weekend tour hours.
         </p>
       </div>
     </WCard>
@@ -72,17 +81,17 @@ function MBriefing() {
 
 function MDashboard() {
   const kpis = [
-    { l: "Leads (28d)", v: "168", d: { value: "14%", dir: "up" as const } },
-    { l: "Ad spend (28d)", v: "$18,240", d: { value: "6%", dir: "down" as const } },
-    { l: "Tours (28d)", v: "31", d: { value: "8%", dir: "up" as const } },
-    { l: "Organic (28d)", v: "12,480", d: { value: "11%", dir: "up" as const } },
+    { l: "Leads (28d)", v: String(SAMPLE_TOTALS.leads), d: { value: `${SAMPLE_DELTAS.leads}%`, dir: "up" as const } },
+    { l: "Ad spend (28d)", v: `$${fmt(SAMPLE_TOTALS.spend)}`, d: { value: `${Math.abs(SAMPLE_DELTAS.spend)}%`, dir: "down" as const } },
+    { l: "Tours (28d)", v: String(SAMPLE_TOTALS.tours), d: { value: `${SAMPLE_DELTAS.tours}%`, dir: "up" as const } },
+    { l: "Occupancy", v: `${SAMPLE_OCCUPANCY_PCT}%`, d: { value: `${SAMPLE_PROPERTY.onNotice} on notice`, dir: "down" as const } },
   ];
   const funnel = [
-    { l: "Visitors", v: "12,480", w: 100 },
-    { l: "Leads", v: "168", w: 62 },
-    { l: "Tours", v: "31", w: 38 },
-    { l: "Applications", v: "11", w: 22 },
-    { l: "Signed leases", v: "4", w: 12 },
+    { l: "Visitors", v: fmt(SAMPLE_TOTALS.visitors), w: 100 },
+    { l: "Leads", v: String(SAMPLE_TOTALS.leads), w: 62 },
+    { l: "Tours", v: String(SAMPLE_TOTALS.tours), w: 38 },
+    { l: "Applications", v: String(SAMPLE_TOTALS.applications), w: 22 },
+    { l: "Signed leases", v: String(SAMPLE_TOTALS.leases), w: 12 },
   ];
   return (
     <WCard style={{ padding: 16 }}>
@@ -131,7 +140,7 @@ function MLeads() {
   ];
   return (
     <WCard style={{ padding: 16 }}>
-      <ScreenTitle eyebrow="Pipeline" title="Leads" meta="42 active · 168 mo" />
+      <ScreenTitle eyebrow="Pipeline" title="Leads" meta={`42 active · ${SAMPLE_TOTALS.leads} in 28d`} />
       <div className="mt-2">
         {leads.map((l, i) => (
           <Row key={l.name} first={i === 0}>
@@ -154,8 +163,8 @@ function MLeads() {
 
 function MChatbot() {
   const messages = [
-    { from: "visitor" as const, text: "Is the 2-bed at Oak Grove still available for June?" },
-    { from: "bot" as const, text: "It is. $1,850 with parking. Want me to hold a tour time?" },
+    { from: "visitor" as const, text: "Is the 2-bed at Student Central still available for fall?" },
+    { from: "bot" as const, text: "It is. $1,850 a month. Want me to hold a tour time?" },
     { from: "visitor" as const, text: "Saturday morning works." },
     { from: "bot" as const, text: "Booked you for Saturday 11:00 AM. Floor plan sent to your email." },
   ];

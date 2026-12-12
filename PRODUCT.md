@@ -29,7 +29,7 @@ Operator-credible, direct, quietly confident. Outcome-first, specific over gener
 - Category language: "leasing intelligence," "data intelligence," "unified platform," "tech stack," "seamless," "AI-powered," "take control," "digital infrastructure"
 - Vendor-swap framing ("replace your marketing stack") — Norman pushed back; we're infrastructure on top of what they use
 - Claims without product surface: Keyword Trends, SFR/BTR vertical, AEO as standalone
-- Marketing math; use real production numbers only (3,007 residents synced, 111 active leases, live in 14 days)
+- Marketing math; use real production numbers only, sourced from lib/case-study/sg-real-estate.ts (Telegraph Commons: 180 residents, 177 leases synced, 38 leases traced to source). 3,007 / 111 are SG Real Estate account-wide AppFolio totals; never attribute them to one property.
 
 ## Strategic principles
 

@@ -6,7 +6,7 @@ import { Reveal } from "@/components/platform/reveal";
 
 export const metadata: Metadata = {
   title: `About ${BRAND_NAME}`,
-  description: `${BRAND_NAME} is the dashboard that runs a property's online leasing and shows which ad produced every signed lease. Built alongside a real Berkeley student-housing operator, not sold to one.`,
+  description: `${BRAND_NAME} helps operators trace signed leases to the inquiries that started them. Built with SG Real Estate at Telegraph Commons in Berkeley.`,
 };
 
 export default function AboutPage() {
@@ -14,9 +14,9 @@ export default function AboutPage() {
     <div style={{ backgroundColor: "#FFFFFF", color: "var(--color-deep-slate)" }}>
       <SplitHero
         eyebrow={`About ${BRAND_NAME}`}
-        headline="Built by operators,"
-        headlineAccent="not by vendors."
-        subhead={`${BRAND_NAME} is the dashboard that runs a rental property's online leasing and shows which ad produced every signed lease. Built with operators running a live lease-up at Telegraph Commons in Berkeley.`}
+        headline="Built with operators"
+        headlineAccent="in Berkeley."
+        subhead={`${BRAND_NAME} brings ad spend, inquiries and signed leases together so property teams and their agencies can see which channels brought in renters.`}
         ctas={[
           { label: "Book a demo", href: "/book-demo" },
           { label: "Read the manifesto", href: "/manifesto", variant: "secondary" },
@@ -30,13 +30,13 @@ export default function AboutPage() {
         headline="It started as a tool we wished existed during our own lease-ups."
         body="One of us spent Monday mornings as an asset manager running a real lease-up by hand. Every feature in LeaseStack is the answer to a question he asked himself on a Monday morning and could not find the data for. The other half is engineering, out of AM Collective."
         bullets={[
-          "Every dollar spent and every lead captured: none of it was visible, analyzed, or acted on.",
-          "Most operators are running a multi-billion-dollar industry on a patchwork of disconnected tools.",
-          "We built the tool we wanted for our own lease-up, then opened it to other operators.",
-          "One dashboard for every channel, and a Monday briefing with three specific actions.",
+          "How much did we spend on each channel?",
+          "Which inquiries turned into tours?",
+          "Where did the renters who signed first find us?",
+          "What should we follow up on this week?",
         ]}
         side="right"
-        artifact={<VendorCollapse />}
+        artifact={<WeeklyReportComparison />}
       />
 
       {/* Vertical stack, not a split, so three text+artifact split
@@ -98,9 +98,8 @@ export default function AboutPage() {
                 letterSpacing: "-0.008em",
               }}
             >
-              See every dollar spent and every lead captured, tied to whether
-              it produced a signed lease. Visible, analyzed, and acted on.
-              That is the whole product.
+              Bring your property website. We’ll show you how to trace a
+              signed lease back to a renter’s first inquiry.
             </p>
           </Reveal>
           <Reveal delay={140}>
@@ -121,8 +120,8 @@ export default function AboutPage() {
 
 function StackCard() {
   const surfaces = [
-    { k: "Channel read",      v: "Every dollar, every source" },
-    { k: "Pacing model",      v: "Leases to lease velocity" },
+    { k: "Ad spend",      v: "By channel" },
+    { k: "Pacing model",      v: "Leases signed over time" },
     { k: "AI chatbot",        v: "Trained on your listings" },
     { k: "Reputation scan",   v: "Google, Reddit, open web" },
     { k: "AI briefing",       v: "3 actions, every Monday 7am" },
@@ -168,7 +167,7 @@ function StackCard() {
         {surfaces.map((s, i) => (
           <li
             key={s.k}
-            className="grid grid-cols-[160px_1fr_auto] items-center gap-3 px-5 md:px-6 py-3.5"
+            className="grid grid-cols-[110px_1fr_auto] sm:grid-cols-[160px_1fr_auto] items-center gap-3 px-5 md:px-6 py-3.5"
             style={{
               borderBottom: i < surfaces.length - 1 ? "1px solid var(--color-border)" : "none",
             }}
@@ -184,7 +183,6 @@ function StackCard() {
               {s.k}
             </span>
             <span
-              className="truncate"
               style={{
                 fontFamily: "var(--font-sans)",
                 fontSize: "13px",
@@ -231,16 +229,12 @@ function StackCard() {
   );
 }
 
-function VendorCollapse() {
+function WeeklyReportComparison() {
   const before = [
-    "PDF of impressions",
-    "Deck of clicks",
-    "Spreadsheet of reach",
-    "Last-touch attribution",
-    "Monthly retainer call",
-    "Quarterly review",
-    "Disconnected dashboards",
-    "Nobody owns the number",
+    "Spend without lease counts",
+    "Clicks without tour bookings",
+    "Leases without a recorded source",
+    "Reports for different weeks",
   ];
   return (
     <div className="w-full grid grid-cols-1 gap-4">
@@ -262,7 +256,7 @@ function VendorCollapse() {
             fontWeight: 600,
           }}
         >
-          Before · the black box
+          Gaps in the weekly report
         </p>
         <ul className="mt-3 flex flex-wrap gap-2">
           {before.map((v) => (
@@ -301,7 +295,7 @@ function VendorCollapse() {
             fontWeight: 600,
           }}
         >
-          After
+          With LeaseStack
         </p>
         <p
           className="mt-2"
@@ -312,7 +306,7 @@ function VendorCollapse() {
             fontWeight: 500,
           }}
         >
-          Open the black box.
+          One report for your team and agency.
         </p>
         <p
           className="mt-1.5"
@@ -321,7 +315,7 @@ function VendorCollapse() {
             fontSize: "13.5px",
           }}
         >
-          Visible, analyzed, acted on
+          Compare spend, tours and signed leases by channel.
         </p>
       </div>
     </div>
@@ -333,7 +327,7 @@ function OperatorWeek() {
     { day: "Mon 7am",   item: "AI briefing arrives in your inbox",   tag: "auto"   },
     { day: "Mon 9am",   item: "10-minute read with your team",        tag: "you"    },
     { day: "Tue",       item: "Apply the one recommendation",         tag: "you"    },
-    { day: "Ongoing",   item: "Channel reads run in the background",  tag: "us"     },
+    { day: "Ongoing",   item: "LeaseStack tracks ad spend",  tag: "us"     },
     { day: "Ongoing",   item: "Pacing model recalculates nightly",    tag: "us"     },
     { day: "Sat",       item: "Pacing-vs-plan check",                 tag: "auto"   },
   ];

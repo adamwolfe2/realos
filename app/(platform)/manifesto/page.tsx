@@ -13,7 +13,7 @@ import { Reveal } from "@/components/platform/reveal";
 // ---------------------------------------------------------------------------
 
 const DESCRIPTION =
-  "Most operators are running a multi-billion-dollar industry on a patchwork of disconnected tools with no honest read on what any dollar produced. A note from the team on why we built LeaseStack, and the Berkeley lease-up we built it on.";
+  "A note from the team about a Berkeley lease-up and the question behind LeaseStack. Which marketing channels brought in the renters who signed?";
 
 export const metadata: Metadata = {
   title: `Why we built ${BRAND_NAME}`,
@@ -104,8 +104,8 @@ function Hero() {
                   letterSpacing: "-0.003em",
                 }}
               >
-                Most operators are running a multi-billion-dollar industry on a
-                patchwork of disconnected tools. We are <span style={{ color: "#0f62fe" }}>opening the black box</span>.
+                We knew how much we spent on marketing. We wanted to know{" "}
+                <span style={{ color: "#0f62fe" }}>which renters signed.</span>
               </p>
             </Reveal>
           </div>
@@ -124,7 +124,6 @@ function Hero() {
 function FounderCard() {
   const facts = [
     { k: "Written",    v: "April 2026" },
-    { k: "Read time",  v: "6 minutes" },
     { k: "Stage",      v: "Live at Telegraph Commons, Berkeley" },
     { k: "Partners",   v: "SG Real Estate, in the room as we ship" },
     { k: "Pricing",    v: "Free pilot. Month-to-month after." },
@@ -253,110 +252,74 @@ function Body() {
       >
         <Prose>
           <p>
-            We have sat in more real-estate marketing reviews than we can
-            honestly count. Different operators, different portfolios,
-            different verticals. The meeting was always the same. Someone
-            presented a deck with impressions, clicks, and reach. Someone else
-            asked how many leases it produced. Nobody in the room had a
-            defensible answer, and everyone had agreed in advance to pretend
-            otherwise.
+            A leasing meeting can start with a perfectly good report on ad
+            spend, clicks and inquiries. Then an owner asks how many of those
+            renters signed. To answer that, someone has to match the inquiries
+            to the leases.
           </p>
 
-          <Heading>The shift</Heading>
+          <Heading>What we wanted on Monday morning</Heading>
 
           <p>
-            We are moving the read on your marketing out of the agency's
-            hands and into yours. That sentence sounds simple. The
-            implications are not.
+            One of us ran a lease-up by hand. On Monday mornings, the question
+            was where to spend the week’s time and money. If inquiries were up
+            but tours were down, should we talk to the agency about the campaign
+            or check how quickly we followed up?
           </p>
           <p>
-            Most operators are running a multi-billion-dollar industry on a
-            patchwork of disconnected tools. Every dollar spent and every
-            lead captured sits in a different login, none of it visible,
-            analyzed, or acted on at the asset level. The agency keeps the
-            data. The PDF gets mailed monthly. Nobody on the asset side can
-            answer the question that matters, which is whether the spend
-            produced a lease.
-          </p>
-          <p>
-            We have lived this from the asset-management seat. One of us ran a
-            real lease-up by hand and wanted to know, on a Monday morning,
-            what every channel of spend was doing. The answer was never
-            available. It was a deck a week later, with the wrong attribution,
-            presented by someone who had never set foot in the building.
+            The agency had the campaign numbers. The leasing office had the
+            tour calendar and the signed leases. We wanted to put those records
+            side by side so both teams could work through the same question.
           </p>
 
-          <Heading>The promise</Heading>
+          <Heading>What we built</Heading>
 
           <p>
-            Open the black box. Visible. Analyzed. Acted on.
-          </p>
-          <p>
-            That means a real read on every channel, in one place, run on the
-            data you already produce. It means pacing-vs-plan that pulls from
-            the PMS, not the agency&apos;s creative deck. It means an AI
-            briefing every Monday with three specific actions, written in
-            plain operator language, not agency jargon. It means the
-            asset-management seat finally owns the marketing read.
+            LeaseStack tracks spend from your connected ad accounts and
+            matches signed leases with earlier inquiries. When a match turns
+            up, you can follow it back to the renter’s first recorded source.
+            Your agency keeps running the campaigns.
           </p>
 
-          <Heading>The principles</Heading>
+          <Heading>Five principles we work by</Heading>
 
           <p>
-            We hold ourselves to five.
+            <strong>Start with an operator’s question.</strong> If we can’t
+            explain how a feature helps someone decide what to do on Monday,
+            we need to think harder about it.
           </p>
           <p>
-            <strong>One: operator-built, not vendor-built.</strong> Every
-            feature is the answer to a question we asked ourselves on a
-            Monday morning and could not find the data for. If a vendor would
-            have built it, we don&apos;t want it.
+            <strong>Follow the inquiry through to signing.</strong> A click
+            tells us someone was interested. A lease tells us they chose the
+            property. We want to see where renters stopped along the way.
           </p>
           <p>
-            <strong>Two: outcomes over activity.</strong> Leases signed, not
-            impressions. Pacing-vs-plan, not reach. The number on the report
-            is the number the asset side is graded on.
+            <strong>Give the team a next step.</strong> The Monday briefing
+            names three actions to consider. A drop in tour bookings, for
+            example, is a reason to review unanswered inquiries.
           </p>
           <p>
-            <strong>Three: recommendations, not just reports.</strong> A
-            dashboard that does not tell you what to do next is overhead.
-            Every Monday briefing ends with three specific actions, ranked
-            by dollar impact, in plain operator language.
+            <strong>Write for the people in the meeting.</strong> An owner
+            should be able to read the weekly report and understand which
+            channels brought in renters who signed.
           </p>
           <p>
-            <strong>Four: AI made digestible, never intimidating.</strong>{" "}
-            The models do the heavy reading. The interface stays plain. Nobody
-            on the asset side should need a data scientist to understand the
-            output.
-          </p>
-          <p>
-            <strong>Five: replace the manual work, not the people.</strong>{" "}
-            Your property manager still runs the asset. Your leasing agents
-            still tour. Your in-house marketer still owns the calendar. We
-            stop the meeting where nobody can answer how many leases the
-            spend produced.
+            <strong>Leave decisions with the team.</strong> Leasing agents
+            know the conversations behind the numbers. Your team and agency
+            decide what to change together.
           </p>
 
           <Heading>How we are building it</Heading>
 
           <p>
-            With operators, on a live property, in public.
+            We built LeaseStack alongside SG Real Estate at Telegraph Commons,
+            a student housing property in Berkeley. There, the team can trace
+            a signed lease back to a website chat, a form or an application.
           </p>
           <p>
-            LeaseStack is running today on Telegraph Commons, a
-            student-housing lease-up in Berkeley, built alongside the team
-            at SG Real Estate. We did not build a demo and then sell it to
-            someone. We built the version we wanted on a real asset, with
-            real pacing, and we are opening it to other operators one at a
-            time. The pilot is free for that exact reason: we want operators
-            to see their own data first, before anyone asks for a card.
-          </p>
-          <p>
-            If you have run a lease-up and felt the gap between what your
-            spend is doing and what your agency says it is doing, we want
-            you in the room. The first cohort of operators is shaping the
-            roadmap alongside SG Real Estate. The product gets sharper every
-            time an operator sits with it and points at the part that does
-            not match how they think.
+            If you’re running a lease-up, bring us the question your owners
+            asked at the last meeting. We’ll look at it together using your
+            property’s data.
           </p>
           <p
             style={{

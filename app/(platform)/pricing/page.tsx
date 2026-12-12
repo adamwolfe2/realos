@@ -12,11 +12,11 @@ import { PricingCta } from "@/components/platform/pricing/pricing-cta";
 export const metadata: Metadata = {
   title: `Pricing | ${BRAND_NAME}`,
   description:
-    "Three plans, priced per property: Foundation, Growth, and Scale. Book a demo on your own property's data, or start a 14-day free trial with no card.",
+    "Four plans, priced per property: Foundation, Growth, Scale, and Enterprise. Book a demo on your own property's data, or start a 14-day free trial with no card.",
   openGraph: {
     title: `Pricing | ${BRAND_NAME}`,
     description:
-      "Three plans, priced per property. Book a demo or start a 14-day free trial.",
+      "Four plans, priced per property. Book a demo or start a 14-day free trial.",
     type: "website",
   },
 };
