@@ -65,7 +65,6 @@ const COVERAGE = [
   { label: "Chatbot · leasing: live", color: UP },
   { label: "Reputation · AI visibility: live", color: UP },
   { label: "GA4, Search Console: indexing", color: BRAND },
-  { label: "Zillow, Apartments.com: not wired", color: "#c6c6c6" },
 ];
 
 function Label({ children }: { children: React.ReactNode }) {
@@ -163,13 +162,6 @@ export function ReportSnapshotMock() {
                         <span style={{ width: 48, textAlign: "right", fontFamily: "var(--font-mono)", fontSize: 10, color: MUTED, fontVariantNumeric: "tabular-nums" }}>
                           {s.n} · {s.pct}%
                         </span>
-                      </div>
-                    ))}
-                    {["Zillow", "Apartments.com"].map((s) => (
-                      <div key={s} className="flex items-center gap-2">
-                        <span style={{ width: 13, height: 13, borderRadius: 2, backgroundColor: "#f0f1f4", flexShrink: 0 }} aria-hidden />
-                        <span style={{ width: 96, fontFamily: "var(--font-sans)", fontSize: 10.5, color: FAINT, flexShrink: 0 }}>{s}</span>
-                        <span className="ml-auto" style={{ fontFamily: "var(--font-mono)", fontSize: 9, letterSpacing: "0.06em", textTransform: "uppercase", color: FAINT }}>not tracked</span>
                       </div>
                     ))}
                   </div>

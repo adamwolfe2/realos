@@ -233,18 +233,34 @@ describe("marketing and Terms claim adapter", () => {
     expect(byId.get("features.ads.weekly-creative-refresh")?.claim).toBe(
       ADS_CREATIVE_REFRESH_CLAIM,
     );
-    expect(byId.get("home.hero.universal-attribution")?.claim).toContain(
-      "every ad dollar",
-    );
     expect(byId.get("features.ads.universal-attribution")?.claim).toContain(
       "Every dollar mapped to a signed lease",
     );
     expect(byId.get("features.ads.universal-attribution")?.claim).toBe(
       ADS_ATTRIBUTION_HEADLINE,
     );
-    expect(byId.get("home.faq.every-major-pms")?.claim).toContain(
-      "Every major PMS",
+  });
+
+  // Funnel clarity pass (2026-12-11) rewrote three homepage claims the audit
+  // lists as unsupported. Their records still exist (same source ids), so
+  // guard the honest wording instead of pinning the old one. The policies in
+  // lib/products/policies.ts still flag these ids and should be retired by
+  // whoever owns the product-truth audit.
+  it("keeps the rewritten homepage claims from regressing", () => {
+    const byId = new Map(
+      MARKETING_CLAIM_RECORDS.map((record) => [record.sourceId, record]),
     );
+
+    const hero = byId.get("home.hero.universal-attribution")?.claim ?? "";
+    expect(hero).not.toMatch(/every (ad dollar|lead)/i);
+
+    const pms = byId.get("home.faq.every-major-pms")?.claim ?? "";
+    expect(pms).not.toContain("Every major PMS");
+    expect(pms).toContain("AppFolio connects directly");
+    expect(pms).toContain("not live yet");
+
+    const launch = byId.get("home.faq.ads-start-running")?.claim ?? "";
+    expect(launch).not.toContain("ads start running");
   });
 
   it("points every customer-facing claim to a local source containing it", () => {
