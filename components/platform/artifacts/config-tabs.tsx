@@ -69,7 +69,7 @@ const STEPS: Step[] = [
       { label: "Your workflow",        value: "Converting leads to tours to applications",  icon: "check" },
       { label: "Your contract",        value: "Free trial, month-to-month, maximum flexibility", icon: "shield" },
     ],
-    footer: "Onboarding complete. Next: we build your dashboard, site, and campaigns.",
+    footer: "Onboarding complete. Next we connect your site and ad accounts to the dashboard.",
   },
   {
     key: "customize",
