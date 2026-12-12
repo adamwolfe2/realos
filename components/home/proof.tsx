@@ -45,6 +45,12 @@ export function Proof() {
             />
           </span>
         </span>
+        <span
+          className="block max-w-[1240px] mx-auto px-4 md:px-8 pb-4 md:text-center"
+          style={{ fontFamily: "var(--font-sans)", fontSize: 14, lineHeight: 1.5, color: "#525252" }}
+        >
+          {priceAnchor.trial}
+        </span>
       </Link>
 
       <div className="max-w-[820px] mx-auto px-4 md:px-8 py-16 md:py-24 text-center">

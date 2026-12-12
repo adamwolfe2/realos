@@ -93,7 +93,7 @@ function doorView(id: Need): DoorView {
       priceNote: o.priceNote,
       cta: o.cta,
       href: o.href,
-      then: "Bring the Monday owner report to the next owner you pitch.",
+      then: "LinkedIn outreach to property owners already in your network.",
     };
   }
   const d = MARKETING.doors.items.find((item) => item.id === id);
@@ -208,7 +208,7 @@ export default async function StartPage({
                 <Result
                   path={rec.path}
                   redirected={rec.redirected}
-                  demo={rec.entry === "demo"}
+                  demo={rec.entry === "demo" && rec.path[0] !== "owners"}
                   answered={answered}
                 />
               ) : (
@@ -329,9 +329,9 @@ function EmptyResult() {
         className="mt-2"
         style={{ color: BODY, fontFamily: "var(--font-sans)", fontSize: 16, lineHeight: 1.55 }}
       >
-        Answer the first question and you get a recommendation. Most operators
-        start with the free audit: eight questions about one property, no card,
-        no call.
+        Answer the first question and you get a recommendation. Or go straight
+        to the free audit: eight questions about one property, no card, no
+        call.
       </p>
       <Link href={audit.href} className="btn-secondary mt-5" style={{ minHeight: 46 }}>
         Skip the questions, run the free audit
@@ -473,15 +473,23 @@ function Result({
               lineHeight: 1.5,
             }}
           >
-            Five or more properties are priced as a portfolio.{" "}
+            With several properties, each one after the first costs less.{" "}
+            <Link
+              href="/pricing"
+              className="underline underline-offset-4"
+              style={{ color: BLUE, fontWeight: 500 }}
+            >
+              The pricing page shows your total
+            </Link>
+            , or{" "}
             <Link
               href={getBookDemoHref()}
               className="underline underline-offset-4"
               style={{ color: BLUE, fontWeight: 500 }}
             >
-              Book a demo
+              book a demo
             </Link>{" "}
-            and we price yours together.
+            to walk through your portfolio.
           </p>
         ) : null}
       </div>

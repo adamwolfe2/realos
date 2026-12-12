@@ -1,3 +1,4 @@
+import { TRIAL_TERMS } from "@/lib/copy/marketing";
 import Link from "next/link";
 import { BookDemoLink } from "@/components/marketing/book-demo-link";
 
@@ -79,6 +80,12 @@ export function PricingHero() {
               Start free trial
             </Link>
           </div>
+          <p
+            className="mt-4 mx-auto max-w-xl text-sm leading-relaxed"
+            style={{ color: "#525252" }}
+          >
+            {TRIAL_TERMS}
+          </p>
         </div>
       </div>
     </section>

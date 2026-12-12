@@ -251,7 +251,10 @@ describe("marketing and Terms claim adapter", () => {
       MARKETING_CLAIM_RECORDS.map((record) => [record.sourceId, record]),
     );
 
+    // Each claim must still exist AND carry the honest wording, so deleting
+    // the record or the FAQ entry fails the test instead of passing it.
     const hero = byId.get("home.hero.universal-attribution")?.claim ?? "";
+    expect(hero).toContain("shows which leads became signed leases");
     expect(hero).not.toMatch(/every (ad dollar|lead)/i);
 
     const pms = byId.get("home.faq.every-major-pms")?.claim ?? "";
@@ -260,6 +263,7 @@ describe("marketing and Terms claim adapter", () => {
     expect(pms).toContain("not live yet");
 
     const launch = byId.get("home.faq.ads-start-running")?.claim ?? "";
+    expect(launch).toContain("your ad accounts report into the dashboard");
     expect(launch).not.toContain("ads start running");
   });
 

@@ -9,13 +9,14 @@ import { CalendarCheck } from "lucide-react";
 import { MobileScreen } from "@/components/home/walkthrough/mobile-screens";
 import { DoorPage } from "@/components/platform/doors/door-page";
 import { FoundationTrial } from "@/components/platform/doors/foundation-trial";
+import { TRIAL_NAME, TRIAL_TERMS } from "@/lib/copy/marketing";
 
 const results = SG_CASE_STUDY.sinceLaunch;
 
 export const metadata: Metadata = {
   title: "Capture after-hours renter inquiries | LeaseStack",
   description:
-    "Answer renters with an AI leasing chatbot, collect inquiries with a site pop-up and follow up from one scored inbox. Try Foundation free for 14 days.",
+    "Answer renters with an AI leasing chatbot, collect inquiries with a site pop-up and follow up from one scored inbox. Foundation starts with a 14-day free trial.",
   alternates: { canonical: "/get-leads" },
 };
 
@@ -51,8 +52,9 @@ export default function GetLeadsPage() {
           Stop losing renters <span className="text-primary">after hours.</span>
         </>
       }
-      description="When renters visit your site after closing, an AI leasing chatbot answers questions and books tours. A pop-up collects emails. Your team starts the morning with one scored lead inbox. Live in 14 days."
-      price="Foundation · 14 days free, then $499 per property per month"
+      description="When renters visit your site after closing, an AI leasing chatbot answers questions and books tours. A pop-up collects emails. Your team starts the morning with one scored lead inbox. Setup takes about 14 days."
+      price={`Foundation · $499 per property per month after the ${TRIAL_NAME}`}
+      priceNote={TRIAL_TERMS}
       action={<FoundationTrial />}
       artifact={<LeadInbox />}
       steps={[
@@ -100,7 +102,7 @@ export default function GetLeadsPage() {
       questions={[
         [
           "How soon can we go live?",
-          "We get your property live in 14 days. We use your floor plans, pricing and availability to set up the chatbot.",
+          "We get your property live in 14 days. We use your floor plans, pricing and availability to set up the chatbot. Setup time does not use up your trial.",
         ],
         [
           "Do we need a new website?",
@@ -116,7 +118,7 @@ export default function GetLeadsPage() {
         ],
         [
           "What happens after the free trial?",
-          "You can try Foundation for 14 days without a credit card. If you continue, it costs $499 per property per month. You can cancel anytime.",
+          `${TRIAL_TERMS} If you continue, Foundation costs $499 per property per month. You can cancel anytime.`,
         ],
       ]}
       related={[
@@ -127,8 +129,8 @@ export default function GetLeadsPage() {
         ],
         [
           "/win-new-doors",
-          "Growing your portfolio?",
-          "Reconnect with owners you already know on LinkedIn.",
+          "Run a management company?",
+          "Win management contracts from owners you already know on LinkedIn.",
         ],
       ]}
     />

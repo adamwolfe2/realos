@@ -409,7 +409,7 @@ function TierCard({
             fontWeight: 600,
           }}
         >
-          Most popular
+          Recommended
         </div>
       ) : null}
 

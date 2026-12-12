@@ -8,6 +8,17 @@
 // performance.
 // ---------------------------------------------------------------------------
 
+import { SG_CASE_STUDY } from "@/lib/case-study/sg-real-estate";
+
+// One name and one sentence for the trial, used on /, /get-leads, /pricing
+// and /leads. The clock is set in lib/billing/go-live-trial.ts and
+// lib/billing/trial-status.ts (computeGoLiveTrialEnd): 14 days from go-live
+// (first chatbot conversation or first AppFolio sync), capped at 30 days
+// after sign-up. Change this only if that code changes.
+export const TRIAL_NAME = "14-day free trial";
+export const TRIAL_TERMS =
+  "The 14-day free trial starts when your property goes live (its first chatbot conversation or first AppFolio sync), not when you sign up. It ends no later than 30 days after sign-up. No card to start.";
+
 export const MARKETING = {
   brand: {
     tagline: "See which ad produced the signed lease.",
@@ -45,15 +56,17 @@ export const MARKETING = {
       lead: "Live at Telegraph Commons, Berkeley (SG Real Estate)",
       linkLabel: "Read the case study",
     },
-    // Rollout section. PMS-sync figures are the production numbers Adam
-    // cites (3,007 residents synced, 111 active leases, live in 14 days).
+    // Rollout section. The resident and lease counts are Telegraph Commons
+    // only, read from the case-study source so / and /case-study can never
+    // disagree. (PRODUCT.md's "3,007 residents" is SG Real Estate's whole
+    // AppFolio account, not this building, so it is not used here.) "14
+    // days" is the intake-to-live figure from PRODUCT.md.
     rollout: {
       headline: "Live on your property in 14 days.",
-      body:
-        "The same four steps we ran at Telegraph Commons, where the PMS sync brought in 3,007 residents and 111 active leases.",
+      body: `The same four steps we ran at ${SG_CASE_STUDY.property} in Berkeley, where the AppFolio sync keeps ${SG_CASE_STUDY.sinceLaunch.residentsSynced} residents and ${SG_CASE_STUDY.sinceLaunch.leasesSynced} leases current.`,
       stats: [
-        { value: "3,007", label: "residents synced" },
-        { value: "111", label: "active leases tracked" },
+        { value: String(SG_CASE_STUDY.sinceLaunch.residentsSynced), label: "residents synced" },
+        { value: String(SG_CASE_STUDY.sinceLaunch.leasesSynced), label: "leases synced" },
         { value: "14 days", label: "intake call to live" },
       ],
       steps: [
@@ -82,6 +95,7 @@ export const MARKETING = {
     priceAnchor: {
       text: "From $499 per property / month",
       terms: ["Month-to-month", "Keep your site and leads if you leave"],
+      trial: TRIAL_TERMS,
       linkLabel: "See pricing",
       href: "/pricing",
     },
@@ -130,7 +144,7 @@ export const MARKETING = {
       items: [
         {
           q: "What property management systems do you support?",
-          a: "AppFolio connects directly today: units, pricing, availability, residents, and leases sync on their own. On any other PMS you can add properties and units by hand, and a custom PMS integration is part of the Enterprise plan. Connectors for Yardi, Buildium, and Entrata are planned and not live yet, so ask on the intake call before you count on one.",
+          a: "AppFolio connects directly today: units, pricing, availability, residents, and leases sync on their own. On any other PMS you can add properties and units by hand, and custom connectors are quoted per project. Connectors for Yardi, Buildium, and Entrata are planned and not live yet, so ask on the intake call before you count on one.",
         },
         {
           q: "Who owns the site if we part ways?",
@@ -138,7 +152,7 @@ export const MARKETING = {
         },
         {
           q: "Are you fair-housing compliant?",
-          a: "Every ad and landing page goes through a vertical-specific compliance check before it runs. Student housing, multifamily, and senior living each have their own rules. We keep audit trails for each.",
+          a: "The chatbot follows a fair-housing rule on every answer. It does not judge whether a home suits someone based on who they are, and it says everyone is welcome to apply. Every conversation is saved so your team can review it. We do not write or run your ads, so ad copy stays with you or your agency.",
         },
         {
           q: "Do we own our data?",
@@ -150,7 +164,7 @@ export const MARKETING = {
         },
         {
           q: "Can you work alongside our existing vendors?",
-          a: "Yes, during transition. Most operators run us in parallel for the first month, then consolidate once the dashboards make the comparison obvious.",
+          a: "Yes. Your agency or in-house team keeps running your campaigns. LeaseStack connects to the ad accounts and shows which campaigns produced signed leases.",
         },
         {
           q: "Do you require a long contract?",
@@ -261,7 +275,7 @@ export const MARKETING = {
         ],
         price: "$499",
         priceUnit: "per property / month",
-        priceNote: "14-day free trial. No card.",
+        priceNote: "14 days free from go-live. No card.",
         cta: "Catch after-hours leads",
         href: "/get-leads",
         next: "proof",
@@ -273,9 +287,9 @@ export const MARKETING = {
       name: "Win new owners",
       question: "Run a management company?",
       line: "Win new owners from your own network",
-      what: "LinkedIn network reactivation: your past connections sorted by how recently you talked, three outreach sequences you approve, and a results panel.",
+      what: "LinkedIn network reactivation: your connections grouped by when you connected, three outreach sequences you approve, and a results panel.",
       includes: [
-        "Your past connections sorted by how recently you talked",
+        "Your LinkedIn connections grouped by when you connected",
         "Three outreach sequences, approved by you before anything sends",
         "People messaged and replies in one results panel",
       ],

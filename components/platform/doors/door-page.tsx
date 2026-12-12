@@ -8,6 +8,8 @@ type DoorProps = {
   description: string;
   action: ReactNode;
   price: string;
+  /** Small print under the button, e.g. when the trial clock starts. */
+  priceNote?: string;
   artifact: ReactNode;
   steps: [string, string][];
   proof?: ReactNode;
@@ -32,6 +34,11 @@ export function DoorPage(props: DoorProps) {
           </p>
           <p className="mt-5 text-balance text-sm font-medium md:text-base">{props.price}</p>
           <div className="mt-4 grid sm:flex">{props.action}</div>
+          {props.priceNote ? (
+            <p className="mt-3 max-w-xl text-pretty text-sm leading-relaxed text-[var(--gray-70)]">
+              {props.priceNote}
+            </p>
+          ) : null}
         </div>
         <Reveal className="min-w-0">{props.artifact}</Reveal>
       </header>
