@@ -30,7 +30,6 @@ const demoModuleKeys = new Set<keyof IntakeModules>([
   "leadCapture",
   "chatbot",
   "seo",
-  "email",
   "referrals",
 ]);
 const demoModules = MODULE_CATALOG.filter(({ key }) => demoModuleKeys.has(key));
@@ -221,7 +220,9 @@ export function DemoQualifyWizard() {
                   className="mt-1.5 text-[12.5px] leading-relaxed"
                   style={{ color: "#64748B" }}
                 >
-                  {m.desc}
+                  {m.key === "leadCapture"
+                    ? "Collect renter inquiries through popups and inline forms."
+                    : m.desc}
                 </p>
               </button>
             );
