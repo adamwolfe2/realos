@@ -1,6 +1,10 @@
 {
   "crons": [
     {
+      "path": "/api/cron/uptime-alert",
+      "schedule": "1,31 * * * *"
+    },
+    {
       "path": "/api/cron/signals-daily",
       "schedule": "0 6 * * *"
     },
