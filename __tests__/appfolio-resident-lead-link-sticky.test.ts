@@ -36,6 +36,8 @@ const h = vi.hoisted(() => ({
       ),
     },
     leadMatchDecision: {
+      // No prior decision: every evaluation here is a resident's first.
+      findFirst: vi.fn(async () => null),
       create: vi.fn(async (args: { data: Record<string, unknown> }) => ({
         id: "decision_1",
         ...args.data,

@@ -172,6 +172,23 @@ describe("evaluateResidentLeadMatch", () => {
     ]);
   });
 
+  it("orders equal-confidence candidates the same whatever order leads arrive in", () => {
+    const a = candidate("lead_b", { email: "shared@example.com" });
+    const b = candidate("lead_a", { email: "shared@example.com" });
+    const who = resident({ email: "shared@example.com" });
+    const ids = (r: ReturnType<typeof evaluateResidentLeadMatch>) =>
+      r.candidates.map((c) => c.leadId);
+
+    expect(ids(evaluateResidentLeadMatch([a, b], who))).toEqual([
+      "lead_a",
+      "lead_b",
+    ]);
+    expect(ids(evaluateResidentLeadMatch([b, a], who))).toEqual([
+      "lead_a",
+      "lead_b",
+    ]);
+  });
+
   it("aborts duplicate exact identifiers instead of choosing by array order", () => {
     const result = evaluateResidentLeadMatch(
       [

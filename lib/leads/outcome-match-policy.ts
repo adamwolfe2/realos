@@ -251,7 +251,14 @@ export function evaluateResidentLeadMatch(
   const candidates = leads
     .map((lead) => scoreCandidate(lead, resident))
     .filter((row): row is ScoredLeadCandidate => row !== null)
-    .sort((left, right) => right.confidence - left.confidence);
+    // Tie-break on leadId so equal-confidence candidates keep a stable order
+    // across runs (lead rows come back in heap order, which shifts on update);
+    // an unstable order made appfolio-sync record a "new" decision each run.
+    .sort(
+      (left, right) =>
+        right.confidence - left.confidence ||
+        left.leadId.localeCompare(right.leadId),
+    );
 
   if (candidates.length === 0) {
     return {

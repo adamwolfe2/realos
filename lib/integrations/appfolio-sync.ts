@@ -2347,7 +2347,66 @@ const MATCH_METHOD_DB: Record<OutcomeMatchMethod, LeadMatchMethod> = {
   none: LeadMatchMethod.NONE,
 };
 
-async function recordLeadMatchDecision(
+type MatchDecisionSnapshot = {
+  propertyId: string | null;
+  status: LeadMatchDecisionStatus;
+  leadId: string | null;
+  method: LeadMatchMethod;
+  confidence: number;
+  evidence: Prisma.JsonValue | null;
+};
+
+type CandidateEvidence = { leadId: unknown; confidence: unknown; method: unknown };
+
+function candidatesOf(evidence: Prisma.JsonValue | null): CandidateEvidence[] {
+  if (!evidence || typeof evidence !== "object" || Array.isArray(evidence)) return [];
+  const list = (evidence as Record<string, unknown>).candidates;
+  return Array.isArray(list) ? (list as CandidateEvidence[]) : [];
+}
+
+function reasonsOf(evidence: Prisma.JsonValue | null): unknown[] {
+  if (!evidence || typeof evidence !== "object" || Array.isArray(evidence)) return [];
+  const list = (evidence as Record<string, unknown>).reasons;
+  return Array.isArray(list) ? list : [];
+}
+
+// True when a new sync decision says exactly what the resident's latest
+// decision already says, for the same property (a resident who moves gets a
+// fresh decision so the new property's review queue sees them). Field-by-field on purpose: Postgres jsonb reorders
+// object keys, so a JSON.stringify comparison would never match.
+export function isSameMatchDecision(
+  prev: MatchDecisionSnapshot,
+  next: MatchDecisionSnapshot,
+): boolean {
+  if (
+    prev.propertyId !== next.propertyId ||
+    prev.status !== next.status ||
+    prev.leadId !== next.leadId ||
+    prev.method !== next.method ||
+    prev.confidence !== next.confidence
+  ) {
+    return false;
+  }
+  const [pr, nr] = [reasonsOf(prev.evidence), reasonsOf(next.evidence)];
+  if (pr.length !== nr.length || pr.some((r, i) => r !== nr[i])) return false;
+  const [pc, nc] = [candidatesOf(prev.evidence), candidatesOf(next.evidence)];
+  return (
+    pc.length === nc.length &&
+    pc.every(
+      (c, i) =>
+        c.leadId === nc[i].leadId &&
+        c.confidence === nc[i].confidence &&
+        c.method === nc[i].method,
+    )
+  );
+}
+
+// Writes a decision only when it differs from the resident's latest one.
+// Unmatched residents are re-evaluated every sync run; writing a row each
+// time grew this table by ~24k rows/day for ONE org (half the database by
+// 2026-12-14). The latest row still answers "what is the decision as of t"
+// for every t, so skipping repeats loses nothing.
+export async function recordLeadMatchDecision(
   db: Prisma.TransactionClient,
   args: {
     orgId: string;
@@ -2365,23 +2424,47 @@ async function recordLeadMatchDecision(
           ? LeadMatchDecisionStatus.AMBIGUOUS
           : LeadMatchDecisionStatus.UNMATCHED;
 
+  const evidence = {
+    reasons: [...args.evaluation.reasons],
+    candidates: args.evaluation.candidates.map((candidate) => ({
+      leadId: candidate.leadId,
+      confidence: candidate.confidence,
+      method: candidate.method,
+    })),
+  };
+  const next: MatchDecisionSnapshot = {
+    propertyId: args.propertyId,
+    status,
+    leadId: args.evaluation.leadId,
+    method: MATCH_METHOD_DB[args.evaluation.method],
+    confidence: args.evaluation.confidence,
+    evidence,
+  };
+
+  const latest = await db.leadMatchDecision.findFirst({
+    where: { residentId: args.residentId },
+    orderBy: [{ createdAt: "desc" }, { id: "desc" }],
+    select: {
+      propertyId: true,
+      status: true,
+      leadId: true,
+      method: true,
+      confidence: true,
+      evidence: true,
+    },
+  });
+  if (latest && isSameMatchDecision(latest, next)) return;
+
   await db.leadMatchDecision.create({
     data: {
       orgId: args.orgId,
       propertyId: args.propertyId,
       residentId: args.residentId,
-      leadId: args.evaluation.leadId,
+      leadId: next.leadId,
       status,
-      method: MATCH_METHOD_DB[args.evaluation.method],
-      confidence: args.evaluation.confidence,
-      evidence: {
-        reasons: [...args.evaluation.reasons],
-        candidates: args.evaluation.candidates.map((candidate) => ({
-          leadId: candidate.leadId,
-          confidence: candidate.confidence,
-          method: candidate.method,
-        })),
-      },
+      method: next.method,
+      confidence: next.confidence,
+      evidence,
     },
   });
 }
