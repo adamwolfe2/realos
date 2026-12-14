@@ -1,9 +1,7 @@
-@~/.codex/AGENTS.md
-
 # AGENTS.md — LeaseStack
 
 Leasing intelligence platform (track, not manage). www.leasestack.co
-github.com/adamwolfe2/realos · Ship: `cap`. Review: `dual-review`.
+github.com/adamwolfe2/realos · Ship: `cap`. Review: `parallel-review`.
 
 ## Stack (verified package.json)
 - Next.js 16.2 + React (name: leasestack)
@@ -19,7 +17,7 @@ github.com/adamwolfe2/realos · Ship: `cap`. Review: `dual-review`.
 - Stripe billing + webhooks · Clerk auth · lead capture (/audit magnet) · lead-notify
 
 ## Commands
-- Dev: `pnpm dev` (tmux) · Build: `pnpm build` · Ship: `cap`
+- Dev: `pnpm dev` (tmux) · Checks: `pnpm typecheck && pnpm lint && pnpm test` · Build: `pnpm build` · Ship: `cap`
 
 ## Gotchas
 - Repo is "realos", domain is leasestack.co. Key customer: Telegraph Commons / SG Real Estate (Norman Gensinger).
