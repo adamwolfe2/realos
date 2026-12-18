@@ -53,26 +53,33 @@ export const metadata: Metadata = {
     other: [{ rel: "mask-icon", url: "/favicon.svg?v=4", color: "#0f62fe" }],
   },
   openGraph: {
-    title: `${BRAND_NAME}: Leasing intelligence for real estate operators`,
+    title: `${BRAND_NAME}: See which marketing produces signed leases`,
     description:
-      "Your leasing data. Working for you. Every lead source, every channel, every conversion: tracked, aggregated, and acted on.",
+      "LeaseStack connects your PMS, website, and ad accounts, then shows which leads became signed leases and where they came from.",
     type: "website",
     siteName: BRAND_NAME,
     images: [
       {
-        url: "/logos/social-background.png",
+        url: "/logos/og-share-2026-12.png",
         width: 1200,
         height: 630,
-        alt: `${BRAND_NAME}: Leasing intelligence for real estate operators`,
+        alt: `${BRAND_NAME}: See which marketing produces signed leases`,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${BRAND_NAME}: Leasing intelligence for real estate operators`,
+    title: `${BRAND_NAME}: See which marketing produces signed leases`,
     description:
-      "Your leasing data. Working for you.",
-    images: ["/logos/social-background.png"],
+      "LeaseStack connects your PMS, website, and ad accounts, then shows which leads became signed leases and where they came from.",
+    images: [
+      {
+        url: "/logos/og-share-2026-12.png",
+        width: 1200,
+        height: 630,
+        alt: `${BRAND_NAME}: See which marketing produces signed leases`,
+      },
+    ],
   },
   // Google Search Console verification. Set NEXT_PUBLIC_GSC_VERIFICATION
   // in Vercel to the value GSC gives you (the content of the
