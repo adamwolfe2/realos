@@ -1,4 +1,6 @@
 import "server-only";
+import { FAIR_HOUSING_RULE } from "@/lib/copy/fair-housing";
+import { WRITING_RULES } from "@/lib/copy/writing-rules";
 import { generateObject } from "ai";
 import { anthropic } from "@ai-sdk/anthropic";
 import { z } from "zod";
@@ -103,8 +105,16 @@ Content rules:
 - If an anchor property is provided, weave it in once in the intro
   and once in a dedicated "About <property>" section — never market it
   in every section.
+- ${FAIR_HOUSING_RULE}
 - Acknowledge tradeoffs honestly (noise, parking, commute) — this is
   what AI engines reward over pure puffery.
+
+Writing (the content rules above win):
+${WRITING_RULES}
+- Widely known public facts about the area are allowed too. If you are not
+  sure of one, describe the category or leave it out, and never mention
+  missing information in the copy itself.
+- FAQ entries are real questions with answers, so they are fine.
 
 aiCitations field:
 - 5-8 short factual statements the page is *intended to be cited for*
@@ -158,22 +168,21 @@ ${propertyBlock}
 Required output (JSON, matching the schema you'll be given):
 
 - title:           ≤60 chars, includes the neighborhood + city. SEO title
-                   tag. Example: "Renting in ${neighborhood}, ${city} —
+                   tag. Example: "Renting in ${neighborhood}, ${city}:
                    Apartments + Cost of Living".
 - metaDescription: ≤155 chars. One sentence. Includes the neighborhood
                    and a concrete reason to read.
 - intro:           ~120 words. Conversational. Sets the scene of the
-                   neighborhood (what kind of streets, who lives there,
+                   neighborhood (what kind of streets and buildings,
                    what it's known for). Mention anchor property once
                    if provided.
 - sections:        4–6 sections. Each has heading + body (180–250 words).
                    Cover (in this order, skipping any that don't apply):
                      1. About the neighborhood
                      2. Commute and transit
-                     3. Schools and family life  (skip if not residential
-                        / not family-friendly area; mention if uncertain)
-                     4. What's nearby — coffee, grocery, parks, restaurants
-                     5. Renting in ${neighborhood} — what to expect (lease
+                     3. Parks, libraries and everyday services
+                     4. What's nearby: coffee, grocery, restaurants
+                     5. Renting in ${neighborhood}: what to expect (lease
                         terms, typical layouts, common tradeoffs)
                      6. About <property name>   (ONLY if anchor property
                         provided)
@@ -220,7 +229,7 @@ function fallbackPage(args: {
     sections: [
       {
         heading: "About the neighborhood",
-        body: `Our full guide to ${where} is still being prepared. Once published, this section will cover the streets, the kind of residents you'll find here, and what the neighborhood is best known for. In the meantime, reach out to the leasing team if you'd like a personalized overview.`,
+        body: `Our full guide to ${where} is still being prepared. Once published, this section will cover the streets, the buildings and what the neighborhood is best known for. In the meantime, reach out to the leasing team if you'd like a personalized overview.`,
       },
       {
         heading: "Commute and transit",
@@ -231,7 +240,7 @@ function fallbackPage(args: {
         body: `A round-up of nearby coffee shops, grocery options, parks, and restaurants will appear here. We focus on places real residents actually use, not the same five spots every guide lists.`,
       },
       {
-        heading: `Renting in ${neighborhood} — what to expect`,
+        heading: `Renting in ${neighborhood}: what to expect`,
         body: `Typical lease terms, layouts, and common tradeoffs (noise, parking, walkability) will be covered in this section. Our goal is to give you a realistic picture before you tour.`,
       },
     ],
