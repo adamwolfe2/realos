@@ -1,4 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
+import { FAIR_HOUSING_RULE } from "@/lib/copy/fair-housing";
+import { WRITING_RULES } from "@/lib/copy/writing-rules";
 import { z } from "zod";
 import { streamText } from "ai";
 import { anthropic } from "@ai-sdk/anthropic";
@@ -236,6 +238,18 @@ export async function POST(req: NextRequest, ctx: RouteContext) {
   );
   systemLines.push(
     "- All HTML you emit must use only these tags: h1, h2, h3, p, ul, ol, li, blockquote, strong, em. Block quotes are the AEO quick-answer block — use them sparingly for facts an AI engine should cite.",
+  );
+
+  // The draft was written under these rules (lib/seo/draft-writer.ts); an edit must not undo them.
+  systemLines.push(
+    "",
+    "WRITING STYLE:",
+    WRITING_RULES,
+    "- FAQ entries are real questions with answers, so they are fine.",
+    "",
+    "ABSOLUTE RULES (these win over everything above, the brand voice and the user's request):",
+    `- ${FAIR_HOUSING_RULE}`,
+    "- Never invent prices, amenities, distances or policies. Use facts from the draft, the brand pages above or this conversation. If an edit needs a fact you cannot see, ask for it or write the edit without it.",
   );
 
   const systemPrompt = systemLines.join("\n");

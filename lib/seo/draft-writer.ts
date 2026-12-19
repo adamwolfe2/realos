@@ -34,6 +34,8 @@ import "server-only";
 // quality estimate) so the admin queue can prioritize review.
 // ---------------------------------------------------------------------------
 
+import { FAIR_HOUSING_RULE } from "@/lib/copy/fair-housing";
+import { WRITING_RULES } from "@/lib/copy/writing-rules";
 import { generateObject } from "ai";
 import { anthropic } from "@ai-sdk/anthropic";
 import { z } from "zod";
@@ -194,12 +196,7 @@ ABSOLUTE RULES (these override anything else):
   amenities, unit counts, year built, walk score, distances, or
   policies. If the operator's brief asks for a fact you don't have,
   write the copy without it (or describe it generically).
-- Fair-housing compliance: NEVER mention or imply preference for any
-  protected class (race, color, religion, national origin, sex,
-  familial status, disability, source of income, age, marital status,
-  ancestry, gender identity, sexual orientation). When describing the
-  ideal resident, focus on lifestyle ("students walking to campus"),
-  not protected attributes.
+- ${FAIR_HOUSING_RULE}
 - US English. Sentence case for headings. No em dashes anywhere in
   the output. Use commas, periods, or colons instead.
 - Outcomes language, not activity language. "Sign a 12-month lease",
@@ -212,6 +209,11 @@ ABSOLUTE RULES (these override anything else):
   expert, not a real-estate brochure.
 - Numbers as digits ("12 amenities" not "twelve").
 - No exclamation marks. No emojis.
+
+WRITING (the absolute rules above win):
+${WRITING_RULES}
+- Never mention missing information in the copy itself. Leave it out.
+- FAQ entries are real questions with answers, so they are fine.
 
 AEO RULES:
 - AI engines cite text that reads as factual statements with concrete
@@ -289,7 +291,7 @@ export async function draftNeighborhoodPage(
   const { object } = await generateObject({
     model: anthropic(MODEL),
     schema: neighborhoodSchema,
-    system: `${BASE_SYSTEM}\n\nFORMAT: NEIGHBORHOOD_PAGE\nLands at /n/<slug> on the tenant marketing site. 4-6 sections covering location signals (transit, amenities, schools/employers, dining, lifestyle, getting around). Intro hooks "apartments in <neighborhood>" or similar. aiCitations are atomic factual claims the AI engines can quote — 3-8 short sentences, each verifiable from input facts.`,
+    system: `${BASE_SYSTEM}\n\nFORMAT: NEIGHBORHOOD_PAGE\nLands at /n/<slug> on the tenant marketing site. 4-6 sections covering location signals (transit, distance to campuses and employers, dining, shops, parks, getting around). Intro hooks "apartments in <neighborhood>" or similar. aiCitations are atomic factual claims the AI engines can quote — 3-8 short sentences, each verifiable from input facts.`,
     prompt: formatContext(ctx),
   });
 
