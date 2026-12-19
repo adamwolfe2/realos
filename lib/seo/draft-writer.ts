@@ -253,7 +253,7 @@ function formatContext(ctx: DrafterContext): string {
     lines.push(`TARGET QUERY: "${ctx.targetQuery}"`);
     lines.push("");
   }
-  if (ctx.audience) lines.push(`AUDIENCE (use it to pick topics, never name or describe these people in the copy): ${ctx.audience}`);
+  if (ctx.audience) lines.push(`AUDIENCE (use it to pick topics, never name or describe these people in the copy): ${JSON.stringify(ctx.audience)}`);
   if (ctx.voice) lines.push(`VOICE: ${ctx.voice}`);
   lines.push("");
   lines.push(`BRIEF FROM OPERATOR:`);
