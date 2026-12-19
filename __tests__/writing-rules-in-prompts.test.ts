@@ -43,7 +43,7 @@ const page = { orgId: "o1", city: "Berkeley", state: "CA", neighborhood: "Souths
 
 describe("prompts that write public housing copy", () => {
   it("the fair housing rule names every protected class and bans school and safety ratings", () => {
-    for (const word of ["race", "color", "religion", "national origin", "ancestry", "sex", "gender identity", "sexual orientation", "familial status", "marital status", "age", "disability", "source of income", "Never rate schools or safety"])
+    for (const word of ["race", "color", "religion", "national origin", "ancestry", "sex", "gender identity", "sexual orientation", "familial status", "marital status", "age", "disability", "immigration", "veteran", "source of income", "Never rate schools or safety"])
       expect(FAIR_HOUSING_RULE).toContain(word);
   });
 
@@ -66,8 +66,9 @@ describe("prompts that write public housing copy", () => {
     "%s drafts get both rules",
     async (format) => {
       // The empty model answer cannot be rendered; only the prompt that was sent matters here.
-      await draftContent(format, { brief: "b", property: { name: "P" } }).catch(() => null);
-      const { system } = h.generateObject.mock.calls[0]![0] as { system: string };
+      await draftContent(format, { brief: "b", audience: "active 55+", property: { name: "P" } }).catch(() => null);
+      const { system, prompt } = h.generateObject.mock.calls[0]![0] as { system: string; prompt: string };
+      expect(prompt).toContain("never name or describe these people in the copy): active 55+");
       expect(system).toContain(FAIR_HOUSING_RULE);
       expect(system).toContain(WRITING_RULES);
       expect(system).not.toMatch(/ideal resident|schools\/employers/);
