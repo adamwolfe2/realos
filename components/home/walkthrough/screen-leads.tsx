@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { SAMPLE_TOTALS } from "@/lib/marketing/sample-portfolio";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
 import { Eyebrow, WCard, ScoreChip, INK, MUTED, FAINT, BORDER, BRAND } from "./shell";
 
@@ -91,7 +90,7 @@ export function ScreenLeads() {
           </h1>
         </div>
         <p style={{ fontFamily: "var(--font-mono)", fontSize: 11.5, color: MUTED, fontVariantNumeric: "tabular-nums" }}>
-          {rows.length > INITIAL.length ? "43 active" : "42 active"} · {SAMPLE_TOTALS.leads} in 28d
+          {rows.length > INITIAL.length ? "43 active" : "42 active"} · 168 this month
         </p>
       </div>
 

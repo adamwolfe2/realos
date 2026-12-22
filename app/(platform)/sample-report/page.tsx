@@ -31,29 +31,29 @@ const MUTED = "#6f6f6f";
 export const metadata: Metadata = {
   title: `Sample weekly report | ${BRAND_NAME}`,
   description:
-    "See a sample Monday report showing where renters came from, which channels led to signed leases and what to review this week.",
+    "What lands in your inbox at 7am every Monday: leases attributed to source, channel ROI, anomaly flags, and three concrete actions for the week.",
 };
 
 const ANNOTATIONS = [
   {
     eyebrow: "Header",
-    title: "The property and week at a glance",
-    body: "Check the property name and reporting period before you forward the report to ownership.",
+    title: "From your dashboard, not a marketing automation",
+    body: "Subject line names the property and the week. From-line is your portal, not a generic agency domain. Operators forward it to ownership without re-formatting. Norman Gensinger at SG asked for this specifically.",
   },
   {
-    eyebrow: "Lease sources",
-    title: "Where did renters first find you?",
-    body: "LeaseStack matches signed leases to earlier inquiries. The report shows each channel’s share of matched leases, so you can compare paid ads, search and referrals.",
+    eyebrow: "Leases attributed",
+    title: "Every signed lease mapped to a source",
+    body: "Google Ads, Meta, organic search, referral, direct: drawn from UTM and PMS join. No more guessing which channel paid for the renewal. Shares are shown by lease count, not by impression or click, because that's the only number ownership cares about.",
   },
   {
     eyebrow: "Three actions",
-    title: "What to discuss with your team",
-    body: "For example, if a campaign brings in inquiries but no tours, ask your agency to review it. Your team decides what to change.",
+    title: "The shortest possible action list",
+    body: "Three actions, ranked by dollar impact. \"Shift $600 from Meta to Google. Google CPL is $48; Meta is $112 this cycle.\" Exact dollar moves, not strategy bullets. The platform writes them; you approve or override.",
   },
   {
-    eyebrow: "Changes to watch",
-    title: "Where did bookings slow down?",
-    body: "A drop in weekend tour bookings gives your team a place to start. Check which inquiries came in after hours and which still need a reply.",
+    eyebrow: "Anomalies",
+    title: "Only the things that broke",
+    body: "Tour-booking rate fell on weekends → flagged. Creative CTR down 32% → flagged. Steady-state weeks have no anomaly section at all. We refuse to invent reasons to email you.",
   },
 ];
 
@@ -88,8 +88,9 @@ export default function SampleReportPage() {
               lineHeight: 1.55,
             }}
           >
-            See which channels led to signed leases, what changed last week
-            and three actions to discuss with your team.
+            Leases attributed to source, channel ROI, anomalies flagged,
+            three actions ranked by dollar impact. Read over coffee every
+            Monday.
           </p>
           <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
             <Link href="/audit" className="btn-primary">
@@ -122,7 +123,7 @@ export default function SampleReportPage() {
             }}
           >
             The numbers in this sample are illustrative. Your real report
-            uses data from your connected ad accounts and leasing records.
+            is built from your live ad and PMS data.
           </p>
         </div>
       </section>
@@ -219,7 +220,9 @@ export default function SampleReportPage() {
               lineHeight: 1.55,
             }}
           >
-            Start with a free audit of your property website. No card required.
+            Start with a free audit. It runs against your live domain and
+            comes back with the same kind of read inside an hour, no card
+            required.
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <Link href="/audit" className="btn-primary">

@@ -10,30 +10,10 @@ export const metadata: Metadata = {
 };
 
 const MODULES = [
-  {
-    key: "office",
-    title: "Office leasing",
-    status: "Pilot focus",
-    body: "How do brokers track a tenant representative’s first inquiry through a request to tour an office?",
-  },
-  {
-    key: "retail",
-    title: "Retail and restaurant",
-    status: "Pilot focus",
-    body: "Which listings bring retailers and restaurant operators in for a site visit?",
-  },
-  {
-    key: "industrial",
-    title: "Industrial and flex",
-    status: "Pilot focus",
-    body: "Which details do prospects ask about before touring, from loading access to clear height?",
-  },
-  {
-    key: "medical",
-    title: "Medical office",
-    status: "Pilot focus",
-    body: "How do practice administrators narrow their search by location and proximity to a hospital?",
-  },
+  { key: "office",     title: "Office leasing",          status: "design partner, Q3", body: "Tenant-rep outreach tracked, tour requests captured from spec sheets, sublease mapping surfaced per submarket, VTS handoff in the same workflow."   },
+  { key: "retail",     title: "Retail and restaurant",   status: "design partner, Q3", body: "Foot-traffic analytics tied to the trade area, co-tenant matching for the concept, pitch collateral assembled from the deal you are actually doing." },
+  { key: "industrial", title: "Industrial and flex",     status: "design partner, Q4", body: "Bay specs, dock-door counts, clear height, and loading detail packaged into 3PL-ready listings the broker can forward in one click."       },
+  { key: "medical",    title: "Medical office",          status: "design partner, Q4", body: "Specialty match by submarket, hospital-proximity targeting, HIPAA-safe intake the practice administrator can complete without a callback."    },
 ];
 
 export default function CommercialPage() {
@@ -43,12 +23,12 @@ export default function CommercialPage() {
         eyebrow="Commercial real estate"
         headline="Commercial leasing."
         headlineAccent="Built with design partners."
-        subhead="We’re working with brokers and operators to understand how they track inquiries, tours and signed leases."
+        subhead="Office, retail, industrial, and medical leasing modules ship via design partners."
         ctas={[
           { label: "Apply as a design partner", href: "/book-demo" },
           { label: "See the residential platform", href: "/residential", variant: "secondary" },
         ]}
-        caption="Bring a recent deal to the conversation."
+        caption="Attribution that survives a six-month sales process."
         artifact={<RoadmapCard />}
       />
 
@@ -66,7 +46,7 @@ export default function CommercialPage() {
                   lineHeight: 1.15,
                 }}
               >
-                Questions we’re exploring with commercial leasing teams.
+                Four commercial surfaces. Built with the operators using them.
               </h2>
             </div>
           </Reveal>
@@ -138,7 +118,7 @@ export default function CommercialPage() {
                 letterSpacing: "-0.008em",
               }}
             >
-              Show us how your team follows a deal from inquiry to lease.
+              Design partners shape the spec, lock in below-GA pricing, and ship first. Then the platform opens.
             </h2>
           </Reveal>
           <Reveal delay={140}>
@@ -159,11 +139,11 @@ export default function CommercialPage() {
 
 function RoadmapCard() {
   const rows = [
-    { q: "Today",      label: "Residential",          status: "live" },
-    { q: "Commercial", label: "Pilot intake",         status: "opening" },
-    { q: "Pilot",      label: "Office + retail",      status: "building" },
-    { q: "Pilot plans", label: "Industrial + medical", status: "planned" },
-    { q: "Later",      label: "General availability", status: "planned" },
+    { q: "Today",      label: "Residential platform live",  status: "live"     },
+    { q: "Next month", label: "Commercial design partners", status: "opening"  },
+    { q: "Q3",         label: "Office + retail ship",       status: "building" },
+    { q: "Q4",         label: "Industrial + medical ship",  status: "planned"  },
+    { q: "2027",       label: "General availability",       status: "planned"  },
   ];
   return (
     <div
@@ -189,7 +169,7 @@ function RoadmapCard() {
             fontWeight: 600,
           }}
         >
-          Leasing roadmap
+          What's shipping and when
         </span>
         <span
           style={{
@@ -214,7 +194,7 @@ function RoadmapCard() {
           >
             <StatusDot status={r.status} />
             <span
-              className="flex-1 min-w-0"
+              className="flex-1 min-w-0 truncate"
               style={{
                 fontFamily: "var(--font-sans)",
                 fontSize: "14px",

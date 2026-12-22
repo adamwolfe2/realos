@@ -5,7 +5,7 @@ import { PortfolioOccupancy } from "@/components/platform/artifacts/portfolio-oc
 export const metadata: Metadata = {
   title: "Multifamily leasing data across the portfolio",
   description:
-    "Compare leasing progress across buildings. See which channels brought in renters and what each property spent per signed lease.",
+    "Per-property leasing data in one view. Signed leases attributed to source. Know which property is dragging the rollup before the GM does.",
 };
 
 export default function MultifamilyPage() {
@@ -14,41 +14,41 @@ export default function MultifamilyPage() {
       eyebrow="Multifamily"
       headline="Portfolio leasing data."
       headlineAccent="One dashboard."
-      subhead="Compare leads, tours and signed leases across buildings. See which properties need attention this week."
-      caption="Review results with your property teams and agency."
+      subhead="Unit-level attribution across every property. Know which building, which floor plan, and which channel needs attention this week."
+      caption="Same dashboard for the GM, the AM, and the operator."
       artifact={<PortfolioOccupancy label="Your whole portfolio, one view" />}
-      painsHeading="What portfolio averages can hide."
-      modulesHeading="How to compare buildings."
+      painsHeading="What multifamily operators tell us."
+      modulesHeading="What you get day one."
       pains={[
         {
-          title: "Rising costs at one property",
-          body: "A steady average across the portfolio can hide a rise in the cost of signing a lease at one building.",
+          title: "The rollup hides the problem",
+          body: "Portfolio averages look fine until one property has been losing on cost-per-lease for three months. The data was there. Nobody could see it.",
         },
         {
-          title: "Clicks without tours",
-          body: "A campaign can bring visitors to the site without filling the tour calendar. Your team and agency need both numbers to see the gap.",
+          title: "Agency invoices that all look the same",
+          body: "Per-property retainers, no signed-lease attribution, the same number every month whether you leased out or not. The check is not the question. The answer is.",
         },
         {
-          title: "Different results by building",
-          body: "The channel that brings in signed leases at one address may produce only inquiries at another.",
+          title: "Fair-housing creative at every unit count",
+          body: "Every ad and every landing page needs a compliance pass. At twelve properties it is hard. At forty it is a job nobody on the team actually owns.",
         },
       ]}
       modules={[
         {
-          title: "Property comparisons",
-          body: "Compare how quickly leases are coming in, then open a property to review its leads and tours.",
+          title: "Portfolio rollup with per-property drill-down",
+          body: "One dashboard for every property in the portfolio. Lease velocity, cost-per-lead, cost-per-signed-lease, paid spend, chatbot pipeline. Click any tile, see the property.",
         },
         {
-          title: "Where renters first found you",
-          body: "Trace a signed lease back to the renter’s first recorded inquiry and its source.",
+          title: "Unit-level attribution",
+          body: "Know which channel signed which lease at which property. Roll it up to the portfolio. Drill it down to a floor plan.",
         },
         {
-          title: "Ad spend by property",
-          body: "Review Google Ads and Meta spend with your agency. Compare the cost per lead and per signed lease at each building.",
+          title: "Fair-housing-reviewed creative",
+          body: "Every ad and every landing page gets a HUD-compliance pass before it goes live. Reviewed copy, reviewed imagery, documented for your records.",
         },
         {
-          title: "Neighborhood search pages",
-          body: "Give renters searching by neighborhood a direct path to the relevant property page.",
+          title: "Per-city and per-neighborhood SEO and AEO",
+          body: "Every property gets its own search and answer-engine footprint, so the lead who searched for your neighborhood lands on the right building.",
         },
         {
           title: "AI leasing assistant trained per building",

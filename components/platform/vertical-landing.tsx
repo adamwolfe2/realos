@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { CASE_STUDY_PATH } from "@/lib/case-study/sg-real-estate";
 import React from "react";
 import { SplitHero } from "./split-hero";
 import { Reveal } from "./reveal";
@@ -218,7 +217,7 @@ export function VerticalLanding({
                 letterSpacing: "-0.008em",
               }}
             >
-              Which channels bring renters to your property?
+              The same modules every operator gets. The playbook is what changes.
             </h2>
           </Reveal>
           <Reveal delay={140}>
@@ -231,9 +230,9 @@ export function VerticalLanding({
                 lineHeight: 1.6,
               }}
             >
-              Bring your property website to the demo. We’ll show you how to
-              follow an inquiry from the first conversation to a tour and a
-              signed lease.
+              Same site engine, same chatbot, same ad studio.
+              Different intake playbook, different creative library, different
+              compliance guardrails per vertical.
             </p>
           </Reveal>
           <Reveal delay={220}>
@@ -245,20 +244,6 @@ export function VerticalLanding({
                 Start free trial
               </Link>
             </div>
-            <p
-              className="mx-auto mt-6 max-w-[620px]"
-              style={{ color: "#525252", fontFamily: "var(--font-sans)", fontSize: 15, lineHeight: 1.6 }}
-            >
-              Want proof first?{" "}
-              <Link href={CASE_STUDY_PATH} className="underline underline-offset-4" style={{ color: "#0f62fe", fontWeight: 500 }}>
-                Read the Telegraph Commons case study
-              </Link>
-              . Prefer to start on your own?{" "}
-              <Link href="/audit" className="underline underline-offset-4" style={{ color: "#0f62fe", fontWeight: 500 }}>
-                Get a free property audit
-              </Link>
-              .
-            </p>
           </Reveal>
         </div>
       </section>

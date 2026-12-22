@@ -11,7 +11,6 @@ import {
   FileSignature,
   ArrowDown,
   Mail,
-  Search,
   type LucideIcon,
 } from "lucide-react";
 import { MARKETING } from "@/lib/copy/marketing";
@@ -21,6 +20,7 @@ import {
   MetaMark,
   GA4Mark,
   AppFolioMark,
+  TikTokMark,
   CalcomMark,
   ChatGPTMark,
   ClaudeMark,
@@ -70,7 +70,7 @@ const VENDORS: Vendor[] = [
   { name: "Yelp", mark: <SourceGlyph source={toMentionSource("Yelp")} className="h-[22px] w-[22px]" />, rotate: -1.5 },
   { name: "Facebook", mark: <SourceGlyph source={toMentionSource("Facebook")} className="h-[22px] w-[22px]" />, rotate: -2.1 },
   { name: "Reddit", mark: <SourceGlyph source={toMentionSource("Reddit")} className="h-[22px] w-[22px]" />, rotate: 2.5 },
-  { name: "Search Console", mark: <LucideMark icon={Search} />, rotate: 1.9 },
+  { name: "TikTok", mark: <TikTokMark size={22} />, rotate: 1.9 },
   { name: "Tour scheduling", mark: <CalcomMark size={22} />, rotate: -2.2 },
   { name: "Website vendor", mark: <LucideMark icon={Globe} />, rotate: 2.3 },
   { name: "Chatbot vendor", mark: <LucideMark icon={MessageSquare} />, rotate: -1.6 },
