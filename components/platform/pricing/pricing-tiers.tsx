@@ -68,8 +68,8 @@ const TIERS: Tier[] = [
     ctaLabel: "Start free trial",
     audienceCallout: "Operators proving LeaseStack on a single property",
     features: [
-      { label: "Connect AppFolio, your ad accounts, and your site" },
-      { label: "See which channels bring renters to your site" },
+      { label: "Connect to your existing PMS, ad accounts, and site" },
+      { label: "Full read on what your digital marketing is actually doing" },
       { label: "Weekly snapshot of spend, traffic, and lead source mix" },
       { label: "One operator-written recommendation on what to fix first" },
       { label: "AI leasing chatbot trained on your listings" },
@@ -81,7 +81,7 @@ const TIERS: Tier[] = [
     id: "growth",
     checkoutTierId: "growth",
     name: PLAN_DISPLAY.growth.name,
-    tagline: "See which of your agency’s campaigns led to signed leases.",
+    tagline: "Replace your retainer. Flexible, month-to-month.",
     monthly: PLAN_DISPLAY.growth.monthlyDollars,
     annual: PLAN_DISPLAY.growth.annualDollars,
     setupFee: null,
@@ -409,7 +409,7 @@ function TierCard({
             fontWeight: 600,
           }}
         >
-          Recommended
+          Most popular
         </div>
       ) : null}
 

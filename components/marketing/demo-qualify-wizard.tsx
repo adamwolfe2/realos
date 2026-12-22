@@ -6,13 +6,6 @@ import { Check, ArrowRight, ArrowLeft, Loader2 } from "lucide-react";
 import { MODULE_CATALOG } from "@/components/intake/constants";
 import type { IntakeModules } from "@/components/intake/types";
 import { parseCalSlug } from "./cal-demo-modal";
-import {
-  buildDemoIntakePayload,
-  extraTopics,
-  type DemoWizardVariant,
-} from "./demo-intake-payload";
-
-export type { DemoWizardVariant };
 
 // ---------------------------------------------------------------------------
 // DemoQualifyWizard — the /book-demo flow.
@@ -32,38 +25,44 @@ export type { DemoWizardVariant };
 
 type Step = 1 | 2 | 3;
 
-const demoModuleKeys = new Set<keyof IntakeModules>([
-  "website",
-  "leadCapture",
-  "chatbot",
-  "seo",
-  "referrals",
-]);
-const demoModules = MODULE_CATALOG.filter(({ key }) => demoModuleKeys.has(key));
+// "telegraph-commons.com" → "Telegraph Commons". Best-effort display name
+// for the IntakeSubmission row; the admin queue needs SOMETHING readable
+// and we deliberately keep the form at three fields.
+function companyNameFromWebsite(raw: string): string {
+  try {
+    const host = new URL(raw.startsWith("http") ? raw : `https://${raw}`)
+      .hostname;
+    const label = host.replace(/^www\./, "").split(".")[0] ?? host;
+    const words = label.split(/[-_]+/).filter(Boolean);
+    if (words.length === 0) return host;
+    return words
+      .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+      .join(" ");
+  } catch {
+    return raw.trim() || "Unknown";
+  }
+}
 
-const topics: ReadonlyArray<{ key: string; label: string; desc: string }> = [
-  ...extraTopics,
-  ...demoModules.map((m) => ({
-    key: m.key as string,
-    label: m.label,
-    desc:
-      m.key === "leadCapture"
-        ? "Collect renter inquiries through popups and inline forms."
-        : m.desc,
-  })),
-];
+function normalizeWebsiteUrl(raw: string): string | undefined {
+  const t = raw.trim();
+  if (!t) return undefined;
+  const candidate = t.startsWith("http") ? t : `https://${t}`;
+  try {
+    new URL(candidate);
+    return candidate;
+  } catch {
+    return undefined;
+  }
+}
 
-export function DemoQualifyWizard({
-  variant = "default",
-}: {
-  variant?: DemoWizardVariant;
-}) {
-  const owners = variant === "owners";
+export function DemoQualifyWizard() {
   const [step, setStep] = React.useState<Step>(1);
   const [name, setName] = React.useState("");
   const [email, setEmail] = React.useState("");
   const [website, setWebsite] = React.useState("");
-  const [selected, setSelected] = React.useState<Set<string>>(new Set());
+  const [selected, setSelected] = React.useState<Set<keyof IntakeModules>>(
+    new Set(),
+  );
   const [submitting, setSubmitting] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
 
@@ -74,7 +73,7 @@ export function DemoQualifyWizard({
     /.+@.+\..+/.test(email.trim()) &&
     website.trim().length >= 4;
 
-  function toggleModule(key: string) {
+  function toggleModule(key: keyof IntakeModules) {
     setSelected((prev) => {
       const next = new Set(prev);
       if (next.has(key)) {
@@ -94,9 +93,14 @@ export function DemoQualifyWizard({
       const res = await fetch("/api/onboarding", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(
-          buildDemoIntakePayload({ variant, name, email, website, selected }),
-        ),
+        body: JSON.stringify({
+          companyName: companyNameFromWebsite(website),
+          websiteUrl: normalizeWebsiteUrl(website) ?? "",
+          propertyType: "RESIDENTIAL",
+          primaryContactName: name.trim(),
+          primaryContactEmail: email.trim().toLowerCase(),
+          selectedModules: Array.from(selected),
+        }),
       });
       if (!res.ok) {
         const data = (await res.json().catch(() => ({}))) as {
@@ -119,13 +123,8 @@ export function DemoQualifyWizard({
       <div key="step-3" className="ls-page-fade">
         <StepHeader
           step={3}
-          steps={owners ? [1, 3] : [1, 2, 3]}
           title="Pick a time"
-          subtitle={
-            owners
-              ? "15 minutes on your LinkedIn connection counts. Have your Connections.csv export ready. No payment before the call."
-              : "15 minutes, focused on exactly what you picked."
-          }
+          subtitle="15 minutes, focused on exactly what you picked."
         />
         {calSlug ? (
           <div
@@ -152,7 +151,7 @@ export function DemoQualifyWizard({
               Your answers are in.
             </p>
             <p className="mt-2 text-[13px]" style={{ color: "#64748B" }}>
-              Scheduling is temporarily unavailable. We&apos;ll email you at{" "}
+              Scheduling is temporarily unavailable — we&apos;ll email you at{" "}
               <span className="font-medium">{email.trim()}</span> to set up
               the call.
             </p>
@@ -168,11 +167,11 @@ export function DemoQualifyWizard({
       <div key="step-2" className="ls-page-fade">
         <StepHeader
           step={2}
-          title="What would you like to see?"
-          subtitle="Choose one or more topics for your demo."
+          title="What would move the needle most?"
+          subtitle="Pick as many as you like — we'll focus the call on these."
         />
         <div className="ls-stagger grid grid-cols-1 gap-3 sm:grid-cols-2">
-          {topics.map((m) => {
+          {MODULE_CATALOG.map((m) => {
             const active = selected.has(m.key);
             return (
               <button
@@ -244,7 +243,7 @@ export function DemoQualifyWizard({
             {submitting ? (
               <Loader2 className="h-4 w-4 animate-spin" />
             ) : null}
-            Next, pick a time
+            Next — pick a time
             <ArrowRight className="h-4 w-4" />
           </button>
         </div>
@@ -257,20 +256,13 @@ export function DemoQualifyWizard({
     <div key="step-1" className="ls-page-fade">
       <StepHeader
         step={1}
-        steps={owners ? [1, 3] : [1, 2, 3]}
         title="Tell us who you are"
-        subtitle={
-          owners
-            ? "Enter your details, then pick a time."
-            : "Enter your details, choose what to see, then pick a time."
-        }
+        subtitle="Three fields, then two questions, then you pick a time."
       />
       <form
         onSubmit={(e) => {
           e.preventDefault();
-          if (!step1Valid) return;
-          if (owners) void submitAndAdvance();
-          else setStep(2);
+          if (step1Valid) setStep(2);
         }}
         className="grid grid-cols-1 gap-4"
       >
@@ -291,25 +283,19 @@ export function DemoQualifyWizard({
           autoComplete="email"
         />
         <WizardField
-          label={owners ? "Company website" : "Property website"}
+          label="Property website"
           value={website}
           onChange={setWebsite}
-          placeholder={owners ? "e.g. yourcompany.com" : "e.g. telegraphcommons.com"}
+          placeholder="e.g. telegraphcommons.com"
           type="text"
           autoComplete="url"
         />
-        {error ? (
-          <p className="text-[13px]" style={{ color: "#DC2626" }}>
-            {error}
-          </p>
-        ) : null}
         <button
           type="submit"
-          disabled={!step1Valid || submitting}
+          disabled={!step1Valid}
           className="mt-1 btn-primary gap-2 disabled:opacity-50"
         >
-          {submitting ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
-          {owners ? "Next, pick a time" : "Next"}
+          Next
           <ArrowRight className="h-4 w-4" />
         </button>
       </form>
@@ -319,19 +305,17 @@ export function DemoQualifyWizard({
 
 function StepHeader({
   step,
-  steps = [1, 2, 3],
   title,
   subtitle,
 }: {
   step: Step;
-  steps?: Step[];
   title: string;
   subtitle: string;
 }) {
   return (
     <div className="mb-6">
       <div className="mb-3 flex items-center gap-1.5">
-        {steps.map((s) => (
+        {[1, 2, 3].map((s) => (
           // Each bar FILLS left-to-right as its step is reached, instead of
           // the old instant color swap.
           <span

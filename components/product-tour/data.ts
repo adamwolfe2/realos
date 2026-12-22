@@ -1,13 +1,3 @@
-import {
-  SAMPLE_DELTAS,
-  SAMPLE_INSIGHTS,
-  SAMPLE_META_COST_PER_TOUR_RISE,
-  SAMPLE_PROPERTY,
-  SAMPLE_TOTALS,
-  channel,
-  costPerTour,
-} from "@/lib/marketing/sample-portfolio";
-
 // ---------------------------------------------------------------------------
 // Mock data for the interactive product tour. All names, properties, cities,
 // and numbers are GENERIC placeholders chosen to read believably without
@@ -526,20 +516,20 @@ export const BRIEFING: {
   actions: string[];
 } = {
   date: "Monday, July 14",
-  greeting: `Good morning, ${SAMPLE_PROPERTY.name}`,
-  summary: `Leads up ${SAMPLE_DELTAS.leads}% on the prior 28 days. 1 channel to review.`,
+  greeting: "Good morning, Sample Portfolio",
+  summary: "Leasing up 14% week over week. 3 on pace, 1 soft.",
   highlights: [
     {
       kind: "win",
-      metric: `+${SAMPLE_DELTAS.leads}%`,
-      title: `${SAMPLE_PROPERTY.shortName} leads ahead of pace`,
-      body: `${SAMPLE_TOTALS.leads} leads · ${SAMPLE_TOTALS.tours} tours · ${SAMPLE_TOTALS.leases} leases in 28 days. ${channel("google").label} brought ${channel("google").leads} leads and ${channel("google").leases} leases.`,
+      metric: "+14%",
+      title: "Oak Grove ahead of pace",
+      body: "38 leads · 8 tours · 1 lease. Tour-to-lease 12.5%, above 9% portfolio avg.",
     },
     {
       kind: "watch",
-      metric: `+${SAMPLE_META_COST_PER_TOUR_RISE}%`,
-      title: "Meta cost per tour is rising",
-      body: `$${costPerTour(channel("meta"))} per tour vs $${costPerTour(channel("google"))} on ${channel("google").label}. Review the budget split.`,
+      metric: "-32%",
+      title: "Riverside is soft",
+      body: "4 leads last week. September open lags comps by 14 days. Test $200 incentive for 2 weeks.",
     },
     {
       kind: "note",
@@ -549,9 +539,9 @@ export const BRIEFING: {
     },
   ],
   actions: [
-    SAMPLE_INSIGHTS.metaCostPerTour,
-    SAMPLE_INSIGHTS.missingSource,
-    SAMPLE_INSIGHTS.weekend,
+    "Approve the Riverside $200 incentive test.",
+    "Shift $600 from Meta into Google — Google CPL is $48, Meta is $112 this cycle.",
+    "Refresh the 2-bed creative — CTR is down 32% over the last 10 days.",
   ],
 };
 

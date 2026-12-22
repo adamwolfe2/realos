@@ -22,6 +22,7 @@ export function Faq() {
       <div className="max-w-[800px] mx-auto py-24 md:py-28">
         {/* Centered header block */}
         <div className="text-center mb-10 md:mb-12">
+          <p className="eyebrow mb-3">{faq.eyebrow}</p>
           <h2
             style={{
               color: "#161616",

@@ -41,13 +41,12 @@ type Mention = {
   sentiment: Sentiment;
 };
 
-// Sample mentions for Student Central (Sample), Berkeley. Totals in the
-// footer come from the same sample portfolio as the homepage report
-// (128 reviews, 4.6 average, four tracked sources).
+// Curated, plausible — modeled on real telegraphcommons.com / multifamily
+// chatter. Sources spread across the rail's most-trusted set.
 const MENTIONS: Mention[] = [
   {
     source: "reddit",
-    title: "r/berkeley · looking for fall housing",
+    title: "r/berkeley — looking for fall housing",
     snippet:
       "Student Central came up a few times. Anyone here actually lived there?",
     ago: "3d",
@@ -55,7 +54,7 @@ const MENTIONS: Mention[] = [
   },
   {
     source: "google",
-    title: "Google review · 5 stars",
+    title: "Google review — 5 stars",
     snippet:
       "Tour was quick, leasing team responded same day. Move-in was painless.",
     ago: "1w",
@@ -63,17 +62,17 @@ const MENTIONS: Mention[] = [
   },
   {
     source: "yelp",
-    title: "Yelp · 2 stars",
+    title: "Yelp — 2 stars",
     snippet:
       "Maintenance request took 9 days. Front desk was helpful, the rest wasn't.",
     ago: "2w",
     sentiment: "negative",
   },
   {
-    source: "facebook",
-    title: "Facebook review · 4 stars",
+    source: "apartments",
+    title: "ApartmentRatings — 4 stars",
     snippet:
-      "Walkable to campus and the leasing team answers fast. Parking is tight.",
+      "Great spot for students looking for low-income housing near campus.",
     ago: "5w",
     sentiment: "positive",
   },
@@ -198,7 +197,7 @@ export function ReputationFeed() {
           </p>
         </div>
         <div className="flex items-center gap-1.5" aria-hidden="true">
-          {(["reddit", "google", "yelp", "facebook"] as Source[]).map(
+          {(["reddit", "google", "yelp", "apartments", "bbb", "facebook"] as Source[]).map(
             (s) => (
               <span
                 key={s}
@@ -290,7 +289,7 @@ export function ReputationFeed() {
         }}
       >
         <p style={{ fontSize: 11, color: MUTED }}>
-          128 reviews · 4.6 average · Google 74 · Yelp 26 · Reddit 18 · Facebook 10
+          14 mentions · 9 positive · 3 neutral · 2 negative
         </p>
         <p
           style={{

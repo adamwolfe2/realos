@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { BRAND_NAME } from "@/lib/brand";
 import { DigitalScoreQuiz } from "@/components/audit/digital-score-quiz";
 import { ReportSnapshotMock } from "@/components/home/report-snapshot-mock";
@@ -107,44 +106,6 @@ export default function AuditFormPage() {
             </Link>
             .
           </p>
-
-          <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-3xl mx-auto text-left">
-            {[
-              {
-                href: "/get-leads",
-                title: "Renters leave your site at night?",
-                body: "Catch after-hours leads with a chatbot and pop-up.",
-              },
-              {
-                href: "/start",
-                title: "Not sure where to start?",
-                body: "Answer three questions and get one recommendation.",
-              },
-            ].map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="group flex items-center justify-between gap-4 border p-4 transition-colors hover:bg-[#f4f7ff]"
-                style={{ borderColor: "#E5E7EB", borderRadius: 2, backgroundColor: "#FFFFFF" }}
-              >
-                <span>
-                  <span className="block text-sm font-semibold" style={{ color: "#1E2A3A" }}>
-                    {item.title}
-                  </span>
-                  <span className="mt-0.5 block text-sm" style={{ color: "#525252" }}>
-                    {item.body}
-                  </span>
-                </span>
-                <ArrowRight
-                  size={16}
-                  strokeWidth={2}
-                  className="flex-shrink-0 transition-transform group-hover:translate-x-0.5"
-                  style={{ color: "#0f62fe" }}
-                  aria-hidden
-                />
-              </Link>
-            ))}
-          </div>
         </div>
       </section>
     </div>

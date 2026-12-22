@@ -7,7 +7,7 @@ import { PortfolioOccupancy } from "@/components/platform/artifacts/portfolio-oc
 export const metadata: Metadata = {
   title: "Residential leasing data",
   description:
-    "Track inquiries, tours and signed leases across student housing, multifamily and senior living properties.",
+    "One leasing-marketing engine for residential operators across student housing, multifamily, senior living, build-to-rent, and single-family rental.",
 };
 
 const CARDS = [
@@ -15,7 +15,7 @@ const CARDS = [
     href: "/student-housing",
     title: "Student housing",
     body:
-      "Check pre-leasing progress before students arrive for the term.",
+      "Pre-lease pacing, international applicants, parent co-signers. Live today on a real lease-up.",
     tag: "Live",
     accent: "#0f62fe",
   },
@@ -23,7 +23,7 @@ const CARDS = [
     href: "/multifamily",
     title: "Multifamily",
     body:
-      "Compare ad spend, tours and signed leases across buildings.",
+      "Portfolio pacing, source-to-lease attribution, per-property retargeting.",
     tag: "Live",
     accent: "#0f62fe",
   },
@@ -31,7 +31,7 @@ const CARDS = [
     href: "/senior-living",
     title: "Senior living",
     body:
-      "Keep the details of a family’s first inquiry on hand when they’re ready to tour.",
+      "Family-first nurture, long decision cycles, compliance-aware creative.",
     tag: "Live",
     accent: "#0f62fe",
   },
@@ -42,9 +42,9 @@ export default function ResidentialHub() {
     <div style={{ backgroundColor: "#FFFFFF", color: "#161616" }}>
       <SplitHero
         eyebrow="Residential real estate"
-        headline="Track leasing progress"
-        headlineAccent="at each property."
-        subhead="See which channels bring in inquiries and how many renters go on to tour, apply and sign."
+        headline="Leasing data."
+        headlineAccent="Every vertical."
+        subhead="One data engine for student housing, multifamily, and senior living. Same pacing models, different playbooks."
         ctas={[
           { label: "Book a demo", href: "/book-demo" },
           { label: "Start free trial", href: "/sign-up", variant: "secondary" },
@@ -67,7 +67,7 @@ export default function ResidentialHub() {
                   lineHeight: 1.15,
                 }}
               >
-                What kind of property do you lease?
+                Three playbooks. One data engine.
               </h2>
             </div>
           </Reveal>
@@ -154,7 +154,7 @@ export default function ResidentialHub() {
                 letterSpacing: "-0.008em",
               }}
             >
-              Show owners where last week’s leads came from and how many signed.
+              Same channel reads, same pacing models, same weekly report. Playbook changes per vertical. Engine doesn't fork.
             </h2>
           </Reveal>
           <Reveal delay={140}>

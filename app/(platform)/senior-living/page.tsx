@@ -5,58 +5,58 @@ import { NurtureTimeline } from "@/components/platform/artifacts/nurture-timelin
 export const metadata: Metadata = {
   title: "Senior living leasing data built for the family decision",
   description:
-    "Track family inquiries, tour requests and signed leases. See which channels brought families to your community.",
+    "Family-first nurture across 90-180 day decisions. Compliance-aware creative. A monthly report the executive director and the family can both read.",
 };
 
 export default function SeniorLivingPage() {
   return (
     <VerticalLanding
       eyebrow="Senior living"
-      headline="From a family’s first question"
-      headlineAccent="to a tour."
-      subhead="When a family calls back weeks later, your team can review the original chat, see what they asked and pick up the conversation."
-      caption="See where families first found your community."
+      headline="Marketing data."
+      headlineAccent="Family-first."
+      subhead="Senior living decisions take 90 to 180 days, and the adult child is researching. Patient nurture, compliant creative, every step."
+      caption="One report the executive director and the family can both read."
       artifact={<NurtureTimeline />}
-      painsHeading="Where families need follow-up."
-      modulesHeading="How your team can follow up."
+      painsHeading="What senior living operators tell us."
+      modulesHeading="What you get day one."
       pains={[
         {
-          title: "Time between visits",
-          body: "A family may spend weeks comparing communities. By the time they call back, a different staff member may be answering.",
+          title: "90 to 180 day consideration windows",
+          body: "Short-cycle marketing tools assume the lead converts in two weeks. Senior living families come back in month four, on a Sunday, after a hospital visit. The nurture has to be waiting.",
         },
         {
-          title: "Questions after hours",
-          body: "Someone comparing floor plans in the evening may want to check pricing or book a visit before the office opens.",
+          title: "Compliance pressure on every claim",
+          body: "Care-level descriptions, memory-care language, ADA accommodations, Fair Housing in adjacent demographics. Template creative does not survive a regulatory review.",
         },
         {
-          title: "More than one decision-maker",
-          body: "A family member may make the first inquiry while the future resident has questions of their own for the tour.",
+          title: "Two audiences in one funnel",
+          body: "The resident is the customer. The adult child is the researcher and the buyer. The funnel has to speak to both without confusing either.",
         },
       ]}
       modules={[
         {
-          title: "Property information for families",
-          body: "Give prospective residents and their families a place to compare floor plans and check availability before they visit.",
+          title: "Family-first site structure",
+          body: "Separate narratives for the resident and the adult child, with messaging and imagery that honor the decision they are making together.",
         },
         {
-          title: "Conversation history",
-          body: "Review the questions a family asked in chat before you return their call.",
+          title: "Long-cycle nurture sequences",
+          body: "Month one, quarter one, and year-one touch points keep the community top of mind through the months a family takes to be ready.",
         },
         {
-          title: "Ad performance by channel",
-          body: "Compare Google Ads and Meta spend with tour requests and signed leases. Use the results in your next meeting with your agency.",
+          title: "Compliance-aware ad creative",
+          body: "Every ad and landing page passes a Fair Housing and ADA review before it goes live, with the creative library kept current as regulations change.",
         },
         {
-          title: "After-hours tour booking",
-          body: "The chatbot answers questions about the property and helps families book a tour while the office is closed.",
+          title: "AI assistant with human handoff",
+          body: "Answers practical questions about pricing, care levels, and visiting hours at any hour, and hands sensitive conversations to your community liaison the same morning.",
         },
         {
-          title: "Review monitoring",
-          body: "Read recent Google reviews in one place and see which ones still need a reply.",
+          title: "Reputation and review integration",
+          body: "A Place for Mom, Caring.com, and Google reviews surfaced in one view and responded to from one inbox, so the public story stays consistent.",
         },
         {
-          title: "Weekly report for ownership",
-          body: "Show the executive director where inquiries came from and how many turned into tours and signed leases.",
+          title: "One report for the ED and the family",
+          body: "A monthly report the executive director can hand to ownership and a family-facing summary the adult child can read in five minutes. Same data, two audiences.",
         },
       ]}
     />

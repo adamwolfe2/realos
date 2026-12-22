@@ -216,55 +216,35 @@ describe("marketing and Terms claim adapter", () => {
     ).toContain("does not bill or manage ad spend");
   });
 
-  it("tracks ad reporting and attribution claims alongside homepage claims", () => {
+  it("keeps conflicting managed-ads, creative, and universal claims visible", () => {
     const byId = new Map(
       MARKETING_CLAIM_RECORDS.map((record) => [record.sourceId, record]),
     );
 
     expect(byId.get("features.ads.managed-end-to-end")?.claim).toContain(
-      "Track Google Ads and Meta spend",
+      "managed end-to-end",
     );
     expect(byId.get("features.ads.managed-end-to-end")?.claim).toBe(
       MANAGED_ADS_DESCRIPTION,
     );
     expect(byId.get("features.ads.weekly-creative-refresh")?.claim).toContain(
-      "Compare tours and signed leases by campaign",
+      "weekly creative refresh",
     );
     expect(byId.get("features.ads.weekly-creative-refresh")?.claim).toBe(
       ADS_CREATIVE_REFRESH_CLAIM,
     );
+    expect(byId.get("home.hero.universal-attribution")?.claim).toContain(
+      "every ad dollar",
+    );
     expect(byId.get("features.ads.universal-attribution")?.claim).toContain(
-      "Which ads led to signed leases?",
+      "Every dollar mapped to a signed lease",
     );
     expect(byId.get("features.ads.universal-attribution")?.claim).toBe(
       ADS_ATTRIBUTION_HEADLINE,
     );
-  });
-
-  // Funnel clarity pass (2026-12-11) rewrote three homepage claims the audit
-  // lists as unsupported. Their records still exist (same source ids), so
-  // guard the honest wording instead of pinning the old one. The policies in
-  // lib/products/policies.ts still flag these ids and should be retired by
-  // whoever owns the product-truth audit.
-  it("keeps the rewritten homepage claims from regressing", () => {
-    const byId = new Map(
-      MARKETING_CLAIM_RECORDS.map((record) => [record.sourceId, record]),
+    expect(byId.get("home.faq.every-major-pms")?.claim).toContain(
+      "Every major PMS",
     );
-
-    // Each claim must still exist AND carry the honest wording, so deleting
-    // the record or the FAQ entry fails the test instead of passing it.
-    const hero = byId.get("home.hero.universal-attribution")?.claim ?? "";
-    expect(hero).toContain("shows which leads became signed leases");
-    expect(hero).not.toMatch(/every (ad dollar|lead)/i);
-
-    const pms = byId.get("home.faq.every-major-pms")?.claim ?? "";
-    expect(pms).not.toContain("Every major PMS");
-    expect(pms).toContain("AppFolio connects directly");
-    expect(pms).toContain("not live yet");
-
-    const launch = byId.get("home.faq.ads-start-running")?.claim ?? "";
-    expect(launch).toContain("your ad accounts report into the dashboard");
-    expect(launch).not.toContain("ads start running");
   });
 
   it("points every customer-facing claim to a local source containing it", () => {

@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
 import { BRAND_NAME } from "@/lib/brand";
-import {
-  DemoQualifyWizard,
-  type DemoWizardVariant,
-} from "@/components/marketing/demo-qualify-wizard";
+import { DemoQualifyWizard } from "@/components/marketing/demo-qualify-wizard";
 
 // ---------------------------------------------------------------------------
 // /book-demo — qualification-first demo booking.
@@ -18,24 +15,12 @@ import {
 export const metadata: Metadata = {
   title: `Book a demo | ${BRAND_NAME}`,
   description:
-    "Share your property website, choose what to see and pick a time for a 15-minute demo.",
+    "Tell us about your property and what you want fixed — then pick a time. 15 minutes, we come prepared.",
   alternates: { canonical: "/book-demo" },
   robots: { index: true, follow: true },
 };
 
-// Only this exact value switches the page; anything else (missing, an
-// array, an unknown string) gets the default demo.
-function variantFrom(door: string | string[] | undefined): DemoWizardVariant {
-  return door === "new-doors" ? "owners" : "default";
-}
-
-export default async function BookDemoPage({
-  searchParams,
-}: {
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
-}) {
-  const variant = variantFrom((await searchParams).door);
-  const owners = variant === "owners";
+export default function BookDemoPage() {
   return (
     <div style={{ backgroundColor: "#FFFFFF", color: "#1E2A3A" }}>
       <section className="relative">
@@ -47,7 +32,7 @@ export default async function BookDemoPage({
               className="ls-rise mb-4 text-[11px] font-mono uppercase tracking-[0.18em]"
               style={{ color: "#0f62fe", fontFamily: "var(--font-mono)" }}
             >
-              {owners ? "Book a call" : "Book a demo"}
+              Book a demo
             </p>
             <h1
               className="ls-rise"
@@ -60,29 +45,19 @@ export default async function BookDemoPage({
                 letterSpacing: "-0.03em",
               }}
             >
-              {owners ? (
-                <>
-                  A 15-minute call to review your LinkedIn{" "}
-                  <span className="ls-hl px-2">connection counts.</span>
-                </>
-              ) : (
-                <>
-                  A 15-minute demo, built around{" "}
-                  <span className="ls-hl px-2">your property.</span>
-                </>
-              )}
+              A 15-minute demo, built around{" "}
+              <span className="ls-hl px-2">your property.</span>
             </h1>
             <p
               className="ls-rise mx-auto mt-4 max-w-[46ch] text-[15px] leading-relaxed"
               style={{ animationDelay: "160ms", color: "#525252" }}
             >
-              {owners
-                ? "For management companies. Share your company website, then pick a time. Bring your LinkedIn connections export (Connections.csv) to the call. We look at how many connections fall in each group before you pay anything."
-                : "Share your property website and choose what to see. Then pick a time that works for you."}
+              Two quick questions so we can pull your market and your numbers
+              before the call. Then pick any time that works.
             </p>
           </div>
           <div className="ls-rise" style={{ animationDelay: "220ms" }}>
-            <DemoQualifyWizard variant={variant} />
+            <DemoQualifyWizard />
           </div>
         </div>
       </section>

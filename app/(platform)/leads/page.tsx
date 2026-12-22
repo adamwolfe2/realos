@@ -6,13 +6,12 @@ import { BookDemoLink } from "@/components/marketing/book-demo-link";
 import { OverflowInbox } from "@/components/platform/artifacts/overflow-inbox";
 import { ChatDemo } from "@/components/platform/artifacts/chat-demo";
 import { AttributionBreakdown } from "@/components/platform/artifacts/attribution-breakdown";
-import { DashboardFrame, MobileFrame } from "@/components/home/walkthrough/dashboard-frame";
-import { TRIAL_NAME } from "@/lib/copy/marketing";
+import { DashboardFrame } from "@/components/home/walkthrough/dashboard-frame";
 
 export const metadata: Metadata = {
   title: "Every inquiry, scored, in one inbox",
   description:
-    "Every chatbot conversation, site form, and pop-up sign-up lands in one inbox with property and source attached, scored so your team calls the right one first. Plus a chatbot that answers renters at 2am.",
+    "Every listing inquiry, DM, form fill, and voicemail lands in one inbox with property and source attached, scored so your team calls the right one first. Plus a chatbot that catches leads at 2am.",
 };
 
 // ---------------------------------------------------------------------------
@@ -37,10 +36,10 @@ const ACCENT = "var(--color-primary)";
 const PAINS = [
   {
     title: "Inquiries arrive from everywhere, and nothing ties them together",
-    body: "Site forms, pop-up sign-ups, chatbot conversations, applications in your PMS. Each one lands in a different inbox or vendor dashboard. There's no single place your team looks first.",
+    body: "Listing portals, site forms, DMs, voicemail, chatbot conversations — each one lands in a different inbox or vendor dashboard. There's no single place your team looks first.",
   },
   {
-    title: "Renters ask at night, and nobody answers until morning",
+    title: "About one in four leads arrive after hours",
     body: "A prospect asks if the two-bed is still available at 2am. Nobody answers until morning, and by then they've toured a property that did.",
   },
   {
@@ -57,11 +56,12 @@ export default function LeadsPage() {
         eyebrow="Leads"
         headline="Every inquiry,"
         headlineAccent="one inbox, fully scored."
-        subhead="Every chatbot conversation, site form, and pop-up sign-up lands in one inbox with property and source attached, then gets scored so your team calls the right one first."
+        subhead="Every listing inquiry, DM, form fill, and voicemail lands in one inbox with property and source attached, then gets scored so your team calls the right one first."
         ctas={[
           { label: "Book a demo", href: "/book-demo" },
           { label: "See how it's scored", href: "#scoring", variant: "secondary" },
         ]}
+        caption="Interactive demo on this page. No signup required."
         artifact={<OverflowInbox />}
       />
 
@@ -80,7 +80,7 @@ export default function LeadsPage() {
                   lineHeight: 1.15,
                 }}
               >
-                Who answers renters after the office closes?
+                You don't have a lead problem. You have a visibility problem.
               </h2>
             </div>
           </Reveal>
@@ -152,7 +152,8 @@ export default function LeadsPage() {
                 }}
               >
                 The moment an inquiry hits the inbox, it's scored and ranked.
-                Source and suggested next step are visible at a glance, so your team works the hottest lead first instead
+                Source, budget signal, and suggested next step are visible at
+                a glance, so your team works the hottest lead first instead
                 of guessing.
               </p>
               <FeatureBullets
@@ -165,10 +166,7 @@ export default function LeadsPage() {
               />
             </div>
             <div className="min-w-0">
-              {/* Phones get the readable stacked screen; the 1040px desktop
-                  frame scaled to 358px was unreadable. */}
-              <MobileFrame beat={2} className="md:hidden" />
-              <DashboardFrame beat={2} className="hidden md:block" />
+              <DashboardFrame beat={2} />
             </div>
           </div>
         </div>
@@ -208,7 +206,7 @@ export default function LeadsPage() {
                   "Trained on your real unit data: floor plans, pricing, availability",
                   "Captures name and email, adds the lead to the same inbox",
                   "Full conversation transcript attached, no context lost",
-                  "Answers when the office is closed, so the lead is in the inbox by morning",
+                  "Catches the roughly one in four leads that arrive after hours",
                 ]}
               />
             </div>
@@ -291,9 +289,9 @@ export default function LeadsPage() {
                 lineHeight: 1.6,
               }}
             >
-              Bring one of your properties to a {TRIAL_NAME}. We'll connect
-              a source, capture the next inquiry live, and show you what it
-              looks like scored in the inbox. No card, no contract.
+              Bring one of your properties to a free 14-day pilot. We'll
+              connect a source, capture the next inquiry live, and show you
+              what it looks like scored in the inbox. No card, no contract.
             </p>
           </Reveal>
           <Reveal delay={220}>
@@ -305,20 +303,6 @@ export default function LeadsPage() {
                 Start free trial
               </Link>
             </div>
-            <p
-              className="mx-auto mt-6 max-w-[620px]"
-              style={{ color: MUTED, fontFamily: "var(--font-sans)", fontSize: 15, lineHeight: 1.6 }}
-            >
-              Only want the after-hours chatbot and pop-up?{" "}
-              <Link href="/get-leads" className="underline underline-offset-4" style={{ color: ACCENT, fontWeight: 500 }}>
-                Catch after-hours leads
-              </Link>
-              . Not ready to talk?{" "}
-              <Link href="/audit" className="underline underline-offset-4" style={{ color: ACCENT, fontWeight: 500 }}>
-                Get a free property audit
-              </Link>
-              .
-            </p>
           </Reveal>
         </div>
       </section>

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { BookDemoLink } from "@/components/marketing/book-demo-link";
 import {
   CASE_STUDY_PATH,
   CASE_STUDY_PUBLIC,
@@ -14,7 +15,7 @@ import {
   MessageSquare,
   Search,
   Star,
-  Moon,
+  TrendingUp,
   Target,
   Globe,
   Sparkles,
@@ -95,17 +96,15 @@ const PRODUCT_LINKS: ProductLink[] = [
     icon: Star,
   },
   {
-    // Replaces "Keyword Trends" (2026-12-11): PRODUCT.md lists it as a claim
-    // with no product surface. The /features/keyword-trends route stays up.
-    href: "/get-leads",
-    label: "After-Hours Lead Capture",
-    description: "Chatbot, pop-up and scored inbox on your site",
-    icon: Moon,
+    href: "/features/keyword-trends",
+    label: "Keyword Trends",
+    description: "See where you rank before a renter searches",
+    icon: TrendingUp,
   },
   {
     href: "/features/ads",
     label: "Ad Attribution",
-    description: "See which Google and Meta campaigns led to signed leases",
+    description: "Every ad dollar traced to a signed lease",
     icon: Target,
   },
   {
@@ -171,10 +170,10 @@ export function PlatformNav() {
         transition: "padding-top 500ms cubic-bezier(0.22, 1, 0.36, 1)",
       }}
     >
-      {/* lg+: 1fr auto 1fr grid so the links sit on the page center, not between uneven sides. Tablet stays flex so nothing wraps. */}
+      {/* md+: 1fr auto 1fr grid so the links sit on the page center, not between uneven sides. */}
       <div
         data-floating={scrolled ? "true" : "false"}
-        className="mx-auto h-16 md:h-[68px] flex items-center justify-between gap-4 lg:grid lg:grid-cols-[1fr_auto_1fr]"
+        className="mx-auto h-16 md:h-[68px] flex items-center justify-between gap-4 md:grid md:grid-cols-[1fr_auto_1fr]"
         style={{
           // Width morph: edge-to-edge at top, floating pill on scroll.
           // The 1180px cap reads as a comfortable laptop width.
@@ -217,11 +216,8 @@ export function PlatformNav() {
         </Link>
 
         <nav className="hidden md:flex items-center gap-1" aria-label="Primary">
-          {/* Funnel clarity (2026-12-11): the logo already links home, so
-              the first slot goes to the /start chooser, the one link that
-              routes a visitor to the right door. */}
-          <NavLink href="/start" active={isActive(pathname, "/start")}>
-            Start here
+          <NavLink href="/" active={pathname === "/"}>
+            Home
           </NavLink>
           <Dropdown
             label="Features"
@@ -236,36 +232,33 @@ export function PlatformNav() {
             Pricing
           </NavLink>
           {CASE_STUDY_PUBLIC ? (
-            <span className="hidden lg:inline-flex">
-              <NavLink
-                href={CASE_STUDY_PATH}
-                active={isActive(pathname, CASE_STUDY_PATH)}
-              >
-                Case study
-              </NavLink>
-            </span>
+            <NavLink
+              href={CASE_STUDY_PATH}
+              active={isActive(pathname, CASE_STUDY_PATH)}
+            >
+              Case study
+            </NavLink>
           ) : null}
         </nav>
 
         <div className="flex items-center gap-1 justify-self-end">
-          {/* One primary action in the header, same as the hero and the
-              closing CTA: the free audit. Trial and demo live on the door
-              pages, /pricing, and the footer. */}
           <div className="hidden md:flex items-center gap-1">
             <Link
               href="/sign-in"
-              className={`${navBtnClass} whitespace-nowrap`}
+              className={navBtnClass}
             >
               Sign in
             </Link>
-            <Link
-              href="/audit"
-              className="inline-flex items-center justify-center whitespace-nowrap"
+            <Link href="/sign-up" className={navBtnClass}>
+              Start free trial
+            </Link>
+            <BookDemoLink
+              className="inline-flex items-center justify-center"
               style={{
                 minHeight: "36px",
                 padding: "8px 16px",
                 backgroundColor: "#0f62fe",
-                color: "#ffffff",
+                color: "#f4f4f4",
                 fontSize: "14px",
                 fontWeight: 500,
                 borderRadius: "2px",
@@ -273,8 +266,8 @@ export function PlatformNav() {
                 transition: "background-color 0.2s ease",
               }}
             >
-              Get a free audit
-            </Link>
+              Book a demo
+            </BookDemoLink>
           </div>
           <button
             type="button"
@@ -535,8 +528,7 @@ function DropdownCard({
 
 function MobileMenu({ onClose }: { onClose: () => void }) {
   const allLinks = [
-    { href: "/start", label: "Start here" },
-    { href: "/get-leads", label: "Catch after-hours leads" },
+    { href: "/", label: "Home" },
     ...PRODUCT_LINKS,
     ...VERTICAL_LINKS,
     { href: "/pricing", label: "Pricing" },
@@ -544,6 +536,7 @@ function MobileMenu({ onClose }: { onClose: () => void }) {
       ? [{ href: CASE_STUDY_PATH, label: "Case study" }]
       : []),
     { href: "/about", label: "About" },
+    { href: "/sign-up", label: "Start free trial" },
     { href: "/sign-in", label: "Sign in" },
   ];
 
@@ -611,9 +604,7 @@ function MobileMenu({ onClose }: { onClose: () => void }) {
           </nav>
 
           <div className="mt-6">
-            <Link
-              href="/audit"
-              onClick={onClose}
+            <BookDemoLink
               style={{
                 display: "flex",
                 alignItems: "center",
@@ -621,14 +612,14 @@ function MobileMenu({ onClose }: { onClose: () => void }) {
                 height: "52px",
                 borderRadius: "2px",
                 backgroundColor: "#0f62fe",
-                color: "#ffffff",
+                color: "#f4f4f4",
                 fontSize: "16px",
                 fontWeight: 600,
                 fontFamily: "var(--font-sans)",
               }}
             >
-              Get a free audit
-            </Link>
+              Book a demo
+            </BookDemoLink>
           </div>
         </div>
       </div>
