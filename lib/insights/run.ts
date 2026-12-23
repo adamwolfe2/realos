@@ -166,7 +166,7 @@ export async function runInsightDetectors(
 
   // Phase 2: Claude polish is OFF (2026-12-23). It cost ~$170/month rewriting
   // copy nobody reads; the detectors' own copy ships as is. To bring it back,
-  // call polishChanged(flat, storedRows) from ./llm-polish here.
+  // restore this Phase 2 from PR #295 (stored-row lookup + polishChanged).
   const polished = allDetected.flatMap((d) => d.insights);
 
   // Phase 3: upsert polished insights per detector (so detector
