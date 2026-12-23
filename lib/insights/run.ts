@@ -22,7 +22,6 @@ import { creativeFatigueDetector } from "./detectors/creative-fatigue";
 import { adsWeeklyBriefDetector } from "./detectors/ads-weekly-brief";
 import { marketablePropertyIds } from "@/lib/tenancy/property-filter";
 import { upsertInsights, autoResolveStale } from "./upsert";
-import { polishChanged } from "./llm-polish";
 import type { Detector, DetectorResult } from "./types";
 
 const DETECTORS: Detector[] = [
@@ -165,27 +164,10 @@ export async function runInsightDetectors(
     }
   }
 
-  // Phase 2: polish NEW or CHANGED insights via Claude Haiku in batches of
-  // POLISH_CHUNK_SIZE. Each batch falls back to raw rule copy when no API
-  // key or on failure (see lib/insights/llm-polish.ts). Cost: ~$0.002 per
-  // batch.
-  const flat = allDetected.flatMap((d) => d.insights);
-  const stored =
-    flat.length > 0
-      ? await prisma.insight.findMany({
-          where: { orgId, dedupeKey: { in: flat.map((i) => i.dedupeKey) } },
-          select: {
-            dedupeKey: true,
-            status: true,
-            severity: true,
-            title: true,
-            body: true,
-            suggestedAction: true,
-            context: true,
-          },
-        })
-      : [];
-  const polished = flat.length > 0 ? await polishChanged(flat, stored) : flat;
+  // Phase 2: Claude polish is OFF (2026-12-23). It cost ~$170/month rewriting
+  // copy nobody reads; the detectors' own copy ships as is. To bring it back,
+  // restore this Phase 2 from PR #295 (stored-row lookup + polishChanged).
+  const polished = allDetected.flatMap((d) => d.insights);
 
   // Phase 3: upsert polished insights per detector (so detector
   // attribution + autoResolve still work correctly per detector).

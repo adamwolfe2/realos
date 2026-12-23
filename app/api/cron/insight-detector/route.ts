@@ -7,7 +7,7 @@ export const maxDuration = 300; // 5 min — Vercel Pro cap; crons need it for u
 
 // GET /api/cron/insight-detector
 //
-// Runs every 30 minutes. Iterates every active client and runs the full
+// Runs daily at 06:00 UTC (was every 30 min until 2026-12-23). Iterates every active client and runs the full
 // detector registry. Upserts are dedupe-keyed so re-firing is safe and
 // cheap. Auth: Bearer CRON_SECRET.
 export async function GET(req: NextRequest) {
