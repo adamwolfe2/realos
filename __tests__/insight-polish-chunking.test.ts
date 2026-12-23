@@ -13,7 +13,7 @@ vi.mock("ai", () => ({ generateObject }));
 vi.mock("@ai-sdk/anthropic", () => ({ anthropic: vi.fn(() => "model") }));
 vi.mock("@/lib/cost-tracker/log", () => ({ logUsage: vi.fn(async () => {}) }));
 
-const { polishInsights, POLISH_CHUNK_SIZE } = await import(
+const { polishInsights, polishChanged, POLISH_CHUNK_SIZE } = await import(
   "@/lib/insights/llm-polish"
 );
 
@@ -76,5 +76,47 @@ describe("polishInsights chunking", () => {
     expect(out).toHaveLength(25);
     expect(out.filter((o) => o.title === "P")).toHaveLength(15);
     expect(out[10].title).toBe("raw 10");
+  });
+});
+
+// Regression (2026-12-23): every 30-minute run re-polished every insight
+// (~1,000 Haiku calls/day). Unchanged insights must reuse stored copy.
+describe("polishChanged", () => {
+  const stored = (key: string, over: Record<string, unknown> = {}) => ({
+    dedupeKey: key,
+    status: "open",
+    severity: "info",
+    title: `stored ${key}`,
+    body: "sb",
+    suggestedAction: "sa",
+    context: { b: 2, a: 1 },
+    ...over,
+  });
+  const det = (key: string, over: Record<string, unknown> = {}) =>
+    ({ ...insight(0), title: `raw ${key}`, dedupeKey: key, context: { a: 1, b: 2 }, ...over }) as DetectedInsight;
+
+  beforeEach(() => {
+    generateObject.mockImplementation(async ({ prompt }: { prompt: string }) => {
+      const ids = [...prompt.matchAll(/^id: (i\d+)$/gm)].map((m) => m[1]);
+      return {
+        object: { insights: ids.map((id) => ({ id, title: "P", body: "b", suggestedAction: "a" })) },
+        usage: {},
+      };
+    });
+  });
+
+  it("makes no Claude call when nothing changed", async () => {
+    const out = await polishChanged([det("k1"), det("k2")], [stored("k1"), stored("k2")]);
+    expect(generateObject).not.toHaveBeenCalled();
+    expect(out.map((o) => o.title)).toEqual(["stored k1", "stored k2"]);
+  });
+
+  it("polishes only new, re-scored, or changed-number insights, in order", async () => {
+    const out = await polishChanged(
+      [det("same"), det("new"), det("sev", { severity: "warning" }), det("ctx", { context: { a: 9, b: 2 } }), det("gone")],
+      [stored("same"), stored("sev"), stored("ctx"), stored("gone", { status: "dismissed" })],
+    );
+    expect(generateObject).toHaveBeenCalledTimes(1);
+    expect(out.map((o) => o.title)).toEqual(["stored same", "P", "P", "P", "raw gone"]);
   });
 });

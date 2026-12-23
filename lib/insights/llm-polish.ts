@@ -111,6 +111,56 @@ export async function polishInsights(
   return polished;
 }
 
+/** Row already in the Insight table for the same (orgId, dedupeKey). */
+export interface StoredInsightCopy {
+  dedupeKey: string;
+  status: string;
+  severity: string;
+  title: string;
+  body: string;
+  suggestedAction: string | null;
+  context: unknown;
+}
+
+// Key-order-independent JSON so a jsonb round trip compares equal.
+function stableJson(v: unknown): string {
+  return JSON.stringify(v ?? null, (_k, x) =>
+    x && typeof x === "object" && !Array.isArray(x)
+      ? Object.fromEntries(Object.entries(x).sort(([a], [b]) => (a < b ? -1 : 1)))
+      : x,
+  );
+}
+
+function needsPolish(i: DetectedInsight, s: StoredInsightCopy | undefined): boolean {
+  if (!s) return true;
+  // Dismissed / acted rows are never rewritten by upsertInsights; polishing them is waste.
+  if (s.status !== "open" && s.status !== "acknowledged") return false;
+  return s.severity !== i.severity || stableJson(s.context) !== stableJson(i.context);
+}
+
+/**
+ * Regression (2026-12-23): every 30-minute run re-sent EVERY detected insight
+ * to Haiku, ~1,000 calls/day for copy that had not changed. Only new insights,
+ * or ones whose severity or numbers (context) moved, go to Claude now; the
+ * rest keep the copy already stored.
+ */
+export async function polishChanged(
+  insights: DetectedInsight[],
+  stored: StoredInsightCopy[],
+  cost?: { orgId?: string | null; propertyId?: string | null },
+): Promise<DetectedInsight[]> {
+  const byKey = new Map(stored.map((s) => [s.dedupeKey, s]));
+  const fresh = insights.filter((i) => needsPolish(i, byKey.get(i.dedupeKey)));
+  const done = await polishInsights(fresh, cost);
+  let cursor = 0;
+  return insights.map((i) => {
+    const s = byKey.get(i.dedupeKey);
+    if (needsPolish(i, s)) return done[cursor++];
+    if (!s || (s.status !== "open" && s.status !== "acknowledged")) return i;
+    return { ...i, title: s.title, body: s.body, suggestedAction: s.suggestedAction ?? undefined };
+  });
+}
+
 async function polishBatch(
   insights: DetectedInsight[],
   cost?: { orgId?: string | null; propertyId?: string | null },
