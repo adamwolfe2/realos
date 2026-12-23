@@ -152,12 +152,12 @@ export const SG_CASE_STUDY = {
      * Commons resident whose Lease starts in the window, with the lead
      * record created on or before the lease start date.
      */
-    tracedLeases: 38,
+    tracedLeases: 37,
     tracedLeasesFromChat: 11,
     /** Mean days from the chat lead record to lease start, chat leases only. */
     avgDaysChatToLeaseStart: 29,
-    residentsSynced: 180,
-    leasesSynced: 177,
+    residentsSynced: 181,
+    leasesSynced: 178,
     searchClicks: 1514,
     searchImpressions: 44776,
     /** Mean of daily Search Console average position, by calendar month. */
@@ -174,7 +174,7 @@ export const SG_CASE_STUDY = {
       { month: "2026-05", chatbot: 10, appfolio: 0, webForm: 0, chats: 33, leasesTraced: 0, searchClicks: 280, searchPosition: 14.9 },
       { month: "2026-06", chatbot: 17, appfolio: 34, webForm: 0, chats: 46, leasesTraced: 1, searchClicks: 278, searchPosition: 12.7 },
       { month: "2026-07", chatbot: 38, appfolio: 31, webForm: 0, chats: 91, leasesTraced: 0, searchClicks: 321, searchPosition: 15 },
-      { month: "2026-08", chatbot: 12, appfolio: 24, webForm: 0, chats: 53, leasesTraced: 34, searchClicks: 256, searchPosition: 16.9 },
+      { month: "2026-08", chatbot: 12, appfolio: 24, webForm: 0, chats: 53, leasesTraced: 33, searchClicks: 256, searchPosition: 16.9 },
       { month: "2026-09", chatbot: 4, appfolio: 8, webForm: 0, chats: 16, leasesTraced: 2, searchClicks: 135, searchPosition: 10.2 },
       { month: "2026-10", chatbot: 6, appfolio: 11, webForm: 9, chats: 23, leasesTraced: 1, searchClicks: 151, searchPosition: 9.2 },
     ] as ReadonlyArray<{
