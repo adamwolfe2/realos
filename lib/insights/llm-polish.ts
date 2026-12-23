@@ -155,7 +155,14 @@ export async function polishChanged(
   let cursor = 0;
   return insights.map((i) => {
     const s = byKey.get(i.dedupeKey);
-    if (needsPolish(i, s)) return done[cursor++];
+    if (needsPolish(i, s)) {
+      const out = done[cursor++];
+      // Same object back = polish failed (API error / no key). Mark it so the
+      // stored context differs from the next run's and it gets retried.
+      return out === i && !ALREADY_WRITTEN.has(i.kind)
+        ? { ...i, context: { ...i.context, polishPending: true } }
+        : out;
+    }
     if (!s || (s.status !== "open" && s.status !== "acknowledged")) return i;
     return { ...i, title: s.title, body: s.body, suggestedAction: s.suggestedAction ?? undefined };
   });

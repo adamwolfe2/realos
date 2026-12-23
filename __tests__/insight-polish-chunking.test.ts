@@ -98,8 +98,11 @@ describe("polishChanged", () => {
   beforeEach(() => {
     generateObject.mockImplementation(async ({ prompt }: { prompt: string }) => {
       const ids = [...prompt.matchAll(/^id: (i\d+)$/gm)].map((m) => m[1]);
+      const titles = [...prompt.matchAll(/^raw_title: (.*)$/gm)].map((m) => m[1]);
       return {
-        object: { insights: ids.map((id) => ({ id, title: "P", body: "b", suggestedAction: "a" })) },
+        object: {
+          insights: ids.map((id, k) => ({ id, title: `P ${titles[k]}`, body: "b", suggestedAction: "a" })),
+        },
         usage: {},
       };
     });
@@ -117,6 +120,18 @@ describe("polishChanged", () => {
       [stored("same"), stored("sev"), stored("ctx"), stored("gone", { status: "dismissed" })],
     );
     expect(generateObject).toHaveBeenCalledTimes(1);
-    expect(out.map((o) => o.title)).toEqual(["stored same", "P", "P", "P", "raw gone"]);
+    expect(out.map((o) => o.title)).toEqual(["stored same", "P raw new", "P raw sev", "P raw ctx", "raw gone"]);
+  });
+
+  it("marks a failed polish so the next run retries it", async () => {
+    generateObject.mockRejectedValue(new Error("No object generated"));
+    const [out] = await polishChanged([det("k1")], []);
+    expect(out.title).toBe("raw k1");
+    expect(out.context).toMatchObject({ polishPending: true });
+
+    generateObject.mockReset();
+    generateObject.mockResolvedValue({ object: { insights: [] }, usage: {} });
+    await polishChanged([det("k1")], [stored("k1", { context: out.context })]);
+    expect(generateObject).toHaveBeenCalledTimes(1);
   });
 });
